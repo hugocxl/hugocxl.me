@@ -37,5 +37,6 @@
       "biome check --write --no-errors-on-unmatched"
     ]
   },
-  "type": "module"
+  "type": "module",
+  "packageManager": "pnpm@12.15.0"
 }

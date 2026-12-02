@@ -8,7 +8,7 @@ Built with [Astro](https://astro.build) and the [@hugocxl stack](https://hugocxl
 ```sh
 pnpm install
 pnpm dev      # http://localhost:4321
-pnpm build    # static site in dist/
+pnpm build    # static site in dist/ (deployed to GitHub Pages on push to master)
 pnpm check    # astro check + npx @hugocxl/ai check
 ```
 
