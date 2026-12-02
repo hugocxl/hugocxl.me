@@ -1,0 +1,50 @@
+---
+import '@hugocxl/design-system/ds.css'
+import themeScript from '@hugocxl/design-system/theme.js?raw'
+import Analytics from '@vercel/analytics/astro'
+
+interface Props {
+  title: string
+  description: string
+  layout?: 'plain' | 'field'
+}
+
+const { title, description, layout = 'plain' } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Hugo Corta" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@hugocxl" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body class="ds" data-layout={layout}>
+    <slot />
+    <Analytics />
+    <script>
+      import { setBaseUrl } from '@hugocxl/sounds'
+      import '@hugocxl/design-system/ds.js'
+      import '@hugocxl/design-system/sounds.js'
+
+      // Recordings load on first interaction, from the copies astro.config.mjs puts in /sounds/.
+      setBaseUrl('/sounds/')
+    </script>
+  </body>
+</html>

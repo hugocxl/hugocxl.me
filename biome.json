@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -29,7 +29,6 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "jsxQuoteStyle": "single",
       "semicolons": "asNeeded",
       "trailingCommas": "none",
       "arrowParentheses": "asNeeded",
@@ -48,16 +47,12 @@
   "files": {
     "includes": [
       "**/*.ts",
-      "**/*.tsx",
       "**/*.js",
-      "**/*.jsx",
       "**/*.json",
       "**/*.css",
-      "!.next",
+      "!dist",
       "!node_modules",
-      "!styled-system",
-      "!cypress/videos",
-      "!cypress/screenshots"
+      "!.astro"
     ]
   }
 }

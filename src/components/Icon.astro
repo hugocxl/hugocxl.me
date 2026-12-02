@@ -1,0 +1,11 @@
+---
+import { icon } from '../lib/svg'
+
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<Fragment set:html={icon(name)} />

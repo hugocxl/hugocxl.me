@@ -1,0 +1,192 @@
+---
+import { CliToolingVector } from '@hugocxl/vectors/js/cli-tooling'
+import { DesignTokensVector } from '@hugocxl/vectors/js/design-tokens'
+import { OpenSourceVector } from '@hugocxl/vectors/js/open-source'
+import Icon from '../components/Icon.astro'
+import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
+import { PROJECT_GROUPS } from '../data/projects'
+import Base from '../layouts/Base.astro'
+import { vector } from '../lib/svg'
+
+const FOCUS = [
+  {
+    svg: vector('cli-tooling', CliToolingVector),
+    title: 'Developer tools',
+    text: 'Native Mac apps for people who live in the terminal.'
+  },
+  {
+    svg: vector('design-tokens', DesignTokensVector),
+    title: 'Design systems',
+    text: 'One stack of type, icons, vectors and sounds behind every project.'
+  },
+  {
+    svg: vector('open-source', OpenSourceVector),
+    title: 'Open source',
+    text: 'Libraries, starters and themes, shared in the open.'
+  }
+]
+
+const year = new Date().getFullYear()
+---
+
+<Base
+  title="Hugo Corta"
+  description="CTO at Vitruve. I build digital products and developer tools, with a focus on software design and native apps."
+  layout="field"
+>
+  <header class="ds-masthead">
+    <a class="ds-wordmark" href="/">hugocxl</a>
+    <nav aria-label="Main">
+      <a href="#projects"><Icon name="blocks" />Projects</a>
+      <a href="#experience"><Icon name="briefcase" />Experience</a>
+      <a href="#about"><Icon name="user" />About</a>
+    </nav>
+    <a href="https://github.com/hugocxl">GitHub</a>
+    <button
+      class="ds-sound"
+      type="button"
+      data-ds-sound
+      aria-label="Sound"
+      aria-pressed="true"
+      ><Icon name="volume" /><Icon name="volume-off" /></button
+    >
+    <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
+      ><Icon name="contrast" /></button
+    >
+  </header>
+
+  <main>
+    <article class="ds-column ds-opening">
+      <section class="ds-hero">
+        <p class="ds-eyebrow">Hugo Corta</p>
+        <h1>Hi, I’m Hugo. I build <span class="ds-accent">digital products.</span></h1>
+        <p>
+          CTO at Vitruve. I build digital products and developer tools, with a
+          focus on software design and native apps.
+        </p>
+        <p class="ds-actions">
+          <a class="ds-button" href="mailto:corta.hugo@gmail.com"
+            ><Icon name="mail" />Get in touch</a
+          ><a class="ds-more" href="#projects"
+            >See my projects<Icon name="arrow-right" /></a
+          >
+        </p>
+      </section>
+
+      <ul class="ds-grid ds-wide" data-columns="3">
+        {
+          FOCUS.map((item, i) => (
+            <li>
+              <span class="ds-label">Fig 0.{i + 1}</span>
+              <Fragment set:html={item.svg} />
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="ds-section" id="about">
+        <h2>About</h2>
+        <p>
+          I’m a software engineer with almost a decade of experience crafting
+          digital products, from concept to code. <span class="ds-muted"
+            >Most folks know me as hugocxl online.</span
+          >
+        </p>
+        <p>
+          I thrive at the intersection of design and engineering, turning ideas
+          into polished experiences that people actually want to use. <span
+            class="ds-muted"
+            >Whether it’s leading a team, architecting systems or writing the
+            code myself, I care deeply about the craft.</span
+          >
+        </p>
+        <p>
+          Away from the keyboard, I’m usually lifting, running or cycling. <span
+            class="ds-muted"
+            >I read a lot of science fiction, with Dune, Foundation and The
+            Three-Body Problem among my favorites, and sometimes pick up my
+            guitar.</span
+          >
+        </p>
+      </section>
+
+      {
+        PROJECT_GROUPS.map((group, i) => (
+          <section class="ds-section" id={i === 0 ? 'projects' : group.id}>
+            <h2>{group.title}</h2>
+            {group.intro && <p>{group.intro}</p>}
+            <ul>
+              {group.projects.map(project => (
+                <li>
+                  <a href={project.href}>{project.name}</a>{' '}
+                  <span class="ds-muted">{project.description}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="ds-section" id="experience">
+        <h2>Experience</h2>
+        <ul>
+          {
+            EXPERIENCE.map(item => (
+              <li>
+                <strong>
+                  {item.role},{' '}
+                  {item.href ? <a href={item.href}>{item.company}</a> : item.company}
+                </strong>{' '}
+                <span class="ds-label">{item.date}</span>
+                <br />
+                {item.description}
+                {item.note && <span class="ds-muted"> {item.note}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="ds-section" id="gear">
+        <h2>Gear</h2>
+        <ul>
+          {
+            GEAR.map(item => (
+              <li>
+                <strong>{item.name}</strong>{' '}
+                <span class="ds-muted">{item.description}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="ds-section" id="connect">
+        <h2>Connect</h2>
+        <ul>
+          {
+            CONTACT.map(item => (
+              <li>
+                <a href={item.href}>
+                  <Icon name={item.icon} />
+                  {item.label}
+                </a>{' '}
+                <span class="ds-muted">{item.handle}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="ds-footer">
+    <ul><li>© {year} Hugo Corta</li></ul>
+    <ul>
+      <li><a href="https://github.com/hugocxl">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/~hugocxl">npm</a></li>
+    </ul>
+  </footer>
+</Base>
