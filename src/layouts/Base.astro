@@ -1,7 +1,6 @@
 ---
 import '@hugocxl/design-system/ds.css'
 import themeScript from '@hugocxl/design-system/theme.js?raw'
-import Analytics from '@vercel/analytics/astro'
 
 interface Props {
   title: string
@@ -37,7 +36,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
   </head>
   <body class="ds" data-layout={layout}>
     <slot />
-    <Analytics />
     <script>
       import { setBaseUrl } from '@hugocxl/sounds'
       import '@hugocxl/design-system/ds.js'

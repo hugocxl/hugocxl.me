@@ -22,7 +22,6 @@
     "@hugocxl/icons": "^0.2.45",
     "@hugocxl/sounds": "^0.1.17",
     "@hugocxl/vectors": "^0.1.29",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.13"
   },
   "devDependencies": {
