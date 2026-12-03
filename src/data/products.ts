@@ -315,8 +315,8 @@ export const FREE_APPS: FreeApp[] = [
       'A native terminal multiplexer and agent development environment for the Mac.'
   },
   {
-    name: 'Quickshot',
-    href: 'https://hugocxl.github.io/quickshot/',
+    name: 'Snapshot',
+    href: 'https://snapshot.hugocxl.com/',
     description:
       'Capture your Mac’s screen with both Command keys and paste the file path into your tools.'
   },
