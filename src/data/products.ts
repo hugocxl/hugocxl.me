@@ -277,7 +277,7 @@ export const PAID_APPS: Product[] = [
       {
         question: 'How do I cancel or manage my subscription?',
         answer:
-          'Superroutine comes with the hugocxl.com subscription. If you bought it on the website, cancel on your account page. If you bought it in the App Store, go to Settings > your name > Subscriptions. You keep access until the end of the period you paid for.'
+          'Superroutine comes with the hugocxl.com subscription. If you bought it on the website, cancel on your subscription page. If you bought it in the App Store, go to Settings > your name > Subscriptions. You keep access until the end of the period you paid for.'
       },
       {
         question: 'Does Superroutine drain my battery?',

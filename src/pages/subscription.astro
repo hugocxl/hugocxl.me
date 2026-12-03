@@ -1,19 +1,19 @@
 ---
 import Icon from '../components/Icon.astro'
 import { PAID_APPS } from '../data/products'
-import { ACCOUNT_API, PLANS } from '../data/subscription'
+import { SUBSCRIPTION_API, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const apps = PAID_APPS
-const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
+const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
 ---
 
 <Base
-  title="Account · Hugo Corta"
+  title="Subscription · Hugo Corta"
   description={`One subscription for every app I sell: ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
 >
   <hgroup class="ds-title">
-    <h1>Your account</h1>
+    <h1>Subscription</h1>
     <p>
       One subscription for every app I sell. <span class="ds-muted"
         >{PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, prices
@@ -22,10 +22,10 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
     </p>
   </hgroup>
 
-  <section class="ds-section" id="account" data-account data-api={ACCOUNT_API}>
+  <section class="ds-section" id="subscription" data-subscription data-api={SUBSCRIPTION_API}>
     <h2>Your subscription</h2>
 
-    <p data-view="loading">Checking your account.</p>
+    <p data-view="loading">Checking your subscription.</p>
 
     <p data-view="notice" hidden><span data-notice></span></p>
 
@@ -90,7 +90,7 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
               {app.appStore ? (
                 <span>{app.name}</span>
               ) : (
-                <a href={`${ACCOUNT_API}/v1/downloads/${app.id}`} data-download-link>
+                <a href={`${SUBSCRIPTION_API}/v1/downloads/${app.id}`} data-download-link>
                   Download {app.name}
                 </a>
               )}
@@ -166,7 +166,7 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
   }
   type Me = { user: { id: string; email: string | null }; entitlement: Entitlement }
 
-  const root = document.querySelector<HTMLElement>('[data-account]')!
+  const root = document.querySelector<HTMLElement>('[data-subscription]')!
   const api = root.dataset.api!
   const views = document.querySelectorAll<HTMLElement>('[data-view]')
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!
@@ -269,7 +269,7 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
         notice(noticeText)
         show('signed-out', ...(noticeText ? ['notice'] : []))
       } else {
-        notice('The account service isn’t reachable right now. Try again in a moment.')
+        notice('The subscription service isn’t reachable right now. Try again in a moment.')
         show('notice')
       }
     }

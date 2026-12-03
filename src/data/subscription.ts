@@ -1,8 +1,8 @@
 import { PAID_APPS } from './products'
 
-/** The account service behind sign-in and billing (hugocxl/account). */
-export const ACCOUNT_API =
-  import.meta.env.PUBLIC_ACCOUNT_API ?? 'https://api.hugocxl.com'
+/** The subscription service behind sign-in and billing (hugocxl/subscription). */
+export const SUBSCRIPTION_API =
+  import.meta.env.PUBLIC_SUBSCRIPTION_API ?? 'https://api.hugocxl.com'
 
 export const PLANS = {
   yearly: { price: '€29', per: 'a year' },

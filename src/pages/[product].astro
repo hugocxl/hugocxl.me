@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
-const subscribe = `${site}/account`
+const subscribe = `${site}/subscription`
 const email = CONTACT.find(item => item.label === 'Email')
 const others = PAID_APPS.filter(app => app.id !== product.id)
 ---
