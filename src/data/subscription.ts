@@ -1,3 +1,5 @@
+import { PAID_APPS } from './products'
+
 /** The account service behind sign-in and billing (hugocxl/account). */
 export const ACCOUNT_API =
   import.meta.env.PUBLIC_ACCOUNT_API ?? 'https://api.hugocxl.me'
@@ -7,10 +9,11 @@ export const PLANS = {
   monthly: { price: '€2.99', per: 'a month' }
 } as const
 
-/** Apps the subscription unlocks. Names match `PROJECT_GROUPS`. */
-export const INCLUDED_APPS = [
-  'Filmatte',
-  'Macbox',
-  'Screen Director',
-  'Superroutine'
-] as const
+/** €2.99 × 12 − €29. */
+export const YEARLY_SAVING = '€6.88'
+
+/** The apps the subscription unlocks, as a sentence: "A, B, C and D". */
+export const INCLUDED_APPS_TEXT = (() => {
+  const names = PAID_APPS.map(app => app.name)
+  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
+})()

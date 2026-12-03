@@ -1,42 +1,166 @@
 ---
+import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
+import { FREE_APPS, PAID_APPS, TAB_FIGURE } from '../data/products'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
 import { PROJECT_GROUPS } from '../data/projects'
-import { INCLUDED_APPS, PLANS } from '../data/subscription'
+import { INCLUDED_APPS_TEXT, PLANS, YEARLY_SAVING } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
 const profiles = CONTACT.filter(item => item !== email)
+
+const QUESTIONS = [
+  {
+    q: 'What do I get?',
+    a: `${INCLUDED_APPS_TEXT}, on every Mac and iPhone you sign in on. Apps I ship later are included at the same price.`
+  },
+  {
+    q: 'How do I sign in?',
+    a: 'With your Apple account, in each app and on this site. There is no password to make up.'
+  },
+  {
+    q: 'Can I cancel?',
+    a: 'Any time, from your account page or the App Store. The apps keep working until the period you paid for ends.'
+  },
+  {
+    q: 'Do the apps need the internet?',
+    a: 'Only to check your subscription. They keep working for 14 days without a connection, and the check sends nothing about how you use them.'
+  },
+  {
+    q: 'Who handles payment?',
+    a: 'Polar sells on my behalf on this site and takes care of VAT and receipts, so prices include tax. On iPhone you can also pay through the App Store.'
+  }
+]
 ---
 
 <Base
-  title="Hugo Corta"
-  description="Hugo Corta, CTO at Vitruve. Native apps, developer tools, design systems and open-source projects."
+  title="Hugo Corta · Native apps for Mac and iPhone"
+  description={`${INCLUDED_APPS_TEXT}: native apps for Mac and iPhone in one subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
 >
   <section class="ds-hero">
-    <p class="ds-eyebrow">@hugocxl</p>
+    <p class="ds-eyebrow">Apps by Hugo Corta</p>
     <h1>
-      I build native apps, developer tools and the <span class="ds-accent"
-        >design systems behind them.</span
+      Native apps for your Mac and iPhone, <span class="ds-accent"
+        >one subscription for all of them.</span
       >
     </h1>
-    <p>Hugo Corta, CTO at Vitruve. Developer tools, design systems and open-source projects.</p>
+    <p>
+      {`${INCLUDED_APPS_TEXT} for ${PLANS.monthly.price} ${PLANS.monthly.per}.`} Every app I ship next is included.
+    </p>
     <p class="ds-actions">
-      <a class="ds-button" href={email?.href}><Icon name="mail" />Get in touch</a><a
+      <a class="ds-button" href="/account"><Icon name="credit-card" />Subscribe</a><a
         class="ds-more"
-        href="#projects">See my projects<Icon name="arrow-right" /></a
+        href="#apps">See the apps<Icon name="arrow-right" /></a
       >
     </p>
   </section>
 
-  <section class="ds-section">
+  <section class="ds-section" id="apps">
+    <h2>Four apps, built the way I want my own tools to work</h2>
     <p>
-      I’m a software engineer with almost a decade of experience building digital products. <span
-        class="ds-muted"
-        >I work where design and engineering meet, whether that means leading a team, designing
-        the system or writing the code myself.</span
+      Every one is written in Swift for Apple silicon, with the look and behavior of the system. <span
+        class="ds-muted">I build each one for my own work first.</span
       >
     </p>
+    <ul class="ds-grid" data-columns="2">
+      {
+        PAID_APPS.map(app => (
+          <li>
+            <h3>
+              <a href={`#${app.id}`}>{app.name}</a>
+            </h3>
+            <p>{app.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    PAID_APPS.map(app => (
+      <section class="ds-section" id={app.id}>
+        <h2>{app.headline}</h2>
+        <p>
+          {app.lead} <span class="ds-muted">{app.detail}</span>
+        </p>
+        <ul>
+          {app.highlights.map(item => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p>
+          <span class="ds-label">
+            {app.platform}
+            {app.status && ` · ${app.status}`}
+          </span>
+        </p>
+        {app.image && (
+          <figure class="ds-wide">
+            <div class="ds-media">
+              <Image src={app.image.src} alt={app.image.alt} widths={[900, 1800]} sizes="(min-width: 52rem) 51.25rem, 100vw" />
+            </div>
+            <figcaption class="ds-caption">
+              <span class="ds-label">{app.image.caption}</span>
+            </figcaption>
+          </figure>
+        )}
+      </section>
+    ))
+  }
+
+  <section class="ds-section" id="pricing">
+    <h2>One price for every app</h2>
+    <p>
+      Pay monthly or yearly; both unlock everything. <span class="ds-muted"
+        >Prices include VAT. Cancel any time and keep access until the period ends.</span
+      >
+    </p>
+    <ul class="ds-grid" data-columns="2">
+      <li>
+        <h3>{PLANS.yearly.price} {PLANS.yearly.per}</h3>
+        <p>Saves {YEARLY_SAVING} on paying monthly.</p>
+      </li>
+      <li>
+        <h3>{PLANS.monthly.price} {PLANS.monthly.per}</h3>
+        <p>For trying everything without a commitment.</p>
+      </li>
+    </ul>
+    <p class="ds-actions">
+      <a class="ds-button" href="/account"><Icon name="credit-card" />Subscribe</a><a
+        class="ds-more"
+        href="#questions">Questions<Icon name="arrow-right" /></a
+      >
+    </p>
+  </section>
+
+  <section class="ds-section" id="free">
+    <h2>Free and open source</h2>
+    <p>
+      The tools I build in the open stay free. <span class="ds-muted"
+        >No account needed; download them, read the code, send a fix.</span
+      >
+    </p>
+    <figure class="ds-wide">
+      <div class="ds-media">
+        <Image src={TAB_FIGURE.src} alt={TAB_FIGURE.alt} widths={[900, 1800]} sizes="(min-width: 52rem) 51.25rem, 100vw" />
+      </div>
+      <figcaption class="ds-caption">
+        <span class="ds-label">{TAB_FIGURE.caption}</span>
+      </figcaption>
+    </figure>
+    <ul class="ds-grid" data-columns="3">
+      {
+        FREE_APPS.map(app => (
+          <li>
+            <h3>
+              <a href={app.href}>{app.name}</a>
+            </h3>
+            <p>{app.description}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   {
@@ -58,25 +182,25 @@ const profiles = CONTACT.filter(item => item !== email)
     ))
   }
 
-  <section class="ds-section" id="subscription">
-    <h2>One subscription for my apps</h2>
-    <p>
-      {INCLUDED_APPS.slice(0, -1).join(', ')} and {INCLUDED_APPS.at(-1)} for {PLANS.monthly.price}
-      {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}. <span class="ds-muted"
-        >One account on every Mac and iPhone. Tab, Quickshot and the open-source projects stay
-        free.</span
-      >
-    </p>
-    <p class="ds-actions">
-      <a class="ds-more" href="/account">See the subscription<Icon name="arrow-right" /></a>
-    </p>
+  <section class="ds-section" id="questions">
+    <h2>Questions</h2>
+    {
+      QUESTIONS.map(item => (
+        <p>
+          <strong>{item.q}</strong> <span class="ds-muted">{item.a}</span>
+        </p>
+      ))
+    }
   </section>
 
-  <section class="ds-section" id="experience">
-    <h2>Where I’ve worked</h2>
+  <section class="ds-section" id="about">
+    <h2>Who makes them</h2>
     <p>
-      From frontend developer to CTO at Vitruve. <span class="ds-muted"
-        >Today I lead engineering and product for sports performance technology.</span
+      I’m Hugo Corta, CTO at Vitruve, with almost a decade of building digital products. <span
+        class="ds-muted"
+        >I work where design and engineering meet, and I make these apps on my own time. I also
+        run Madrid Tech Valley, a private community in central Madrid for founders and engineers
+        building with AI.</span
       >
     </p>
   </section>
@@ -120,7 +244,9 @@ const profiles = CONTACT.filter(item => item !== email)
   <section class="ds-section" id="contact">
     <h2>Get in touch</h2>
     <p>
-      Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
+      Questions about the apps or the subscription? Email me at <a href={email?.href}
+        >{email?.handle}</a
+      >. <span class="ds-muted"
         >Most people know me as hugocxl online: {
           profiles.map((item, i) => (
             <>

@@ -1,21 +1,19 @@
 ---
 import Icon from '../components/Icon.astro'
-import { PROJECT_GROUPS } from '../data/projects'
-import { ACCOUNT_API, INCLUDED_APPS, PLANS } from '../data/subscription'
+import { PAID_APPS } from '../data/products'
+import { ACCOUNT_API, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
-const apps = PROJECT_GROUPS.flatMap(group => group.projects).filter(project =>
-  (INCLUDED_APPS as readonly string[]).includes(project.name)
-)
+const apps = PAID_APPS
 const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
 ---
 
 <Base
-  title="Subscription · Hugo Corta"
+  title="Account · Hugo Corta"
   description={`One subscription for every app I sell: ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
 >
   <hgroup class="ds-title">
-    <h1>Subscription</h1>
+    <h1>Your account</h1>
     <p>
       One subscription for every app I sell. <span class="ds-muted"
         >{PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, prices
@@ -103,8 +101,10 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
       {
         apps.map(app => (
           <li>
-            <h3>{app.href ? <a href={app.href}>{app.name}</a> : app.name}</h3>
-            <p>{app.description}</p>
+            <h3>
+              <a href={`/#${app.id}`}>{app.name}</a>
+            </h3>
+            <p>{app.summary}</p>
           </li>
         ))
       }

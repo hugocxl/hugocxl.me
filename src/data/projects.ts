@@ -16,60 +16,8 @@ export interface ProjectGroup {
   projects: Project[]
 }
 
-/** What I build, grouped by kind. Private projects have no link until they ship. */
+/** Free work, grouped by kind. Paid apps live in `products.ts`. */
 export const PROJECT_GROUPS: ProjectGroup[] = [
-  {
-    id: 'projects',
-    title: 'Apps for the Mac and the people building on it',
-    lead: 'Native apps written in Swift, most of them for developers.',
-    detail: 'The ones without a link are not public yet.',
-    columns: 2,
-    projects: [
-      {
-        name: 'Tab',
-        href: 'https://hugocxl.github.io/tab/',
-        description:
-          'A native terminal multiplexer and agent development environment for the Mac.'
-      },
-      {
-        name: 'Quickshot',
-        href: 'https://hugocxl.github.io/quickshot/',
-        description:
-          'Capture your Mac’s screen with both Command keys and paste the file path into your tools.'
-      },
-      {
-        name: 'Filmatte',
-        description:
-          'A native video editor for the Mac with an AI agent built in: a multitrack timeline, camera LUTs, captions and a render queue.'
-      },
-      {
-        name: 'Agentkit',
-        href: 'https://hugocxl.github.io/agentkit/',
-        description:
-          'Native AI conversations for Mac apps: a Swift conversation UI and runtime for the local Claude Code and Codex CLIs.'
-      },
-      {
-        name: 'Superroutine',
-        description:
-          'Your calendar, reminders, tasks, habits and moods in one daily list.'
-      },
-      {
-        name: 'Screen Director',
-        description:
-          'Screen recording for the Mac that stays on your machine, with webcam, cursor and keyboard tracking and Metal effects.'
-      },
-      {
-        name: 'Macbox',
-        description:
-          'Play Windows Steam games on Apple silicon, or stream them from another Mac on your network.'
-      },
-      {
-        name: 'Madrid Tech Valley',
-        description:
-          'A private community in central Madrid for founders and engineers building with AI.'
-      }
-    ]
-  },
   {
     id: 'stack',
     title: 'The @hugocxl stack',
