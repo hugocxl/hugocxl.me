@@ -1,0 +1,399 @@
+/* hugocxl.com, after Superlogical: near-black, one grotesk at regular weight, two-tone prose,
+   monospace details, large rounded cards with soft gradients. Dark only. Drawn over the
+   @hugocxl/design markup; if it stays, it moves into @hugocxl/design. */
+
+html:root[data-theme] {
+  color-scheme: dark;
+  --ds-canvas: #111311;
+  --ds-ink: #f1f1ee;
+  --ds-muted: #8c8e89;
+  --ds-faint: #5e605c;
+  --ds-rule: #262826;
+  --ds-surface: #1a1c1a;
+  --ds-edge: #222422;
+  --ds-material: rgb(17 19 17 / 0.8);
+  --ds-action: #efefec;
+  --ds-on-action: #111311;
+  --ds-band: #111311;
+  --ds-accent: #ff6b1a;
+  --ds-accent-text: #ff7a2e;
+  --hc-wide: 62rem;
+  --hc-prose: 37rem;
+  --hc-radius: 1.5rem;
+}
+.ds {
+  background: var(--ds-canvas) !important;
+  letter-spacing: -0.005em;
+}
+.ds strong {
+  font-weight: 500;
+}
+.ds .ds-theme {
+  display: none;
+}
+.ds .ds-column {
+  max-width: var(--hc-prose);
+}
+.ds a {
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* Masthead: the wordmark, monospace links on the right, one pill. */
+.ds .ds-masthead {
+  min-height: 4rem;
+  padding-inline: max(var(--ds-gutter), calc((100vw - var(--hc-wide)) / 2));
+  border-bottom: 0 !important;
+  font-weight: 400;
+}
+.ds .ds-masthead .ds-wordmark {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ds .ds-masthead nav {
+  margin-left: auto;
+  margin-right: var(--ds-space-2);
+  gap: 0 var(--ds-space-6);
+}
+.ds .ds-masthead nav a {
+  color: var(--ds-ink);
+  font: 400 0.8125rem / 1 var(--ds-mono);
+  letter-spacing: 0.01em;
+}
+.ds .ds-masthead nav a:hover {
+  color: var(--ds-muted);
+}
+.ds .ds-masthead > nav ~ a:not(.ds-wordmark) {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-on-action);
+  background: var(--ds-action);
+  font-size: 0.9375rem;
+}
+.ds .ds-masthead > nav ~ a:not(.ds-wordmark):hover {
+  opacity: 0.88;
+}
+@media (min-width: 641px) {
+  .ds .ds-masthead nav .ds-icon {
+    display: none;
+  }
+}
+
+/* Buttons: pills. Light for the main action, a soft wash for the rest. */
+.ds .ds-button,
+.ds .ds-more {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--ds-radius-pill);
+  font: 400 1rem / 1 var(--ds-sans);
+}
+.ds .ds-button {
+  color: var(--ds-on-action);
+  background: var(--ds-action);
+}
+.ds .ds-more {
+  color: var(--ds-ink);
+  background: rgb(255 255 255 / 0.1);
+}
+.ds .ds-more:hover {
+  background: rgb(255 255 255 / 0.16);
+  color: var(--ds-ink);
+}
+
+/* Wide blocks break out of the prose column. */
+.hc-wide {
+  width: min(100cqw, var(--hc-wide));
+  margin-inline: calc((100% - min(100cqw, var(--hc-wide))) / 2);
+}
+
+/* The opening: two cards side by side. */
+.hc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-top: var(--ds-space-4);
+}
+.hc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 31rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid var(--ds-edge);
+  border-radius: var(--hc-radius);
+  color: var(--ds-ink);
+  background: var(--ds-surface);
+  text-decoration: none;
+}
+.ds a.hc-card {
+  text-decoration: none;
+}
+.hc-card > .hc-card-text {
+  margin-block: auto;
+}
+.hc-card h1,
+.hc-card h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.3vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.hc-card h1 .ds-muted,
+.hc-card h2 .ds-muted {
+  color: rgb(241 241 238 / 0.58);
+}
+.hc-card .ds-actions {
+  margin-top: 0;
+}
+.hc-card .hc-mono {
+  margin-bottom: var(--ds-space-5);
+}
+.hc-glow {
+  border-color: transparent;
+  background:
+    radial-gradient(60% 55% at 12% 8%, #ff9a52 0%, transparent 70%),
+    radial-gradient(55% 60% at 92% 96%, #7a2a6e 0%, transparent 70%),
+    radial-gradient(45% 45% at 25% 92%, #a8321f 0%, transparent 70%), #c4461f;
+}
+.hc-glow .ds-muted {
+  color: rgb(255 255 255 / 0.7);
+}
+.hc-glow .ds-more {
+  background: rgb(255 255 255 / 0.9);
+  color: #1b120d;
+}
+.hc-icons {
+  display: flex;
+  margin: -0.4rem 0 0 -0.4rem;
+}
+.hc-icons img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.hc-card {
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  a.hc-card:hover {
+    transform: scale(0.995);
+  }
+}
+@container (max-width: 46rem) {
+  .hc-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-card {
+    min-height: 24rem;
+  }
+}
+
+/* Sections: a grey heading at reading size, then large prose. */
+.hc-section {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+  scroll-margin-top: 5.5rem;
+}
+.hc-section > h2 {
+  margin-bottom: var(--ds-space-4);
+  color: var(--ds-muted);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.hc-section > p,
+.hc-prose p {
+  font-size: 1.25rem;
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+}
+.hc-section > p + p {
+  margin-top: var(--ds-space-5);
+}
+.hc-section .ds-muted {
+  color: var(--ds-muted);
+}
+.hc-section > .ds-actions {
+  margin-top: var(--ds-space-6);
+}
+
+/* Monospace details: dates, platforms. */
+.hc-mono {
+  display: block;
+  color: var(--ds-muted);
+  font: 400 0.8125rem / 1.5 var(--ds-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Media: rounded picture cards, close together, wider than the prose. */
+.hc-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: var(--ds-space-7);
+  padding: 0;
+  list-style: none;
+}
+.hc-media a,
+.hc-media figure {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--hc-radius);
+  background: var(--ds-surface);
+}
+.hc-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hc-media img {
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hc-media a:hover img {
+    transform: scale(1.02);
+  }
+}
+@container (max-width: 40rem) {
+  .hc-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Rows: an icon or a date beside a line of prose. */
+.hc-rows {
+  display: grid;
+  gap: var(--ds-space-6);
+  margin-top: var(--ds-space-6);
+  padding: 0;
+  list-style: none;
+}
+.hc-rows > li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--ds-space-4);
+  align-items: start;
+}
+.hc-rows > li > img {
+  width: 3rem;
+  height: 3rem;
+  margin-top: -0.35rem;
+}
+.hc-rows p {
+  font-size: 1.25rem;
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+}
+.hc-rows p a {
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+.hc-rows p a:hover {
+  text-decoration: underline;
+}
+.hc-rows .hc-mono {
+  margin-top: var(--ds-space-2);
+}
+.hc-rows[data-kind="dates"] > li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hc-rows[data-kind="dates"] .hc-mono {
+  margin: 0 0 var(--ds-space-1);
+}
+
+/* Plain list: one line each, the name in ink. */
+.hc-plain {
+  margin-top: var(--ds-space-5);
+  padding: 0;
+  list-style: none;
+}
+.hc-plain > li {
+  padding-block: var(--ds-space-2);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.hc-plain a {
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+.hc-plain a:hover {
+  text-decoration: underline;
+}
+
+/* Gear: products on dark cards, a caption under each. */
+.hc-gear {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-6) 0.5rem;
+  margin-top: var(--ds-space-7);
+  padding: 0;
+  list-style: none;
+}
+.hc-gear figure {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--hc-radius);
+  background: var(--ds-surface);
+}
+.hc-gear figure img {
+  width: 86%;
+  height: auto;
+}
+.hc-gear p {
+  margin-top: var(--ds-space-4);
+  padding-inline: var(--ds-space-1);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+@container (max-width: 46rem) {
+  .hc-gear {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Footer: the wordmark, a hairline, monospace links. */
+.ds .ds-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4) var(--ds-space-6);
+  width: min(100%, var(--hc-wide));
+  margin: clamp(6rem, 12vw, 9rem) auto 0;
+  padding-block: var(--ds-space-7) var(--ds-space-8);
+  border-top: 0;
+}
+.ds .ds-footer a.hc-footer-mark {
+  color: var(--ds-ink);
+  font-family: var(--ds-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.ds .ds-footer .hc-footer-line {
+  flex: 1 1 4rem;
+  height: 1px;
+  background: var(--ds-rule);
+}
+.ds .ds-footer ul {
+  gap: var(--ds-space-2) var(--ds-space-6);
+}
+.ds .ds-footer li,
+.ds .ds-footer a {
+  color: var(--ds-ink);
+  font: 400 0.8125rem / 1.4 var(--ds-mono);
+}
+.ds .ds-footer a:hover {
+  color: var(--ds-muted);
+}
+.hc-section > ul + p {
+  margin-top: var(--ds-space-7);
+}

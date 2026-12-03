@@ -1,7 +1,8 @@
 ---
 // Every page: the head, the masthead, the page column and the footer, in @hugocxl/design
-// markup. The site adds no CSS of its own.
+// markup, with the site's look in styles/site.css.
 import '@hugocxl/design/css'
+import '../styles/site.css'
 import themeScript from '@hugocxl/design/theme.js?raw'
 import Icon from '../components/Icon.astro'
 
@@ -43,15 +44,15 @@ const year = new Date().getFullYear()
       import '@hugocxl/design/design.js'
     </script>
   </head>
-  <body class="ds" data-layout="showcase">
+  <body class="ds" data-layout="plain">
     <header class="ds-masthead">
       <a class="ds-wordmark" href="/">{product?.name ?? 'Hugo Corta'}</a>
       <nav aria-label="Main">
-        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Stack'}</a>
-        <a href={`${site}/#open-source`}><Icon name="code" />Open source</a>
         <a href={`${site}/#about`}><Icon name="user" />About</a>
+        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Apps'}</a>
+        <a href={`${site}/#open-source`}><Icon name="code" />Open source</a>
       </nav>
-      <a href={`${site}/subscription`}>Subscription</a>
+      <a href={`${site}/subscription`}>Subscribe</a>
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >
@@ -62,10 +63,15 @@ const year = new Date().getFullYear()
       </article>
     </main>
     <footer class="ds-footer">
-      <ul><li>© {year} Hugo Corta</li></ul>
+      <a class="hc-footer-mark" href={`${site}/`}>Hugo Corta</a>
+      <span class="hc-footer-line" aria-hidden="true"></span>
       <ul>
+        <li><a href={`${site}/subscription`}>Subscription</a></li>
+        <li><a href={`${site}/privacy`}>Privacy</a></li>
+        <li><a href={`${site}/terms`}>Terms</a></li>
         <li><a href="https://github.com/hugocxl">GitHub</a></li>
-        <li><a href="https://www.npmjs.com/~hugocxl">npm</a></li>
+        <li><a href="https://x.com/hugocxl">@hugocxl</a></li>
+        <li>© {year}</li>
       </ul>
     </footer>
   </body>
