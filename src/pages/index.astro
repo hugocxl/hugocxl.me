@@ -1,265 +1,254 @@
 ---
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
-import { FREE_APPS, PAID_APPS, productUrl, TAB_FIGURE } from '../data/products'
+import { FREE_APPS, PAID_APPS, productUrl } from '../data/products'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
-import { PROJECT_GROUPS } from '../data/projects'
-import { INCLUDED_APPS_TEXT, PLANS, YEARLY_SAVING } from '../data/subscription'
+import { MADRID_TECH_VALLEY, OLDER_WORK, STACK } from '../data/projects'
+import { PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
 const profiles = CONTACT.filter(item => item !== email)
 
-const QUESTIONS = [
-  {
-    q: 'What do I get?',
-    a: `${INCLUDED_APPS_TEXT}, on every Mac and iPhone you sign in on. Apps I ship later are included at the same price.`
-  },
-  {
-    q: 'Is there a free version?',
-    a: 'No. The apps open to a sign-in and work while your subscription is active. Tab, Snapshot and my open-source projects are free.'
-  },
-  {
-    q: 'How do I sign in?',
-    a: 'With your Apple account, in each app and on this site. There is no password to make up.'
-  },
-  {
-    q: 'Can I cancel?',
-    a: 'Any time, from your subscription page or the App Store. The apps keep working until the period you paid for ends.'
-  },
-  {
-    q: 'Do the apps need the internet?',
-    a: 'Only to check your subscription. They keep working for 14 days without a connection, and the check sends nothing about how you use them.'
-  },
-  {
-    q: 'Who handles payment?',
-    a: 'Polar sells on my behalf on this site and takes care of VAT and receipts, so prices include tax. On iPhone you can also pay through the App Store.'
-  }
+const FREE_TILES: Record<string, { span: number; rows: number }> = {
+  Tab: { span: 2, rows: 2 },
+  Snapshot: { span: 2, rows: 1 },
+  Agentkit: { span: 2, rows: 1 }
+}
+
+/** The platform, without versions: "Mac" or "iPhone". */
+const device = (platform: string) => platform.split(' · ')[0]
+/** What I use: the order of the tiles, two to a row. */
+const GEAR_ORDER = [
+  'macbook-air-m2',
+  'iphone-17-pro-max',
+  'lofree-flow',
+  'airpods-pro',
+  'garmin-tactix-delta',
+  'kindle-oasis'
 ]
 ---
 
 <Base
-  title="Hugo Corta · Native apps for Mac and iPhone"
-  description={`${INCLUDED_APPS_TEXT}: native apps for Mac and iPhone in one subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
+  title="Hugo Corta · CTO, engineer and maker of native apps"
+  description="Hugo Corta is CTO at Vitruve. He builds digital products and developer tools, native apps for the Mac and iPhone, and open-source libraries, and runs Madrid Tech Valley."
 >
   <section class="ds-hero">
-    <p class="ds-eyebrow">Apps by Hugo Corta</p>
     <h1>
-      Native apps for your Mac and iPhone, <span class="ds-accent"
-        >one subscription for all of them.</span
+      Hi, I’m Hugo. I build digital products, <span class="ds-accent"
+        >from the first idea to the last detail.</span
       >
     </h1>
     <p>
-      {`${INCLUDED_APPS_TEXT} for ${PLANS.monthly.price} ${PLANS.monthly.per}.`} Every app I ship next is included.
+      CTO at Vitruve. An architectural and civil engineer who moved into software, with almost a
+      decade of building products where design and engineering meet.
     </p>
     <p class="ds-actions">
-      <a class="ds-button" href="/subscription"><Icon name="credit-card" />Subscribe</a><a
+      <a class="ds-button" href="#contact"><Icon name="mail" />Say hello</a><a
         class="ds-more"
-        href="#apps">See the apps<Icon name="arrow-right" /></a
+        href="#about">More about me<Icon name="arrow-right" /></a
       >
     </p>
   </section>
 
-  <section class="ds-section" id="apps">
-    <h2>Four apps, built the way I want my own tools to work</h2>
+  <section class="ds-section" id="about">
+    <p class="ds-eyebrow">About me</p>
+    <h2>From building sites <span class="ds-muted">to building software.</span></h2>
     <p>
-      Every one is written in Swift for Apple silicon, with the look and behavior of the system. <span
-        class="ds-muted">I build each one for my own work first.</span
+      I started in construction. I hold degrees in architectural and civil engineering and worked in
+      the field for a few years before I turned to software in 2017.
+    </p>
+    <p>
+      Since then I’ve led frontend teams at NPAW and Sygris, built games at Champion Games and taught
+      web development at Ironhack. Today I lead engineering and product at Vitruve. <span
+        class="ds-muted"
+        >I’m at my best working across every level of a product, from its first definition down to
+        the smallest implementation detail.</span
       >
     </p>
-    <ul class="ds-grid" data-columns="2">
+    <p>
+      Away from the desk I lift weights most days, and run and cycle. <span class="ds-muted"
+        >I read science fiction (Dune, Foundation, The Three-Body Problem), play the guitar I picked
+        up at 13, and used to make electronic music.</span
+      >
+    </p>
+  </section>
+
+  <section class="ds-section" id="projects">
+    <p class="ds-eyebrow">Projects</p>
+    <h2>Beyond the day job.</h2>
+    <ol class="ds-index">
+      <li>
+        <span class="ds-label">{MADRID_TECH_VALLEY.label}</span>
+        <div>
+          <h3>
+            {
+              MADRID_TECH_VALLEY.href ? (
+                <a href={MADRID_TECH_VALLEY.href}>{MADRID_TECH_VALLEY.name}</a>
+              ) : (
+                MADRID_TECH_VALLEY.name
+              )
+            }
+          </h3>
+          <p>{MADRID_TECH_VALLEY.lead}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ds-section" id="apps" data-band>
+    <ul class="ds-appicons">
       {
-        PAID_APPS.map(app => (
+        PAID_APPS.filter(app => app.icon).map(app => (
           <li>
-            <h3>
-              <a href={`#${app.id}`}>{app.name}</a>
-            </h3>
-            <p>{app.summary}</p>
+            <Image src={app.icon!} alt={app.name} width={144} height={144} />
           </li>
         ))
       }
     </ul>
-  </section>
-
-  {
-    PAID_APPS.map(app => (
-      <section class="ds-section" id={app.id}>
-        <h2>{app.headline}</h2>
-        <p>
-          {app.lead} <span class="ds-muted">{app.detail}</span>
-        </p>
-        <ul>
-          {app.highlights.map(item => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <p>
-          <span class="ds-label">
-            {app.platform}
-            {app.status && ` · ${app.status}`}
-          </span>
-        </p>
-        <p class="ds-actions">
-          <a class="ds-more" href={productUrl(app)}>
-            More about {app.name}
-            <Icon name="arrow-right" />
-          </a>
-        </p>
-        {app.image && (
-          <figure class="ds-wide">
-            <div class="ds-media">
-              <Image src={app.image.src} alt={app.image.alt} widths={[900, 1800]} sizes="(min-width: 52rem) 51.25rem, 100vw" />
-            </div>
-            <figcaption class="ds-caption">
-              <span class="ds-label">{app.image.caption}</span>
-            </figcaption>
-          </figure>
-        )}
-      </section>
-    ))
-  }
-
-  <section class="ds-section" id="pricing">
-    <h2>One price for every app</h2>
+    <p class="ds-kicker">{PAID_APPS.map(app => app.name).join(', ')}</p>
+    <h2>My software stack. <span class="ds-muted">Native apps I use every day.</span></h2>
     <p>
-      Pay monthly or yearly; both unlock everything. <span class="ds-muted"
-        >Prices include VAT. Cancel any time and keep access until the period ends. Read the <a
-          href="/terms">terms</a
-        > and the <a href="/privacy">privacy policy</a>.</span
-      >
+      <span class="ds-muted">Each one began as a tool for my own work.</span> One subscription gives you all of
+      them, <span class="ds-muted">on every Mac and iPhone you sign in on.</span>
     </p>
-    <ul class="ds-grid" data-columns="2">
-      <li>
-        <h3>{PLANS.yearly.price} {PLANS.yearly.per}</h3>
-        <p>Saves {YEARLY_SAVING} on paying monthly.</p>
-      </li>
-      <li>
-        <h3>{PLANS.monthly.price} {PLANS.monthly.per}</h3>
-        <p>For trying everything without a commitment.</p>
-      </li>
+    <ul class="ds-cards">
+      {
+        PAID_APPS.map(app => (
+          <li id={app.id}>
+            <a class="ds-card" href={productUrl(app)} aria-label={app.name}>
+              {app.image ? (
+                <Image src={app.image.src} alt={app.image.alt} widths={[640, 1280]} sizes="(min-width: 52rem) 25rem, 100vw" />
+              ) : (
+                app.icon && <Image class="ds-appicon" src={app.icon} alt="" width={256} height={256} />
+              )}
+            </a>
+            <p>
+              <strong>
+                <a href={productUrl(app)}>{app.name}.</a>
+              </strong>{' '}
+              <span>{app.summary}</span>
+            </p>
+            <span class="ds-label">
+              {device(app.platform)}
+              {app.status && ` · ${app.status}`}
+            </span>
+          </li>
+        ))
+      }
     </ul>
+    <p>
+      {PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, for every
+      app here and every one I add. <span class="ds-muted">Prices include VAT. Cancel any time.</span>
+    </p>
     <p class="ds-actions">
-      <a class="ds-button" href="/subscription"><Icon name="credit-card" />Subscribe</a><a
+      <a class="ds-button" href="/subscription"><Icon name="key" />Get access</a><a
         class="ds-more"
-        href="#questions">Questions<Icon name="arrow-right" /></a
+        href="/subscription#included">How it works<Icon name="arrow-right" /></a
       >
     </p>
   </section>
 
   <section class="ds-section" id="free">
-    <h2>Free and open source</h2>
+    <p class="ds-eyebrow">Free apps</p>
+    <h2>Tools I give away. <span class="ds-muted">Free, with no account.</span></h2>
+    <p>Made for my own work, and yours to download.</p>
+    <ul class="ds-bento">
+      {
+        FREE_APPS.map(app => {
+          const tile = FREE_TILES[app.name] ?? { span: 1, rows: 1 }
+          return (
+            <li
+              data-span={tile.span > 1 ? tile.span : undefined}
+              data-rows={tile.rows > 1 ? tile.rows : undefined}
+            >
+              {app.icon && <Image class="ds-appicon" src={app.icon} alt="" width={112} height={112} />}
+              <span class="ds-label">{app.label}</span>
+              <h3>
+                <a href={app.href}>{app.name}</a>
+              </h3>
+              <p>{app.description}</p>
+              <span class="ds-go"><Icon name="arrow-up-right" /></span>
+            </li>
+          )
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="ds-section" id="open-source" data-band>
+    <p class="ds-eyebrow">Open source</p>
+    <h2>Libraries that work as one. <span class="ds-muted">All on GitHub.</span></h2>
     <p>
-      The tools I build in the open stay free. <span class="ds-muted"
-        >No account needed; download them, read the code, send a fix.</span
+      The @hugocxl stack is behind everything I build. <span class="ds-muted"
+        >Below it, older work. All of it is free on <a href="https://github.com/hugocxl">GitHub</a
+        >.</span
       >
     </p>
-    <figure class="ds-wide">
-      <div class="ds-media">
-        <Image src={TAB_FIGURE.src} alt={TAB_FIGURE.alt} widths={[900, 1800]} sizes="(min-width: 52rem) 51.25rem, 100vw" />
-      </div>
-      <figcaption class="ds-caption">
-        <span class="ds-label">{TAB_FIGURE.caption}</span>
-      </figcaption>
-    </figure>
-    <ul class="ds-grid" data-columns="3">
+    <ul>
       {
-        FREE_APPS.map(app => (
+        [...STACK, ...OLDER_WORK].map(project => (
           <li>
-            <h3>
-              <a href={app.href}>{app.name}</a>
-            </h3>
-            <p>{app.description}</p>
+            {project.href ? <a href={project.href}>{project.name}</a> : project.name}{' '}
+            <span class="ds-muted">{project.description}</span>
           </li>
         ))
       }
     </ul>
   </section>
 
-  {
-    PROJECT_GROUPS.map(group => (
-      <section class="ds-section" id={group.id}>
-        <h2>{group.title}</h2>
-        <p>
-          {group.lead} {group.detail && <span class="ds-muted">{group.detail}</span>}
-        </p>
-        <ul class="ds-grid" data-columns={group.columns}>
-          {group.projects.map(project => (
-            <li>
-              <h3>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</h3>
-              <p>{project.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
-
-  <section class="ds-section" id="questions">
-    <h2>Questions</h2>
-    {
-      QUESTIONS.map(item => (
-        <p>
-          <strong>{item.q}</strong> <span class="ds-muted">{item.a}</span>
-        </p>
-      ))
-    }
-  </section>
-
-  <section class="ds-section" id="about">
-    <h2>Who makes them</h2>
-    <p>
-      I’m Hugo Corta, CTO at Vitruve, with almost a decade of building digital products. <span
-        class="ds-muted"
-        >I work where design and engineering meet, and I make these apps on my own time. I also
-        run Madrid Tech Valley, a private community in central Madrid for founders and engineers
-        building with AI.</span
-      >
-    </p>
-  </section>
-  <ol class="ds-index">
-    {
-      EXPERIENCE.map(item => (
-        <li>
-          <span class="ds-label">{item.date}</span>
-          <div>
-            <h3>
-              {item.role},{' '}
-              {item.href ? <a href={item.href}>{item.company}</a> : item.company}
-            </h3>
-            <p>{item.note ? `${item.description} ${item.note}` : item.description}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-
-  <section class="ds-section" id="gear">
-    <h2>What I use</h2>
-    <p>
-      The tools on my desk and on my wrist. <span class="ds-muted"
-        >Away from them I lift, run and cycle, read science fiction (Dune, Foundation and The
-        Three-Body Problem are favorites) and sometimes pick up my guitar.</span
-      >
-    </p>
-    <ul class="ds-grid" data-columns="3">
+  <section class="ds-section" id="experience">
+    <p class="ds-eyebrow">Experience</p>
+    <h2>Almost a decade <span class="ds-muted">of shipping products.</span></h2>
+    <ol class="ds-index">
       {
-        GEAR.map(item => (
+        EXPERIENCE.map(item => (
           <li>
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
+            <span class="ds-label">{item.date}</span>
+            <div>
+              <h3>
+                {item.role},{' '}
+                {item.href ? <a href={item.href}>{item.company}</a> : item.company}
+              </h3>
+              <p>{item.description}</p>
+            </div>
           </li>
         ))
+      }
+    </ol>
+  </section>
+
+  <section class="ds-section" id="gear" data-band>
+    <p class="ds-eyebrow">What I use</p>
+    <h2>On my desk <span class="ds-muted">and on my wrist.</span></h2>
+    <ul class="ds-bento">
+      {
+        GEAR_ORDER.map(id => {
+          const item = GEAR.find(gear => gear.id === id)!
+          return (
+            <li data-span="2">
+              <Image
+                class="ds-product"
+                src={item.image}
+                alt={item.name}
+                widths={[480, 960]}
+                sizes="(min-width: 52rem) 25rem, 100vw"
+              />
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+            </li>
+          )
+        })
       }
     </ul>
   </section>
 
   <section class="ds-section" id="contact">
-    <h2>Get in touch</h2>
+    <p class="ds-eyebrow">Contact</p>
+    <h2>Say hello.</h2>
     <p>
-      Questions about the apps or the subscription? Email me at <a href={email?.href}
-        >{email?.handle}</a
-      >. <span class="ds-muted"
-        >Most people know me as hugocxl online: {
+      Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
+        >I’m hugocxl everywhere else: {
           profiles.map((item, i) => (
             <>
               <a href={item.href}>{item.label}</a>

@@ -43,15 +43,15 @@ const year = new Date().getFullYear()
       import '@hugocxl/design/design.js'
     </script>
   </head>
-  <body class="ds" data-layout="plain">
+  <body class="ds" data-layout="showcase">
     <header class="ds-masthead">
       <a class="ds-wordmark" href="/">{product?.name ?? 'Hugo Corta'}</a>
       <nav aria-label="Main">
-        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Apps'}</a>
-        <a href={`${site}/#pricing`}><Icon name="tag" />Pricing</a>
-        <a href={`${site}/subscription`}><Icon name="user" />Subscription</a>
+        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Stack'}</a>
+        <a href={`${site}/#open-source`}><Icon name="code" />Open source</a>
+        <a href={`${site}/#about`}><Icon name="user" />About</a>
       </nav>
-      <a href="https://github.com/hugocxl">GitHub</a>
+      <a href={`${site}/subscription`}>Subscription</a>
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >

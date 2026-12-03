@@ -1,3 +1,10 @@
+import airpodsPro from '../assets/gear/airpods-pro.png'
+import garmin from '../assets/gear/garmin-tactix-delta.png'
+import iphone from '../assets/gear/iphone-17-pro-max.png'
+import kindle from '../assets/gear/kindle-oasis.png'
+import lofreeFlow from '../assets/gear/lofree-flow.png'
+import macbookAir from '../assets/gear/macbook-air-m2.png'
+
 export const EXPERIENCE = [
   {
     date: 'Dec 2023 – present',
@@ -45,32 +52,44 @@ export const EXPERIENCE = [
   }
 ]
 
+/** What I use. Photos are cut out on transparency, 1200×900, in src/assets/gear/. */
 export const GEAR = [
   {
+    id: 'lofree-flow',
     name: 'Lofree Flow',
+    image: lofreeFlow,
     description:
       'A low-profile mechanical keyboard, and the one I type best on.'
   },
   {
+    id: 'macbook-air-m2',
     name: 'MacBook Air M2',
+    image: macbookAir,
     description: 'Silent, with no fan, and enough for every project I build.'
   },
   {
+    id: 'airpods-pro',
     name: 'Apple AirPods Pro',
+    image: airpodsPro,
     description:
       'The best sound I’ve found in earbuds, with noise cancellation for focused work.'
   },
   {
-    name: 'Apple iPhone 11 Pro',
-    description:
-      'Still my phone. Apart from the camera, newer models don’t change much for me.'
+    id: 'iphone-17-pro-max',
+    name: 'Apple iPhone 17 Pro Max',
+    image: iphone,
+    description: 'The phone I carry every day, and where I try my iPhone apps.'
   },
   {
+    id: 'garmin-tactix-delta',
     name: 'Garmin Tactix Delta',
+    image: garmin,
     description: 'My sports watch for lifting, running and cycling.'
   },
   {
+    id: 'kindle-oasis',
     name: 'Kindle Oasis',
+    image: kindle,
     description: 'I read on it every night. The best screen I’ve read books on.'
   }
 ]

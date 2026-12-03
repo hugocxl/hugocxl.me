@@ -1,29 +1,78 @@
 ---
 import Icon from '../components/Icon.astro'
-import { PAID_APPS } from '../data/products'
-import { SUBSCRIPTION_API, PLANS } from '../data/subscription'
+import { PAID_APPS, productUrl } from '../data/products'
+import { PLANS, QUESTIONS, SUBSCRIPTION_API, YEARLY_SAVING } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const apps = PAID_APPS
 const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
+/** The platform, without versions: "Mac" or "iPhone". */
+const device = (platform: string) => platform.split(' · ')[0]
 ---
 
 <Base
   title="Subscription · Hugo Corta"
-  description={`One subscription for every app I sell: ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
+  description={`My personal software stack: every app I build for my own work, ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
 >
-  <hgroup class="ds-title">
-    <h1>Subscription</h1>
+  <section class="ds-hero">
+    <p class="ds-eyebrow">Subscription</p>
+    <h1>My personal software stack, <span class="ds-accent">yours to work with.</span></h1>
     <p>
-      One subscription for every app I sell. <span class="ds-muted"
-        >{PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, prices
-        include VAT.</span
+      These are the apps I build for my own work and use every day. Subscribe and you get all of
+      them, on every Mac and iPhone you sign in on, to work the way I do.
+    </p>
+    <p class="ds-actions">
+      <a class="ds-button" href="#access"><Icon name="key" />Get access</a><a
+        class="ds-more"
+        href="#included">What’s included<Icon name="arrow-right" /></a
       >
     </p>
-  </hgroup>
+  </section>
 
-  <section class="ds-section" id="subscription" data-subscription data-api={SUBSCRIPTION_API}>
-    <h2>Your subscription</h2>
+  <section class="ds-section" id="included">
+    <h2>What’s included</h2>
+    <p>
+      Every app in the stack. <span class="ds-muted"
+        >Apps I add later join at the same price. Tab, Snapshot and everything open source stay free.</span
+      >
+    </p>
+    <ul class="ds-bento">
+      {
+        apps.map(app => (
+          <li data-span="2">
+            <span class="ds-label">
+              {device(app.platform)}
+              {app.status && ` · ${app.status}`}
+            </span>
+            <h3>
+              <a href={productUrl(app)}>{app.name}</a>
+            </h3>
+            <p>{app.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="ds-section" id="access" data-subscription data-api={SUBSCRIPTION_API}>
+    <h2>Get access</h2>
+    <p>
+      One subscription, two ways to pay. <span class="ds-muted"
+        >Both unlock everything. Prices include VAT, and you can cancel any time.</span
+      >
+    </p>
+    <ul class="ds-bento">
+      <li data-span="2">
+        <span class="ds-label">Yearly · Saves {YEARLY_SAVING}</span>
+        <h3>{PLANS.yearly.price} {PLANS.yearly.per}</h3>
+        <p>The whole stack for a year, for less than ten months of monthly.</p>
+      </li>
+      <li data-span="2">
+        <span class="ds-label">Monthly</span>
+        <h3>{PLANS.monthly.price} {PLANS.monthly.per}</h3>
+        <p>Try everything without a commitment.</p>
+      </li>
+    </ul>
 
     <p data-view="loading">Checking your subscription.</p>
 
@@ -31,8 +80,9 @@ const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
 
     <div data-view="signed-out" hidden>
       <p>
-        Sign in to subscribe or manage your subscription. <span class="ds-muted"
-          >Use the same Apple account in every app and it unlocks there too.</span
+        Sign in with Apple to subscribe. <span class="ds-muted"
+          >Use the same Apple account in each app and it unlocks there too. There’s no password to
+          make up.</span
         >
       </p>
       <p class="ds-actions">
@@ -43,7 +93,7 @@ const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
     <div data-view="subscribe" hidden>
       <p>
         <span data-lapsed hidden>Your subscription has ended. </span>Pick a plan to unlock every app.
-        <span class="ds-muted">You can cancel any time and keep access until the period ends. By subscribing you agree to the <a href="/terms">terms</a> and the <a href="/privacy">privacy policy</a>.</span>
+        <span class="ds-muted">By subscribing you agree to the <a href="/terms">terms</a> and the <a href="/privacy">privacy policy</a>.</span>
       </p>
       <p class="ds-actions">
         <button class="ds-button" type="button" data-checkout="yearly"
@@ -116,42 +166,33 @@ const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
     </p>
   </section>
 
-  <section class="ds-section">
-    <h2>What’s included</h2>
-    <p>
-      Every paid app, on every Mac and iPhone you sign in on. <span class="ds-muted"
-        >New apps join the subscription when they ship. Tab, Snapshot and everything open source
-        stay free.</span
-      >
-    </p>
-    <ul class="ds-grid" data-columns="2">
-      {
-        apps.map(app => (
-          <li>
-            <h3>
-              <a href={`/#${app.id}`}>{app.name}</a>
-            </h3>
-            <p>{app.summary}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="ds-section" id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Sign in with your Apple account, here or in any of the apps.</li>
+      <li>
+        Pick yearly or monthly. <span class="ds-muted"
+          >Polar handles the payment, VAT and receipts. On iPhone you can also subscribe through the
+          App Store.</span
+        >
+      </li>
+      <li>
+        Download the Mac apps from this page and get the iPhone apps from the App Store. <span
+          class="ds-muted">Sign in to each with the same Apple account and it unlocks.</span
+        >
+      </li>
+    </ol>
   </section>
 
-  <section class="ds-section">
-    <h2>How billing works</h2>
-    <p>
-      Payments on this site go through Polar, which sells on my behalf and handles VAT and
-      receipts. <span class="ds-muted"
-        >On iPhone you can also subscribe in the app through the App Store. Either way it is one
-        subscription on one account; manage it where you bought it.</span
-      >
-    </p>
-    <p>
-      Apps keep working offline for 14 days after they last checked your subscription. <span
-        class="ds-muted">They only send your account token, never anything about how you use them.</span
-      >
-    </p>
+  <section class="ds-section" id="questions">
+    <h2>Questions</h2>
+    {
+      QUESTIONS.map(item => (
+        <p>
+          <strong>{item.q}</strong> <span class="ds-muted">{item.a}</span>
+        </p>
+      ))
+    }
   </section>
 </Base>
 

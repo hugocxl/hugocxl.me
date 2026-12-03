@@ -1,8 +1,15 @@
 import type { ImageMetadata } from 'astro'
-import filmatteImage from '../assets/filmatte.png'
-import macboxImage from '../assets/macbox.png'
-import superroutineImage from '../assets/superroutine.png'
-import tabImage from '../assets/tab.png'
+import filmatteImage from '../assets/apps/filmatte.png'
+import macboxImage from '../assets/apps/macbox.png'
+import screencapImage from '../assets/apps/screencap.png'
+import superroutineImage from '../assets/apps/superroutine.png'
+import tabImage from '../assets/apps/tab.png'
+import filmatteIcon from '../assets/icons/filmatte.png'
+import macboxIcon from '../assets/icons/macbox.png'
+import screencapIcon from '../assets/icons/screencap.png'
+import snapshotIcon from '../assets/icons/snapshot.png'
+import superroutineIcon from '../assets/icons/superroutine.png'
+import tabIcon from '../assets/icons/tab.png'
 
 export interface ProductSection {
   /** States a benefit. */
@@ -36,6 +43,8 @@ export interface Product {
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
   image?: { src: ImageMetadata; alt: string; caption: string }
+  /** The app icon, 512 px PNG rendered from the app's design/icon/AppIcon.svg, in src/assets/icons/. */
+  icon?: ImageMetadata
   /** Answers to common questions, shown as the support section of the product page. */
   faq?: { question: string; answer: string }[]
 }
@@ -44,6 +53,7 @@ export interface Product {
 export const PAID_APPS: Product[] = [
   {
     id: 'filmatte',
+    icon: filmatteIcon,
     name: 'Filmatte',
     domain: 'filmatte.hugocxl.com',
     summary: 'A video editor for the Mac with an AI agent built in.',
@@ -100,6 +110,7 @@ export const PAID_APPS: Product[] = [
   },
   {
     id: 'macbox',
+    icon: macboxIcon,
     name: 'MacBox',
     domain: 'macbox.hugocxl.com',
     summary:
@@ -153,6 +164,7 @@ export const PAID_APPS: Product[] = [
   },
   {
     id: 'screencap',
+    icon: screencapIcon,
     name: 'Screencap',
     domain: 'screencap.hugocxl.com',
     summary:
@@ -196,10 +208,16 @@ export const PAID_APPS: Product[] = [
         detail: 'Nothing is uploaded anywhere.'
       }
     ],
-    platform: 'Mac · macOS 26 · Apple silicon'
+    platform: 'Mac · macOS 26 · Apple silicon',
+    image: {
+      src: screencapImage,
+      alt: 'The Screencap welcome window on an orange backdrop.',
+      caption: 'Fig. 01 / Screencap on macOS'
+    }
   },
   {
     id: 'superroutine',
+    icon: superroutineIcon,
     name: 'Superroutine',
     domain: 'superroutine.hugocxl.com',
     summary:
@@ -304,35 +322,43 @@ export const PAID_APPS: Product[] = [
 export interface FreeApp {
   name: string
   href: string
+  /** Platform or kind, as a label. */
+  label: string
   description: string
+  image?: { src: ImageMetadata; alt: string }
+  /** The app icon, square, shown on tiles. */
+  icon?: ImageMetadata
 }
 
 export const FREE_APPS: FreeApp[] = [
   {
     name: 'Tab',
+    icon: tabIcon,
     href: 'https://hugocxl.github.io/tab/',
+    label: 'Mac · Free and open source',
     description:
-      'A native terminal multiplexer and agent development environment for the Mac.'
+      'A native terminal multiplexer and agent development environment for the Mac.',
+    image: {
+      src: tabImage,
+      alt: 'The Tab window with terminals and an agent side by side.'
+    }
   },
   {
     name: 'Snapshot',
+    icon: snapshotIcon,
     href: 'https://snapshot.hugocxl.com/',
+    label: 'Mac · Free',
     description:
       'Capture your Mac’s screen with both Command keys and paste the file path into your tools.'
   },
   {
     name: 'Agentkit',
     href: 'https://hugocxl.github.io/agentkit/',
+    label: 'Swift package · Open source',
     description:
       'Native AI conversations for Mac apps, on the local Claude Code and Codex CLIs.'
   }
 ]
-
-export const TAB_FIGURE = {
-  src: tabImage,
-  alt: 'The Tab window with terminals and an agent side by side.',
-  caption: 'Fig. 02 / Tab, free and open source'
-}
 
 export function productUrl(product: Product): string {
   return `https://${product.domain}/`
