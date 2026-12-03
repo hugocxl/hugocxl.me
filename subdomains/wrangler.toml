@@ -6,6 +6,8 @@ compatibility_date = "2026-11-01"
 routes = [
   { pattern = "filmatte.hugocxl.com", custom_domain = true },
   { pattern = "macbox.hugocxl.com", custom_domain = true },
-  { pattern = "screen-director.hugocxl.com", custom_domain = true },
-  { pattern = "superroutine.hugocxl.com", custom_domain = true }
+  { pattern = "screencap.hugocxl.com", custom_domain = true },
+  { pattern = "superroutine.hugocxl.com", custom_domain = true },
+  # Old name of Screencap; the worker redirects it.
+  { pattern = "screen-director.hugocxl.com", custom_domain = true }
 ]

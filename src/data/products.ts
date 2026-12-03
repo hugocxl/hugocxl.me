@@ -152,13 +152,13 @@ export const PAID_APPS: Product[] = [
     }
   },
   {
-    id: 'screen-director',
-    name: 'Screen Director',
-    domain: 'screen-director.hugocxl.com',
+    id: 'screencap',
+    name: 'Screencap',
+    domain: 'screencap.hugocxl.com',
     summary:
       'Screen recording with webcam, cursor tracking and Metal effects, kept on your Mac.',
     headline:
-      'Screen Director records your screen and keeps every frame on your Mac.',
+      'Screencap records your screen and keeps every frame on your Mac.',
     hero: {
       text: 'Screen recordings that look produced,',
       accent: 'and never leave your Mac.'

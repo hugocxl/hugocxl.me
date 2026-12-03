@@ -4,13 +4,19 @@
 export const APPS = {
   'filmatte.hugocxl.com': 'filmatte',
   'macbox.hugocxl.com': 'macbox',
-  'screen-director.hugocxl.com': 'screen-director',
+  'screencap.hugocxl.com': 'screencap',
   'superroutine.hugocxl.com': 'superroutine'
 }
 export const ORIGIN = 'https://hugocxl.com'
+/** Old product subdomains, sent to the app's new one with the same path. */
+export const RENAMED = {
+  'screen-director.hugocxl.com': 'screencap.hugocxl.com'
+}
 
 /** Where a request on a product subdomain is answered from: { proxy } or { redirect }. */
 export function route(host, pathname, search = '') {
+  if (RENAMED[host])
+    return { redirect: `https://${RENAMED[host]}${pathname}${search}` }
   const app = APPS[host]
   if (!app) return { redirect: `${ORIGIN}${pathname}${search}` }
   if (pathname === '/' || pathname === '/index.html')
