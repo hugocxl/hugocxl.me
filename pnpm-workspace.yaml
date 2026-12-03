@@ -1,4 +1,2 @@
 minimumReleaseAgeExclude:
-  - '@hugocxl/design@0.1.0'
-  - '@hugocxl/icons@0.2.47'
-  - '@hugocxl/ai@0.1.12'
+  - '@hugocxl/*'
