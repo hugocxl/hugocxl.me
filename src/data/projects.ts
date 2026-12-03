@@ -118,7 +118,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
         description: 'How I set up my Mac.'
       },
       {
-        name: 'hugocxl.me',
+        name: 'hugocxl.com',
         href: 'https://github.com/hugocxl/hugocxl.me',
         description: 'This site, built with Astro and @hugocxl/design.'
       }

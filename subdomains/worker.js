@@ -1,13 +1,13 @@
-// Serves each product page at <app>.hugocxl.me while the site stays one static build at
-// hugocxl.me (GitHub Pages). The page is fetched from hugocxl.me/<app>/; its assets come from
+// Serves each product page at <app>.hugocxl.com while the site stays one static build at
+// hugocxl.com (GitHub Pages). The page is fetched from hugocxl.com/<app>/; its assets come from
 // the same build; any other path goes to the main site.
 export const APPS = {
-  'filmatte.hugocxl.me': 'filmatte',
-  'macbox.hugocxl.me': 'macbox',
-  'screen-director.hugocxl.me': 'screen-director',
-  'superroutine.hugocxl.me': 'superroutine'
+  'filmatte.hugocxl.com': 'filmatte',
+  'macbox.hugocxl.com': 'macbox',
+  'screen-director.hugocxl.com': 'screen-director',
+  'superroutine.hugocxl.com': 'superroutine'
 }
-export const ORIGIN = 'https://hugocxl.me'
+export const ORIGIN = 'https://hugocxl.com'
 
 /** Where a request on a product subdomain is answered from: { proxy } or { redirect }. */
 export function route(host, pathname, search = '') {

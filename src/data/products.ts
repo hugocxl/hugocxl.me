@@ -43,7 +43,7 @@ export const PAID_APPS: Product[] = [
   {
     id: 'filmatte',
     name: 'Filmatte',
-    domain: 'filmatte.hugocxl.me',
+    domain: 'filmatte.hugocxl.com',
     summary: 'A video editor for the Mac with an AI agent built in.',
     headline:
       'Filmatte edits video with an AI agent that uses the same tools you do.',
@@ -99,7 +99,7 @@ export const PAID_APPS: Product[] = [
   {
     id: 'macbox',
     name: 'Macbox',
-    domain: 'macbox.hugocxl.me',
+    domain: 'macbox.hugocxl.com',
     summary:
       'Play Windows Steam games on Apple silicon, or stream them from another Mac.',
     headline:
@@ -152,7 +152,7 @@ export const PAID_APPS: Product[] = [
   {
     id: 'screen-director',
     name: 'Screen Director',
-    domain: 'screen-director.hugocxl.me',
+    domain: 'screen-director.hugocxl.com',
     summary:
       'Screen recording with webcam, cursor tracking and Metal effects, kept on your Mac.',
     headline:
@@ -199,7 +199,7 @@ export const PAID_APPS: Product[] = [
   {
     id: 'superroutine',
     name: 'Superroutine',
-    domain: 'superroutine.hugocxl.me',
+    domain: 'superroutine.hugocxl.com',
     summary:
       'Your calendar, reminders, tasks, habits and moods in one daily list.',
     headline: 'Superroutine puts your whole day in one list.',

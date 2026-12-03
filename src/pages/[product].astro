@@ -1,5 +1,5 @@
 ---
-// One product page per paid app, served at <app>.hugocxl.me by the subdomains worker.
+// One product page per paid app, served at <app>.hugocxl.com by the subdomains worker.
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
 import { PAID_APPS, type Product, productUrl } from '../data/products'
@@ -18,7 +18,7 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
 
 <Base
   title={`${product.name} · ${product.summary}`}
-  description={`${product.lead} Included in the hugocxl.me subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
+  description={`${product.lead} Included in the hugocxl.com subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
   product={{ name: product.name, url: productUrl(product) }}
 >
   <section class="ds-hero">
@@ -82,7 +82,7 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
   <section class="ds-section" id="get">
     <h2>Get {product.name}</h2>
     <p>
-      {product.name} comes with the hugocxl.me subscription: {INCLUDED_APPS_TEXT} for {
+      {product.name} comes with the hugocxl.com subscription: {INCLUDED_APPS_TEXT} for {
         `${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}`
       }. <span class="ds-muted"
         >Prices include VAT. Cancel any time and keep access until the period ends.</span
