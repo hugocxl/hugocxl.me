@@ -33,8 +33,8 @@ export interface Product {
   platform: string
   /** Said plainly when the app is not finished. */
   status?: string
-  /** A way to get it outside the subscription download, such as a beta. */
-  beta?: { label: string; href: string }
+  /** iOS apps come from the App Store, not a download. */
+  appStore?: boolean
   image?: { src: ImageMetadata; alt: string; caption: string }
 }
 
@@ -237,11 +237,8 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'iPhone · iOS 26',
-    status: 'In beta on TestFlight.',
-    beta: {
-      label: 'Join the beta on TestFlight',
-      href: 'https://testflight.apple.com/join/7a7tvHrt'
-    },
+    status: 'Coming to the App Store.',
+    appStore: true,
     image: {
       src: superroutineImage,
       alt: 'Three iPhones showing Superroutine: a month calendar, the day’s checklist and weekly insights.',

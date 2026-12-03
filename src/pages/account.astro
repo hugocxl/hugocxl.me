@@ -85,17 +85,17 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
     <ul class="ds-grid" data-columns="2">
       {
         apps.map(app => (
-          <li data-download={app.beta ? undefined : app.id}>
+          <li data-download={app.appStore ? undefined : app.id}>
             <h3>
-              {app.beta ? (
-                <a href={app.beta.href}>{app.name} on TestFlight</a>
+              {app.appStore ? (
+                <span>{app.name}</span>
               ) : (
                 <a href={`${ACCOUNT_API}/v1/downloads/${app.id}`} data-download-link>
                   Download {app.name}
                 </a>
               )}
             </h3>
-            <p data-download-info>{app.beta ? `${app.platform}. ${app.status ?? ''}` : app.platform}</p>
+            <p data-download-info>{app.appStore ? `${app.platform}. ${app.status ?? ''}` : app.platform}</p>
           </li>
         ))
       }

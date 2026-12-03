@@ -26,31 +26,14 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
     <h1>{product.hero.text} <span class="ds-accent">{product.hero.accent}</span></h1>
     <p>{product.lead}</p>
     <p class="ds-actions">
-      {
-        product.beta ? (
-          <>
-            <a class="ds-button" href={product.beta.href}>
-              <Icon name="download" />
-              {product.beta.label}
-            </a>
-            <a class="ds-more" href={subscribe}>
-              Get the subscription
-              <Icon name="arrow-right" />
-            </a>
-          </>
-        ) : (
-          <>
-            <a class="ds-button" href={subscribe}>
-              <Icon name="credit-card" />
-              Get {product.name}
-            </a>
-            <a class="ds-more" href="#features">
-              See what it does
-              <Icon name="arrow-right" />
-            </a>
-          </>
-        )
-      }
+      <a class="ds-button" href={subscribe}>
+        <Icon name="credit-card" />
+        Get {product.name}
+      </a>
+      <a class="ds-more" href="#features">
+        See what it does
+        <Icon name="arrow-right" />
+      </a>
     </p>
   </section>
 

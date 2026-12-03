@@ -1,5 +1,4 @@
 ---
-import { PAID_APPS } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
@@ -72,9 +71,8 @@ const UPDATED = '3 December 2026'
       While you’re subscribed, you may use the apps for personal and professional work on devices
       you use. <span class="ds-muted"
         >The account is for one person; don’t share it. You may not resell, redistribute or
-        reverse engineer the apps, or get around the subscription check. Apps marked as beta, such
-        as {PAID_APPS.filter(app => app.status).map(app => app.name).join(' and ')}, may change and
-        have rough edges.</span
+        reverse engineer the apps, or get around the subscription check. The apps work only while
+        your subscription is active; there is no free version.</span
       >
     </p>
     <p>
