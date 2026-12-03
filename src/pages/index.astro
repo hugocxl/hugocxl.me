@@ -2,6 +2,7 @@
 import Icon from '../components/Icon.astro'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
 import { PROJECT_GROUPS } from '../data/projects'
+import { INCLUDED_APPS, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
@@ -56,6 +57,20 @@ const profiles = CONTACT.filter(item => item !== email)
       </section>
     ))
   }
+
+  <section class="ds-section" id="subscription">
+    <h2>One subscription for my apps</h2>
+    <p>
+      {INCLUDED_APPS.slice(0, -1).join(', ')} and {INCLUDED_APPS.at(-1)} for {PLANS.monthly.price}
+      {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}. <span class="ds-muted"
+        >One account on every Mac and iPhone. Tab, Quickshot and the open-source projects stay
+        free.</span
+      >
+    </p>
+    <p class="ds-actions">
+      <a class="ds-more" href="/account">See the subscription<Icon name="arrow-right" /></a>
+    </p>
+  </section>
 
   <section class="ds-section" id="experience">
     <h2>Where I’ve worked</h2>
