@@ -100,40 +100,40 @@ export const PAID_APPS: Product[] = [
   },
   {
     id: 'macbox',
-    name: 'Macbox',
+    name: 'MacBox',
     domain: 'macbox.hugocxl.com',
     summary:
       'Play Windows Steam games on Apple silicon, or stream them from another Mac.',
     headline:
-      'Macbox plays your Windows Steam games on a Mac, or streams them from another one.',
+      'MacBox plays your Windows Steam games on a Mac, or streams them from another one.',
     hero: {
       text: 'Your Windows Steam games on your Mac,',
       accent: 'one click from Play.'
     },
-    lead: 'Open Macbox, click Play and the game starts.',
+    lead: 'Open MacBox, click Play and the game starts.',
     detail:
       'It sets up Wine, Rosetta 2, D3DMetal, Steam and publisher launchers for you, and tunes graphics for each Mac.',
     highlights: [
-      'Each game gets its own isolated setup, and Steam sign-in happens inside Macbox.',
+      'Each game gets its own isolated setup, and Steam sign-in happens inside MacBox.',
       'Games with a Mac version play that version, from the same Play button.',
       'Stream from another Mac on your network with hardware HEVC encoding.'
     ],
     sections: [
       {
         title: 'Nothing to configure',
-        lead: 'Macbox handles Wine, Rosetta 2, Apple’s D3DMetal, Steam and publisher launchers.',
+        lead: 'MacBox handles Wine, Rosetta 2, Apple’s D3DMetal, Steam and publisher launchers.',
         detail:
           'Each game gets its own isolated setup, and graphics settings are tuned for the Mac it runs on.'
       },
       {
         title: 'Sign in to Steam once',
-        lead: 'Sign in with your password or a QR code, inside Macbox.',
+        lead: 'Sign in with your password or a QR code, inside MacBox.',
         detail:
           'Your library shows up with what’s installed, what’s downloading and what you played last.'
       },
       {
         title: 'Mac versions included',
-        lead: 'When a game has a Mac version, such as Cyberpunk 2077, Macbox plays that version.',
+        lead: 'When a game has a Mac version, such as Cyberpunk 2077, MacBox plays that version.',
         detail:
           'Same sign-in, same Play button, same per-Mac settings. Steam for Mac runs out of sight.'
       },
@@ -147,8 +147,8 @@ export const PAID_APPS: Product[] = [
     platform: 'Mac · Apple silicon',
     image: {
       src: macboxImage,
-      alt: 'The Macbox home screen: a large Play banner for the last game played and rows of games installed on your Macs and in your Steam library.',
-      caption: 'Fig. 01 / Macbox on macOS'
+      alt: 'The MacBox home screen: a large Play banner for the last game played and rows of games installed on your Macs and in your Steam library.',
+      caption: 'Fig. 01 / MacBox on macOS'
     }
   },
   {
