@@ -36,6 +36,8 @@ export interface Product {
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
   image?: { src: ImageMetadata; alt: string; caption: string }
+  /** Answers to common questions, shown as the support section of the product page. */
+  faq?: { question: string; answer: string }[]
 }
 
 /** Apps in the subscription. Claims come from each app's README; keep them in step. */
@@ -234,6 +236,58 @@ export const PAID_APPS: Product[] = [
         title: 'Your data, your iCloud',
         lead: 'Superroutine reads the Calendar and Reminders you already use and syncs through your own iCloud.',
         detail: 'Arrange the Home dashboard the way you like it.'
+      }
+    ],
+    faq: [
+      {
+        question: 'How do I customize my dashboard?',
+        answer:
+          'Tap the edit button to enter customization mode. Add widgets from the library, remove the ones you don’t need and reorder them by dragging. To start fresh, use the reset option to restore the default layout.'
+      },
+      {
+        question: 'How do I sync my calendar and reminders?',
+        answer:
+          'Superroutine reads Apple Calendar and Apple Reminders. The first time you open it, you’re asked to grant access; after that your events and reminders appear in your list next to your tasks and habits. You can change this any time in Settings > Privacy & Security > Calendars and Reminders. If you use Google Calendar, add it to Apple Calendar first.'
+      },
+      {
+        question: 'How do I create and manage habits?',
+        answer:
+          'Tap the add button and choose Habit. Set a daily, weekly or custom repeat. Habits appear in your list alongside events and tasks, and you complete them by tapping.'
+      },
+      {
+        question: 'How does mood tracking work?',
+        answer:
+          'Add the Mood Entry widget to your dashboard to log how you feel during the day. The Monthly Mood widget shows your entries over time so you can spot patterns.'
+      },
+      {
+        question: 'What do the completion widgets show?',
+        answer:
+          'The Daily widget shows today’s progress, Weekly and Monthly show broader trends, and Yearly shows a contribution grid of your whole year.'
+      },
+      {
+        question: 'Why aren’t my calendar events showing?',
+        answer:
+          'First check that Superroutine has permission in Settings > Privacy & Security > Calendars. If it does, force-close and reopen the app, and make sure the events exist in Apple Calendar and not only in a third-party app. If they still don’t appear, email me with your device model and iOS version.'
+      },
+      {
+        question: 'Is my data secure?',
+        answer:
+          'Your tasks, habits and moods stay on your device and sync through your own iCloud. Calendar and Reminders are read through Apple’s APIs and only with the access you grant. I don’t sell or share your data. The privacy page has the details.'
+      },
+      {
+        question: 'How do I cancel or manage my subscription?',
+        answer:
+          'Superroutine comes with the hugocxl.com subscription. If you bought it on the website, cancel on your account page. If you bought it in the App Store, go to Settings > your name > Subscriptions. You keep access until the end of the period you paid for.'
+      },
+      {
+        question: 'Does Superroutine drain my battery?',
+        answer:
+          'It’s built to be light and uses Apple’s background refresh to stay in step with Calendar and Reminders. If you see unusual use, check Settings > Battery and write to me.'
+      },
+      {
+        question: 'Can I export or back up my data?',
+        answer:
+          'Tasks and habits you create live on your device and in your iCloud device backup. Calendar events and reminders live in Apple’s apps and sync through iCloud. More export options may come later.'
       }
     ],
     platform: 'iPhone · iOS 26',

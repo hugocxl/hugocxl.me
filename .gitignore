@@ -151,7 +151,6 @@ common/autoinstallers/*/.npmrc
 # yarn v2
 .yarn
 .pnp.*
-.vercel
 
 # Sound recordings copied from @hugocxl/sounds at build time
 public/sounds/

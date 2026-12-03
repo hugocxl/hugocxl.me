@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
 import { PAID_APPS, type Product, productUrl } from '../data/products'
+import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
 const subscribe = `${site}/account`
+const email = CONTACT.find(item => item.label === 'Email')
 const others = PAID_APPS.filter(app => app.id !== product.id)
 ---
 
@@ -77,6 +79,32 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
         </p>
       </section>
     ))
+  }
+
+  {
+    product.faq && (
+      <section class="ds-section" id="support">
+        <h2>Support</h2>
+        <p>
+          Answers to common questions about {product.name}.{' '}
+          <span class="ds-muted">
+            For anything else, write to <a href={email?.href}>{email?.handle}</a>. Include your
+            device model and system version.
+          </span>
+        </p>
+        <ol class="ds-index">
+          {product.faq.map((item, index) => (
+            <li>
+              <span class="ds-label">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
   }
 
   <section class="ds-section" id="get">
