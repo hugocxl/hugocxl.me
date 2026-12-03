@@ -32,22 +32,22 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
       },
       {
         name: '@hugocxl/icons',
-        href: 'https://hugocxl.github.io/stack/icons/',
+        href: 'https://github.com/hugocxl/icons',
         description: '2,233 rounded icons in Duotone, Solid and Stroke.'
       },
       {
         name: '@hugocxl/vectors',
-        href: 'https://hugocxl.github.io/stack/vectors/',
+        href: 'https://github.com/hugocxl/vectors',
         description: '2,000 isometric line illustrations.'
       },
       {
         name: '@hugocxl/sounds',
-        href: 'https://hugocxl.github.io/stack/sounds/',
+        href: 'https://github.com/hugocxl/sounds',
         description: 'Tactile interface sounds and haptics for the web.'
       },
       {
         name: '@hugocxl/ai',
-        href: 'https://hugocxl.github.io/stack/',
+        href: 'https://github.com/hugocxl/ai',
         description:
           'Sets up any project so every AI agent uses the stack the same way.'
       }

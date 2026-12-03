@@ -2,8 +2,8 @@
 
 My personal website, hosted at [hugocxl.com](https://hugocxl.com).
 
-Built with [Astro](https://astro.build) and the [@hugocxl stack](https://hugocxl.github.io/stack/):
-`@hugocxl/design-system`, `@hugocxl/icons`, `@hugocxl/vectors` and `@hugocxl/sounds`.
+Built with [Astro](https://astro.build) and the @hugocxl libraries (<https://github.com/hugocxl>):
+`@hugocxl/design`, `@hugocxl/icons`, `@hugocxl/vectors` and `@hugocxl/sounds`.
 
 ```sh
 pnpm install
