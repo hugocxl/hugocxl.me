@@ -10,6 +10,7 @@ export const PLANS = {
 /** Apps the subscription unlocks. Names match `PROJECT_GROUPS`. */
 export const INCLUDED_APPS = [
   'Filmatte',
+  'Macbox',
   'Screen Director',
   'Superroutine'
 ] as const
