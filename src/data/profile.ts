@@ -48,27 +48,30 @@ export const EXPERIENCE = [
 export const GEAR = [
   {
     name: 'Lofree Flow',
-    description: 'I love the typing experience this keyboard offers.'
+    description:
+      'A low-profile mechanical keyboard, and the one I type best on.'
   },
-  { name: 'MacBook Air M2', description: 'The M2 chip just rocks.' },
+  {
+    name: 'MacBook Air M2',
+    description: 'Silent, with no fan, and enough for every project I build.'
+  },
   {
     name: 'Apple AirPods Pro',
     description:
-      'The best sound quality I’ve found so far, and the noise cancellation is great.'
+      'The best sound I’ve found in earbuds, with noise cancellation for focused work.'
   },
   {
     name: 'Apple iPhone 11 Pro',
     description:
-      'I’m sticking with it; apart from the camera, newer models don’t change much for me.'
+      'Still my phone. Apart from the camera, newer models don’t change much for me.'
   },
   {
     name: 'Garmin Tactix Delta',
-    description: 'My sports watch. It works really well for my training.'
+    description: 'My sports watch for lifting, running and cycling.'
   },
   {
     name: 'Kindle Oasis',
-    description:
-      'I use it every night. The best reading experience on a device.'
+    description: 'I read on it every night. The best screen I’ve read books on.'
   }
 ]
 
@@ -76,25 +79,21 @@ export const CONTACT = [
   {
     label: 'Email',
     handle: 'corta.hugo@gmail.com',
-    href: 'mailto:corta.hugo@gmail.com',
-    icon: 'mail'
+    href: 'mailto:corta.hugo@gmail.com'
   },
   {
     label: 'GitHub',
     handle: '@hugocxl',
-    href: 'https://github.com/hugocxl',
-    icon: 'arrow-up-right'
+    href: 'https://github.com/hugocxl'
   },
   {
     label: 'X',
     handle: '@hugocxl',
-    href: 'https://x.com/hugocxl',
-    icon: 'arrow-up-right'
+    href: 'https://x.com/hugocxl'
   },
   {
     label: 'LinkedIn',
     handle: 'hugocxl',
-    href: 'https://linkedin.com/in/hugocxl',
-    icon: 'arrow-up-right'
+    href: 'https://linkedin.com/in/hugocxl'
   }
 ]

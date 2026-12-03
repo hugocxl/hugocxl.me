@@ -166,18 +166,12 @@ importers:
 
   .:
     dependencies:
-      '@hugocxl/design-system':
-        specifier: ^0.3.22
-        version: 0.3.22(@hugocxl/sounds@0.1.17)
+      '@hugocxl/design':
+        specifier: ^0.1.0
+        version: 0.1.0(react@19.3.1)
       '@hugocxl/icons':
-        specifier: ^0.2.45
-        version: 0.2.45
-      '@hugocxl/sounds':
-        specifier: ^0.1.17
-        version: 0.1.17
-      '@hugocxl/vectors':
-        specifier: ^0.1.29
-        version: 0.1.29
+        specifier: ^0.2.47
+        version: 0.2.47(react@19.3.1)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(yaml@2.9.1)
@@ -189,8 +183,8 @@ importers:
         specifier: ^2.3.11
         version: 2.6.9
       '@hugocxl/ai':
-        specifier: ^0.1.10
-        version: 0.1.10
+        specifier: ^0.1.12
+        version: 0.1.12
       husky:
         specifier: ^8.0.3
         version: 8.0.3
@@ -526,38 +520,22 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@hugocxl/ai@0.1.10':
-    resolution: {integrity: sha512-srYESnFCB1tFluv9TeUPd+/kcEoGd83n5nwAKAHnQy8hJW7NU/L7kM0+ygTwaXl/8MGi3Jrvh4pBFGIxfP9q+A==}
+  '@hugocxl/ai@0.1.12':
+    resolution: {integrity: sha512-3JVgbGdl7xnM2K5g2F5N726+e4MZ2uSXTlHEbRQBUZMnEE+ZsCoKKeX6PPLIz5Sr8mDb3AdhqffNWInpJ65vjA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@hugocxl/design-system@0.3.22':
-    resolution: {integrity: sha512-QlRo+N29IQ5J/Vwlh4uQXzyCN6aEfGG+GbrLmf0J/uY3XcBEACAdS+FJGT9RIYsZy1TahdPUYeUbrjZIFn45tw==}
-    peerDependencies:
-      '@hugocxl/sounds': ^0.1.14
-    peerDependenciesMeta:
-      '@hugocxl/sounds':
-        optional: true
-
-  '@hugocxl/icons@0.2.45':
-    resolution: {integrity: sha512-p67sZSeCClQULWvzGc8AruHr4T0ihSKe8qdImEH+7nNOdmuiR7aFWTMLXLkFr/pMi2iMPXCZYLLsblNbcxNKUw==}
+  '@hugocxl/design@0.1.0':
+    resolution: {integrity: sha512-AW/zMyC6YSRo3EuJFomFLHACCG+7mX7ZxCpFKO1AtQcz2XLdLsd4ZaHV8uiotI970IT1Baszb4PKjLYqiAZkHw==}
+    engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
-      react-native: '>=0.72'
-      react-native-svg: '>=13'
     peerDependenciesMeta:
       react:
         optional: true
-      react-native:
-        optional: true
-      react-native-svg:
-        optional: true
 
-  '@hugocxl/sounds@0.1.17':
-    resolution: {integrity: sha512-k3kwCbp5iGY6dwj5OND2XhSamuagHRN4rDXt44bFSGY6cWq3zRWqVGATvDWrOHtU/JTkXQKN4na2Ud/4dlsWVg==}
-
-  '@hugocxl/vectors@0.1.29':
-    resolution: {integrity: sha512-ri0JGPSxSARllf9V4+NSRXa0dpctxxXqx+2tPqRvjkxWZ+Qrq3LkblfeAy90jhGXkz2fMUhcnU16yxy7PLcRRA==}
+  '@hugocxl/icons@0.2.47':
+    resolution: {integrity: sha512-5UkI5R/gQ/BiInpQ4QjbfojkoOHd259cljH05bzEFg8VDqzEN8R2BVCjIx/LdjWzpCHEeRsf9td/k/Y7sjRy4A==}
     peerDependencies:
       react: '>=18'
       react-native: '>=0.72'
@@ -1711,6 +1689,10 @@ packages:
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
 
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
+    engines: {node: '>=0.10.0'}
+
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
@@ -2526,17 +2508,15 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@hugocxl/ai@0.1.10': {}
+  '@hugocxl/ai@0.1.12': {}
 
-  '@hugocxl/design-system@0.3.22(@hugocxl/sounds@0.1.17)':
+  '@hugocxl/design@0.1.0(react@19.3.1)':
     optionalDependencies:
-      '@hugocxl/sounds': 0.1.17
+      react: 19.3.1
 
-  '@hugocxl/icons@0.2.45': {}
-
-  '@hugocxl/sounds@0.1.17': {}
-
-  '@hugocxl/vectors@0.1.29': {}
+  '@hugocxl/icons@0.2.47(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
 
   '@img/colour@1.1.0':
     optional: true
@@ -3540,6 +3520,9 @@ snapshots:
   property-information@7.2.0: {}
 
   radix3@1.1.2: {}
+
+  react@19.3.1:
+    optional: true
 
   readdirp@5.1.1: {}
 

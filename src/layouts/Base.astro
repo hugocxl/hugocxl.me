@@ -1,15 +1,18 @@
 ---
-import '@hugocxl/design-system/ds.css'
-import themeScript from '@hugocxl/design-system/theme.js?raw'
+// Every page: the head, the masthead, the page column and the footer, in @hugocxl/design
+// markup. The site adds no CSS of its own.
+import '@hugocxl/design/css'
+import themeScript from '@hugocxl/design/theme.js?raw'
+import Icon from '../components/Icon.astro'
 
 interface Props {
   title: string
   description: string
-  layout?: 'plain' | 'field'
 }
 
-const { title, description, layout = 'plain' } = Astro.props
+const { title, description } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const year = new Date().getFullYear()
 ---
 
 <!doctype html>
@@ -33,16 +36,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <script is:inline set:html={themeScript} />
-  </head>
-  <body class="ds" data-layout={layout}>
-    <slot />
     <script>
-      import { setBaseUrl } from '@hugocxl/sounds'
-      import '@hugocxl/design-system/ds.js'
-      import '@hugocxl/design-system/sounds.js'
-
-      // Recordings load on first interaction, from the copies astro.config.mjs puts in /sounds/.
-      setBaseUrl('/sounds/')
+      import '@hugocxl/design/design.js'
     </script>
+  </head>
+  <body class="ds" data-layout="plain">
+    <header class="ds-masthead">
+      <a class="ds-wordmark" href="/">Hugo Corta</a>
+      <nav aria-label="Main">
+        <a href="#projects"><Icon name="folder" />Projects</a>
+        <a href="#experience"><Icon name="briefcase" />Experience</a>
+      </nav>
+      <a href="https://github.com/hugocxl">GitHub</a>
+      <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
+        ><Icon name="contrast" /></button
+      >
+    </header>
+    <main>
+      <article class="ds-column ds-opening">
+        <slot />
+      </article>
+    </main>
+    <footer class="ds-footer">
+      <ul><li>© {year} Hugo Corta</li></ul>
+      <ul>
+        <li><a href="https://github.com/hugocxl">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/~hugocxl">npm</a></li>
+      </ul>
+    </footer>
   </body>
 </html>

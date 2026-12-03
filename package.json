@@ -18,16 +18,14 @@
     "update:release": "pnpm version --allow-same-version=false --git-tag-version=true --new-version $v"
   },
   "dependencies": {
-    "@hugocxl/design-system": "^0.3.22",
-    "@hugocxl/icons": "^0.2.45",
-    "@hugocxl/sounds": "^0.1.17",
-    "@hugocxl/vectors": "^0.1.29",
+    "@hugocxl/design": "^0.1.0",
+    "@hugocxl/icons": "^0.2.47",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.3.11",
-    "@hugocxl/ai": "^0.1.10",
+    "@hugocxl/ai": "^0.1.12",
     "husky": "^8.0.3",
     "lint-staged": "^15.5.2",
     "typescript": "^5.9.3"
@@ -38,5 +36,11 @@
     ]
   },
   "type": "module",
-  "packageManager": "pnpm@12.15.0"
+  "packageManager": "pnpm@12.15.0",
+  "stack": {
+    "rules": {
+      "agent-files": "off",
+      "missing-library": "off"
+    }
+  }
 }
