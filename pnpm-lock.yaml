@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@hugocxl/design':
-        specifier: ^0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: ^0.1.1
+        version: 0.1.1(react@19.3.1)
       '@hugocxl/icons':
         specifier: ^0.2.47
         version: 0.2.47(react@19.3.1)
@@ -525,8 +525,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@hugocxl/design@0.1.0':
-    resolution: {integrity: sha512-AW/zMyC6YSRo3EuJFomFLHACCG+7mX7ZxCpFKO1AtQcz2XLdLsd4ZaHV8uiotI970IT1Baszb4PKjLYqiAZkHw==}
+  '@hugocxl/design@0.1.1':
+    resolution: {integrity: sha512-mdxgWnxmNV9ES6zAjUM4DlX02PVep9NQt5fgrHEPbLZ+WCYiko+R052YxhZKgwxV6e/kSbpZdDmDPrwSEPEhoQ==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -2510,7 +2510,7 @@ snapshots:
 
   '@hugocxl/ai@0.1.12': {}
 
-  '@hugocxl/design@0.1.0(react@19.3.1)':
+  '@hugocxl/design@0.1.1(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
