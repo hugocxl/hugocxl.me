@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
-import { FREE_APPS, PAID_APPS, TAB_FIGURE } from '../data/products'
+import { FREE_APPS, PAID_APPS, productUrl, TAB_FIGURE } from '../data/products'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
 import { PROJECT_GROUPS } from '../data/projects'
 import { INCLUDED_APPS_TEXT, PLANS, YEARLY_SAVING } from '../data/subscription'
@@ -94,6 +94,12 @@ const QUESTIONS = [
             {app.platform}
             {app.status && ` · ${app.status}`}
           </span>
+        </p>
+        <p class="ds-actions">
+          <a class="ds-more" href={productUrl(app)}>
+            More about {app.name}
+            <Icon name="arrow-right" />
+          </a>
         </p>
         {app.image && (
           <figure class="ds-wide">

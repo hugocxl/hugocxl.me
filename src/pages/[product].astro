@@ -1,0 +1,127 @@
+---
+// One product page per paid app, served at <app>.hugocxl.me by the subdomains worker.
+import { Image } from 'astro:assets'
+import Icon from '../components/Icon.astro'
+import { PAID_APPS, type Product, productUrl } from '../data/products'
+import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
+import Base from '../layouts/Base.astro'
+
+export function getStaticPaths() {
+  return PAID_APPS.map(product => ({ params: { product: product.id }, props: { product } }))
+}
+
+const { product } = Astro.props as { product: Product }
+const site = String(Astro.site).replace(/\/$/, '')
+const subscribe = `${site}/account`
+const others = PAID_APPS.filter(app => app.id !== product.id)
+---
+
+<Base
+  title={`${product.name} · ${product.summary}`}
+  description={`${product.lead} Included in the hugocxl.me subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
+  product={{ name: product.name, url: productUrl(product) }}
+>
+  <section class="ds-hero">
+    <p class="ds-eyebrow">{product.name}</p>
+    <h1>{product.hero.text} <span class="ds-accent">{product.hero.accent}</span></h1>
+    <p>{product.lead}</p>
+    <p class="ds-actions">
+      {
+        product.beta ? (
+          <>
+            <a class="ds-button" href={product.beta.href}>
+              <Icon name="download" />
+              {product.beta.label}
+            </a>
+            <a class="ds-more" href={subscribe}>
+              Get the subscription
+              <Icon name="arrow-right" />
+            </a>
+          </>
+        ) : (
+          <>
+            <a class="ds-button" href={subscribe}>
+              <Icon name="credit-card" />
+              Get {product.name}
+            </a>
+            <a class="ds-more" href="#features">
+              See what it does
+              <Icon name="arrow-right" />
+            </a>
+          </>
+        )
+      }
+    </p>
+  </section>
+
+  {
+    product.image && (
+      <figure class="ds-wide">
+        <div class="ds-media">
+          <Image
+            src={product.image.src}
+            alt={product.image.alt}
+            widths={[900, 1800]}
+            sizes="(min-width: 52rem) 51.25rem, 100vw"
+            loading="eager"
+          />
+        </div>
+        <figcaption class="ds-caption">
+          <span class="ds-label">{product.image.caption}</span>
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <section class="ds-section" id="features">
+    <p>
+      {product.detail} <span class="ds-muted">{product.highlights.join(' ')}</span>
+    </p>
+    <p>
+      <span class="ds-label">
+        {product.platform}
+        {product.status && ` · ${product.status}`}
+      </span>
+    </p>
+  </section>
+
+  {
+    product.sections.map(section => (
+      <section class="ds-section">
+        <h2>{section.title}</h2>
+        <p>
+          {section.lead} {section.detail && <span class="ds-muted">{section.detail}</span>}
+        </p>
+      </section>
+    ))
+  }
+
+  <section class="ds-section" id="get">
+    <h2>Get {product.name}</h2>
+    <p>
+      {product.name} comes with the hugocxl.me subscription: {INCLUDED_APPS_TEXT} for {
+        `${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}`
+      }. <span class="ds-muted"
+        >Prices include VAT. Cancel any time and keep access until the period ends.</span
+      >
+    </p>
+    <p class="ds-actions">
+      <a class="ds-button" href={subscribe}><Icon name="credit-card" />Subscribe</a><a
+        class="ds-more"
+        href={`${site}/#apps`}>See the other apps<Icon name="arrow-right" /></a
+      >
+    </p>
+    <ul class="ds-grid" data-columns="3">
+      {
+        others.map(app => (
+          <li>
+            <h3>
+              <a href={productUrl(app)}>{app.name}</a>
+            </h3>
+            <p>{app.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

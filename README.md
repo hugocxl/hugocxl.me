@@ -12,4 +12,8 @@ pnpm build    # static site in dist/ (deployed to GitHub Pages on push to master
 pnpm check    # astro check + npx @hugocxl/ai check
 ```
 
-Content lives in `src/data/` (projects, experience, gear, contact); the page is `src/pages/index.astro`.
+Content lives in `src/data/`: `products.ts` (the paid apps), `subscription.ts` (prices, account API), and projects, experience, gear and contact.
+
+- `src/pages/index.astro` is the home page.
+- `src/pages/account.astro` is sign-in, billing and downloads. It talks to `api.hugocxl.me` ([hugocxl/account](https://github.com/hugocxl/account)).
+- `src/pages/[product].astro` builds one page per paid app. `subdomains/` is a Cloudflare Worker that serves each one at `<app>.hugocxl.me`; deploy it once the zone is on Cloudflare.

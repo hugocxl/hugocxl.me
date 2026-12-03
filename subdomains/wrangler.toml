@@ -1,0 +1,11 @@
+# Product subdomains (filmatte.hugocxl.me, …) served from the static site at hugocxl.me.
+# Deploy once the hugocxl.me zone is on Cloudflare: npx wrangler deploy (from this folder).
+name = "hugocxl-subdomains"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+routes = [
+  { pattern = "filmatte.hugocxl.me", custom_domain = true },
+  { pattern = "macbox.hugocxl.me", custom_domain = true },
+  { pattern = "screen-director.hugocxl.me", custom_domain = true },
+  { pattern = "superroutine.hugocxl.me", custom_domain = true }
+]

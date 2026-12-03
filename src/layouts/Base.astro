@@ -8,10 +8,13 @@ import Icon from '../components/Icon.astro'
 interface Props {
   title: string
   description: string
+  /** Product pages live on their own subdomain: their name is the wordmark, and site links are absolute. */
+  product?: { name: string; url: string }
 }
 
-const { title, description } = Astro.props
-const canonical = new URL(Astro.url.pathname, Astro.site)
+const { title, description, product } = Astro.props
+const canonical = product ? new URL(product.url) : new URL(Astro.url.pathname, Astro.site)
+const site = product ? String(Astro.site).replace(/\/$/, '') : ''
 const year = new Date().getFullYear()
 ---
 
@@ -42,11 +45,11 @@ const year = new Date().getFullYear()
   </head>
   <body class="ds" data-layout="plain">
     <header class="ds-masthead">
-      <a class="ds-wordmark" href="/">Hugo Corta</a>
+      <a class="ds-wordmark" href="/">{product?.name ?? 'Hugo Corta'}</a>
       <nav aria-label="Main">
-        <a href="/#apps"><Icon name="layout-grid" />Apps</a>
-        <a href="/#pricing"><Icon name="tag" />Pricing</a>
-        <a href="/account"><Icon name="user" />Account</a>
+        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Apps'}</a>
+        <a href={`${site}/#pricing`}><Icon name="tag" />Pricing</a>
+        <a href={`${site}/account`}><Icon name="user" />Account</a>
       </nav>
       <a href="https://github.com/hugocxl">GitHub</a>
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"

@@ -1,24 +1,40 @@
 import type { ImageMetadata } from 'astro'
+import filmatteImage from '../assets/filmatte.png'
+import macboxImage from '../assets/macbox.png'
 import superroutineImage from '../assets/superroutine.png'
 import tabImage from '../assets/tab.png'
+
+export interface ProductSection {
+  /** States a benefit. */
+  title: string
+  lead: string
+  detail?: string
+}
 
 export interface Product {
   id: string
   name: string
+  /** Where the product page is served. */
+  domain: string
   /** One line for tiles. */
   summary: string
-  /** The benefit, as the section heading. */
+  /** The benefit, as the section heading on the home page. */
   headline: string
+  /** The product page hero: plain words, then the accent phrase. */
+  hero: { text: string; accent: string }
   /** What it is, in ink. */
   lead: string
   /** The detail that follows, in muted. */
   detail: string
   highlights: string[]
+  /** Product page sections, 4 to 6. */
+  sections: ProductSection[]
   /** Platforms and requirements, as a label. */
   platform: string
   /** Said plainly when the app is not finished. */
   status?: string
-  href?: string
+  /** A way to get it outside the subscription download, such as a beta. */
+  beta?: { label: string; href: string }
   image?: { src: ImageMetadata; alt: string; caption: string }
 }
 
@@ -27,9 +43,14 @@ export const PAID_APPS: Product[] = [
   {
     id: 'filmatte',
     name: 'Filmatte',
+    domain: 'filmatte.hugocxl.me',
     summary: 'A video editor for the Mac with an AI agent built in.',
     headline:
       'Filmatte edits video with an AI agent that uses the same tools you do.',
+    hero: {
+      text: 'A native video editor for the Mac,',
+      accent: 'with an agent that edits beside you.'
+    },
     lead: 'A native video editor for the Mac with a multitrack timeline, camera LUTs, captions and a render queue.',
     detail:
       'The built-in agent runs on your installed Claude Code or Codex and can read, edit, lay out and export the project like you can, committing each change as one undo step.',
@@ -38,15 +59,55 @@ export const PAID_APPS: Product[] = [
       'Original media is never modified.',
       'Queue several exports at once: 4K, Shorts, Reels and ProRes.'
     ],
-    platform: 'Mac · macOS 27 · Apple silicon'
+    sections: [
+      {
+        title: 'The agent has the same tools you do',
+        lead: 'Ask for a rough cut, captions or a lower third, and the agent works in your project with the editor’s own read, edit, analysis, layout and export tools.',
+        detail:
+          'It runs on the Claude Code or Codex CLI you already have installed. Every change it makes lands as one undo step, and rendered reviews are staged for you to check first.'
+      },
+      {
+        title: 'A timeline built for real projects',
+        lead: 'Multiple video and audio tracks, camera LUTs and creative looks, dialogue processing and feathered adjustments with easing.',
+        detail:
+          'Motion graphics stay editable: text, shapes, images, masked groups, lower thirds, chapter cards and charts.'
+      },
+      {
+        title: 'Captions written on your Mac',
+        lead: 'Filmatte listens to your clips and writes captions that follow along word by word.',
+        detail:
+          'Transcription runs on this Mac, so your footage never leaves it.'
+      },
+      {
+        title: 'A calm workspace that stays put',
+        lead: 'Media, selects and transcript on the left, inspector and agent on the right, playback and timeline fixed in the middle.',
+        detail: 'Nothing floats, and nothing moves while you work.'
+      },
+      {
+        title: 'Export everything in one go',
+        lead: 'Queue several delivery presets, such as 4K, Shorts, Reels and ProRes, and they render one after another.',
+        detail: 'Original media is never modified.'
+      }
+    ],
+    platform: 'Mac · macOS 27 · Apple silicon',
+    image: {
+      src: filmatteImage,
+      alt: 'The Filmatte window: a media list on the left, a preview and a multitrack timeline in the middle, and the project inspector on the right.',
+      caption: 'Fig. 01 / Filmatte on macOS'
+    }
   },
   {
     id: 'macbox',
     name: 'Macbox',
+    domain: 'macbox.hugocxl.me',
     summary:
       'Play Windows Steam games on Apple silicon, or stream them from another Mac.',
     headline:
       'Macbox plays your Windows Steam games on a Mac, or streams them from another one.',
+    hero: {
+      text: 'Your Windows Steam games on your Mac,',
+      accent: 'one click from Play.'
+    },
     lead: 'Open Macbox, click Play and the game starts.',
     detail:
       'It sets up Wine, Rosetta 2, D3DMetal, Steam and publisher launchers for you, and tunes graphics for each Mac.',
@@ -55,15 +116,51 @@ export const PAID_APPS: Product[] = [
       'Games with a Mac version play that version, from the same Play button.',
       'Stream from another Mac on your network with hardware HEVC encoding.'
     ],
-    platform: 'Mac · Apple silicon'
+    sections: [
+      {
+        title: 'Nothing to configure',
+        lead: 'Macbox handles Wine, Rosetta 2, Apple’s D3DMetal, Steam and publisher launchers.',
+        detail:
+          'Each game gets its own isolated setup, and graphics settings are tuned for the Mac it runs on.'
+      },
+      {
+        title: 'Sign in to Steam once',
+        lead: 'Sign in with your password or a QR code, inside Macbox.',
+        detail:
+          'Your library shows up with what’s installed, what’s downloading and what you played last.'
+      },
+      {
+        title: 'Mac versions included',
+        lead: 'When a game has a Mac version, such as Cyberpunk 2077, Macbox plays that version.',
+        detail:
+          'Same sign-in, same Play button, same per-Mac settings. Steam for Mac runs out of sight.'
+      },
+      {
+        title: 'Stream from your other Mac',
+        lead: 'Run the game on your most powerful Mac and play it on another one on the same network.',
+        detail:
+          'A private virtual display, hardware HEVC encoding and Wi-Fi that avoids AirDrop interference keep it smooth. Macs on the same Apple ID pair on their own.'
+      }
+    ],
+    platform: 'Mac · Apple silicon',
+    image: {
+      src: macboxImage,
+      alt: 'The Macbox home screen: a large Play banner for the last game played and rows of games installed on your Macs and in your Steam library.',
+      caption: 'Fig. 01 / Macbox on macOS'
+    }
   },
   {
     id: 'screen-director',
     name: 'Screen Director',
+    domain: 'screen-director.hugocxl.me',
     summary:
       'Screen recording with webcam, cursor tracking and Metal effects, kept on your Mac.',
     headline:
       'Screen Director records your screen and keeps every frame on your Mac.',
+    hero: {
+      text: 'Screen recordings that look produced,',
+      accent: 'and never leave your Mac.'
+    },
     lead: 'Record a display, a window or an area with system audio, microphone, webcam and cursor and keyboard tracking.',
     detail:
       'Then add backgrounds, auto-zoom, cursor styles and motion blur with Metal effects that look the same in preview and export.',
@@ -72,14 +169,44 @@ export const PAID_APPS: Product[] = [
       'Hardware-accelerated H.264 and HEVC export.',
       'Nothing is uploaded anywhere.'
     ],
+    sections: [
+      {
+        title: 'Capture everything at once',
+        lead: 'A display, a window or an area, with system audio, your microphone and a webcam overlay.',
+        detail:
+          'Cursor and keyboard input are tracked too, so the edit can follow what you did.'
+      },
+      {
+        title: 'Effects that match on export',
+        lead: 'Backgrounds, cursor styles, auto-zoom, the camera overlay and motion blur render with Metal.',
+        detail:
+          'What you see in the preview is what you get in the file, frame for frame.'
+      },
+      {
+        title: 'Projects you can keep',
+        lead: 'Each recording is a self-contained project with its voiceovers, saved as you go.',
+        detail:
+          'Export with hardware-accelerated H.264 or HEVC when you’re ready.'
+      },
+      {
+        title: 'Private by design',
+        lead: 'Recording, editing and export all happen on your Mac.',
+        detail: 'Nothing is uploaded anywhere.'
+      }
+    ],
     platform: 'Mac · macOS 26 · Apple silicon'
   },
   {
     id: 'superroutine',
     name: 'Superroutine',
+    domain: 'superroutine.hugocxl.me',
     summary:
       'Your calendar, reminders, tasks, habits and moods in one daily list.',
     headline: 'Superroutine puts your whole day in one list.',
+    hero: {
+      text: 'Your calendar, reminders and tasks,',
+      accent: 'in one calm daily list.'
+    },
     lead: 'Calendar events, reminders and tasks in a single checklist, next to your habits and mood.',
     detail:
       'Unfinished tasks roll over to tomorrow, and insights show your streaks and completion by week, month or year.',
@@ -88,8 +215,33 @@ export const PAID_APPS: Product[] = [
       'Syncs through your own iCloud.',
       'Reads the Calendar and Reminders you already use.'
     ],
+    sections: [
+      {
+        title: 'One list for today',
+        lead: 'Events, reminders and tasks sit in one checklist, grouped into morning, afternoon and evening.',
+        detail: 'Unfinished tasks roll over to tomorrow, so nothing slips.'
+      },
+      {
+        title: 'Habits and mood next to your plans',
+        lead: 'Check off daily habits and log how you feel in the same place.',
+        detail: 'A daily summary shows how the day went.'
+      },
+      {
+        title: 'See your streaks',
+        lead: 'Insights show streaks, completion and mood by day, week, month, year or all time.'
+      },
+      {
+        title: 'Your data, your iCloud',
+        lead: 'Superroutine reads the Calendar and Reminders you already use and syncs through your own iCloud.',
+        detail: 'Arrange the Home dashboard the way you like it.'
+      }
+    ],
     platform: 'iPhone · iOS 26',
     status: 'In beta on TestFlight.',
+    beta: {
+      label: 'Join the beta on TestFlight',
+      href: 'https://testflight.apple.com/join/7a7tvHrt'
+    },
     image: {
       src: superroutineImage,
       alt: 'Three iPhones showing Superroutine: a month calendar, the day’s checklist and weekly insights.',
@@ -129,4 +281,8 @@ export const TAB_FIGURE = {
   src: tabImage,
   alt: 'The Tab window with terminals and an agent side by side.',
   caption: 'Fig. 02 / Tab, free and open source'
+}
+
+export function productUrl(product: Product): string {
+  return `https://${product.domain}/`
 }

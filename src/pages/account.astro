@@ -75,6 +75,33 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
     </div>
   </section>
 
+  <section class="ds-section" data-view="downloads" hidden>
+    <h2>Downloads</h2>
+    <p>
+      The newest version of every app. <span class="ds-muted"
+        >Sign in inside each app with the same Apple account to unlock it.</span
+      >
+    </p>
+    <ul class="ds-grid" data-columns="2">
+      {
+        apps.map(app => (
+          <li data-download={app.beta ? undefined : app.id}>
+            <h3>
+              {app.beta ? (
+                <a href={app.beta.href}>{app.name} on TestFlight</a>
+              ) : (
+                <a href={`${ACCOUNT_API}/v1/downloads/${app.id}`} data-download-link>
+                  Download {app.name}
+                </a>
+              )}
+            </h3>
+            <p data-download-info>{app.beta ? `${app.platform}. ${app.status ?? ''}` : app.platform}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <section class="ds-section" data-view="account" hidden>
     <h2>Account</h2>
     <p>
@@ -147,7 +174,10 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
   const ERRORS: Record<string, string> = {
     expired: 'That sign-in took too long. Try again.',
     user_cancelled_authorize: 'Sign-in was cancelled.',
-    invalid_token: 'Apple could not confirm the sign-in. Try again.'
+    invalid_token: 'Apple could not confirm the sign-in. Try again.',
+    signed_out: 'Sign in to download the apps.',
+    not_subscribed: 'Downloads are part of the subscription.',
+    not_released: 'That app has no download yet.'
   }
 
   function show(...names: string[]) {
@@ -191,7 +221,28 @@ const signInUrl = `${ACCOUNT_API}/v1/auth/apple/start`
       : ''
     $('[data-portal-row]').hidden = e.source !== 'polar'
     $('[data-appstore-row]').hidden = e.source !== 'appstore'
-    show('subscribed', 'account', ...(noticeText ? ['notice'] : []))
+    show('subscribed', 'downloads', 'account', ...(noticeText ? ['notice'] : []))
+    loadReleases()
+  }
+
+  const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`
+
+  async function loadReleases() {
+    for (const item of document.querySelectorAll<HTMLElement>('[data-download]')) {
+      const info = item.querySelector<HTMLElement>('[data-download-info]')!
+      const link = item.querySelector<HTMLElement>('[data-download-link]')!
+      fetch(`${api}/v1/apps/${item.dataset.download}/latest`)
+        .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
+        .then(release => {
+          info.textContent = `Version ${release.version} · ${megabytes(release.size)} · ${date(release.published_at)}`
+        })
+        .catch(status => {
+          if (status === 404) {
+            link.replaceWith(Object.assign(document.createElement('span'), { textContent: link.textContent }))
+            info.textContent = 'Not released yet. It will appear here when it ships.'
+          }
+        })
+    }
   }
 
   const params = new URLSearchParams(location.search)
