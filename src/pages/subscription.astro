@@ -36,10 +36,10 @@ const device = (platform: string) => platform.split(' · ')[0]
         >Apps I add later join at the same price. Tab, Snapshot and everything open source stay free.</span
       >
     </p>
-    <ul class="ds-bento">
+    <ul class="ds-grid" data-columns="2">
       {
         apps.map(app => (
-          <li data-span="2">
+          <li>
             <span class="ds-label">
               {device(app.platform)}
               {app.status && ` · ${app.status}`}
@@ -61,13 +61,13 @@ const device = (platform: string) => platform.split(' · ')[0]
         >Both unlock everything. Prices include VAT, and you can cancel any time.</span
       >
     </p>
-    <ul class="ds-bento">
-      <li data-span="2">
+    <ul class="ds-grid" data-columns="2">
+      <li>
         <span class="ds-label">Yearly · Saves {YEARLY_SAVING}</span>
         <h3>{PLANS.yearly.price} {PLANS.yearly.per}</h3>
         <p>The whole stack for a year, for less than ten months of monthly.</p>
       </li>
-      <li data-span="2">
+      <li>
         <span class="ds-label">Monthly</span>
         <h3>{PLANS.monthly.price} {PLANS.monthly.per}</h3>
         <p>Try everything without a commitment.</p>

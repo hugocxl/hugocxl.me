@@ -41,20 +41,21 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
 
   {
     product.image && (
-      <figure class="ds-wide">
-        <div class="ds-media">
-          <Image
-            src={product.image.src}
-            alt={product.image.alt}
-            widths={[900, 1800]}
-            sizes="(min-width: 52rem) 51.25rem, 100vw"
-            loading="eager"
-          />
-        </div>
-        <figcaption class="ds-caption">
-          <span class="ds-label">{product.image.caption}</span>
-        </figcaption>
-      </figure>
+      <ul class="ds-gallery ds-wide">
+        {[product.image, ...(product.gallery ?? [])].map((shot, i, all) => (
+          <li data-span={i === 0 && all.length % 2 === 1 ? 2 : undefined}>
+            <figure>
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                widths={[800, 1600]}
+                sizes="(min-width: 64rem) 62rem, 100vw"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            </figure>
+          </li>
+        ))}
+      </ul>
     )
   }
 

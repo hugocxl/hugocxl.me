@@ -1,8 +1,11 @@
 import type { ImageMetadata } from 'astro'
 import filmatteImage from '../assets/apps/filmatte.png'
+import filmatteSecond from '../assets/apps/filmatte-2.png'
 import macboxImage from '../assets/apps/macbox.png'
+import macboxSecond from '../assets/apps/macbox-2.png'
 import screencapImage from '../assets/apps/screencap.png'
 import superroutineImage from '../assets/apps/superroutine.png'
+import superroutineSecond from '../assets/apps/superroutine-2.png'
 import tabImage from '../assets/apps/tab.png'
 import filmatteIcon from '../assets/icons/filmatte.png'
 import macboxIcon from '../assets/icons/macbox.png'
@@ -43,6 +46,8 @@ export interface Product {
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
   image?: { src: ImageMetadata; alt: string; caption: string }
+  /** More real screenshots for the product page, after `image`. */
+  gallery?: { src: ImageMetadata; alt: string }[]
   /** The app icon, 512 px PNG rendered from the app's design/icon/AppIcon.svg, in src/assets/icons/. */
   icon?: ImageMetadata
   /** Answers to common questions, shown as the support section of the product page. */
@@ -102,6 +107,12 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'Mac · macOS 27 · Apple silicon',
+    gallery: [
+      {
+        src: filmatteSecond,
+        alt: 'A vertical Filmatte project with captions word by word, text, two filter tracks and caption looks in the inspector.'
+      }
+    ],
     image: {
       src: filmatteImage,
       alt: 'The Filmatte window: a media list on the left, a preview and a multitrack timeline in the middle, and the project inspector on the right.',
@@ -156,6 +167,12 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'Mac · Apple silicon',
+    gallery: [
+      {
+        src: macboxSecond,
+        alt: 'The MacBox library: every game in a grid, with filters for installed, Steam library, Mac native and free games.'
+      }
+    ],
     image: {
       src: macboxImage,
       alt: 'The MacBox home screen: a large Play banner for the last game played and rows of games installed on your Macs and in your Steam library.',
@@ -309,6 +326,12 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'iPhone · iOS 26',
+    gallery: [
+      {
+        src: superroutineSecond,
+        alt: 'Superroutine on three iPhones: the Plan view with goals, the Do view with the daily score and habits, and the Review view with the week’s completion.'
+      }
+    ],
     status: 'Coming to the App Store.',
     appStore: true,
     image: {

@@ -27,10 +27,10 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
   title="Hugo Corta · CTO, engineer and maker of native apps"
   description="Hugo Corta is CTO at Vitruve. He builds digital products and developer tools, native apps for the Mac and iPhone, and open-source libraries, and runs Madrid Tech Valley."
 >
-  <section class="hc-split hc-wide" aria-label="Introduction">
-    <div class="hc-card">
-      <span class="hc-mono">Hugo Corta · CTO at Vitruve</span>
-      <div class="hc-card-text">
+  <section class="ds-split ds-wide" aria-label="Introduction">
+    <div class="ds-panel">
+      <span class="ds-mono">Hugo Corta · CTO at Vitruve</span>
+      <div>
         <h1>
           Hi, I’m Hugo. <span class="ds-muted"
             >I build digital products, from the first idea to the last detail.</span
@@ -41,11 +41,11 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
         <a class="ds-button" href="#about">About me</a><a class="ds-more" href="#contact">Say hello</a>
       </p>
     </div>
-    <a class="hc-card hc-glow" href="#apps">
-      <span class="hc-icons">
+    <a class="ds-panel" data-tone="glow" href="#apps">
+      <span class="ds-icons">
         {PAID_APPS.filter(app => app.icon).map(app => <Image src={app.icon!} alt="" width={112} height={112} />)}
       </span>
-      <div class="hc-card-text">
+      <div>
         <h2>
           My software stack. <span class="ds-muted">Native apps for the Mac and iPhone.</span>
         </h2>
@@ -54,7 +54,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </a>
   </section>
 
-  <section class="hc-section" id="about">
+  <section class="ds-section" id="about">
     <h2>About me</h2>
     <p>
       I started in construction. <span class="ds-muted"
@@ -78,14 +78,14 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </p>
   </section>
 
-  <section class="hc-section" id="experience">
+  <section class="ds-section" id="experience">
     <h2>Experience</h2>
-    <ol class="hc-rows" data-kind="dates">
+    <ol class="ds-rows" data-kind="dates">
       {
         EXPERIENCE.map(item => (
           <li>
             <div>
-              <span class="hc-mono">{item.date}</span>
+              <span class="ds-mono">{item.date}</span>
               <p>
                 {item.role},{' '}
                 {item.href ? <a href={item.href}>{item.company}</a> : item.company}.{' '}
@@ -98,21 +98,21 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ol>
   </section>
 
-  <section class="hc-section" id="projects">
+  <section class="ds-section" id="projects">
     <h2>Projects</h2>
     <p>
       {MADRID_TECH_VALLEY.name}. <span class="ds-muted">{MADRID_TECH_VALLEY.lead}</span>
     </p>
   </section>
 
-  <section class="hc-section" id="apps">
+  <section class="ds-section" id="apps">
     <h2>My software stack</h2>
     <p>
       Native apps I build for my own work and use every day. <span class="ds-muted"
         >One subscription gives you all of them, on every Mac and iPhone you sign in on.</span
       >
     </p>
-    <ul class="hc-media hc-wide">
+    <ul class="ds-gallery ds-wide">
       {
         PAID_APPS.filter(app => app.image).map(app => (
           <li>
@@ -123,7 +123,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
         ))
       }
     </ul>
-    <ul class="hc-rows">
+    <ul class="ds-rows">
       {
         PAID_APPS.map(app => (
           <li>
@@ -132,7 +132,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
               <p>
                 <a href={productUrl(app)}>{app.name}.</a> <span class="ds-muted">{app.summary}</span>
               </p>
-              <span class="hc-mono">
+              <span class="ds-mono">
                 {device(app.platform)}
                 {app.status && ` · ${app.status.replace(/\.$/, '')}`}
               </span>
@@ -141,7 +141,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
         ))
       }
     </ul>
-    <p class="hc-price">
+    <p>
       {PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, for every app
       here and every one I add. <span class="ds-muted">Prices include VAT. Cancel any time.</span>
     </p>
@@ -152,10 +152,10 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </p>
   </section>
 
-  <section class="hc-section" id="free">
+  <section class="ds-section" id="free">
     <h2>Free apps</h2>
     <p>Tools I made for my own work, free to download. <span class="ds-muted">No account needed.</span></p>
-    <ul class="hc-rows">
+    <ul class="ds-rows">
       {
         FREE_APPS.map(app => (
           <li>
@@ -164,7 +164,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
               <p>
                 <a href={app.href}>{app.name}.</a> <span class="ds-muted">{app.description}</span>
               </p>
-              <span class="hc-mono">{app.label}</span>
+              <span class="ds-mono">{app.label}</span>
             </div>
           </li>
         ))
@@ -172,14 +172,14 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ul>
   </section>
 
-  <section class="hc-section" id="open-source">
+  <section class="ds-section" id="open-source">
     <h2>Open source</h2>
     <p>
       The @hugocxl stack is behind everything I build. <span class="ds-muted"
         >Below it, older work. All of it is free on <a href="https://github.com/hugocxl">GitHub</a>.</span
       >
     </p>
-    <ul class="hc-plain">
+    <ul class="ds-list">
       {
         [...STACK, ...OLDER_WORK].map(project => (
           <li>
@@ -191,10 +191,10 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ul>
   </section>
 
-  <section class="hc-section" id="gear">
+  <section class="ds-section" id="gear">
     <h2>What I use</h2>
     <p>The tools on my desk and on my wrist.</p>
-    <ul class="hc-gear hc-wide">
+    <ul class="ds-shelf ds-wide">
       {
         gear.map(item => (
           <li>
@@ -210,7 +210,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ul>
   </section>
 
-  <section class="hc-section" id="contact">
+  <section class="ds-section" id="contact">
     <h2>Say hello</h2>
     <p>
       Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
