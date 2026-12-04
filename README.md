@@ -16,4 +16,4 @@ Content lives in `src/data/`: `products.ts` (the paid apps), `subscription.ts` (
 
 - `src/pages/index.astro` is the home page.
 - `src/pages/subscription.astro` is sign-in, billing and downloads (`/account` redirects there). It talks to `api.hugocxl.com` ([hugocxl/subscription](https://github.com/hugocxl/subscription)).
-- `src/pages/[product].astro` builds one page per paid app. `subdomains/` is a Cloudflare Worker that serves each one at `<app>.hugocxl.com`; deploy it once the zone is on Cloudflare.
+- `src/pages/[product].astro` builds one page per paid app. `subdomains/` is a Cloudflare Worker that serves each one at `<app>.hugocxl.com`. Deploy it with `npx wrangler deploy` from that folder.

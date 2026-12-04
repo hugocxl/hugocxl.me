@@ -25,7 +25,7 @@ export const STACK: Project[] = [
   {
     name: '@hugocxl/icons',
     href: 'https://github.com/hugocxl/icons',
-    description: '2,233 rounded icons in Duotone, Solid and Stroke.'
+    description: '2,462 rounded icons in Duotone, Solid and Stroke.'
   },
   {
     name: '@hugocxl/vectors',

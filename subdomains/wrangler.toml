@@ -1,5 +1,5 @@
 # Product subdomains (filmatte.hugocxl.com, …) served from the static site at hugocxl.com.
-# Deploy once the hugocxl.com zone is on Cloudflare: npx wrangler deploy (from this folder).
+# The hugocxl.com zone is on Cloudflare. Deploy changes with npx wrangler deploy (from this folder).
 name = "hugocxl-subdomains"
 main = "worker.js"
 compatibility_date = "2026-11-01"
