@@ -1,11 +1,4 @@
 import type { ImageMetadata } from 'astro'
-import filmatteImage from '../assets/apps/filmatte.png'
-import filmatteSecond from '../assets/apps/filmatte-2.png'
-import macboxImage from '../assets/apps/macbox.png'
-import macboxSecond from '../assets/apps/macbox-2.png'
-import screencapImage from '../assets/apps/screencap.png'
-import superroutineImage from '../assets/apps/superroutine.png'
-import superroutineSecond from '../assets/apps/superroutine-2.png'
 import tabImage from '../assets/apps/tab.png'
 import filmatteIcon from '../assets/icons/filmatte.png'
 import macboxIcon from '../assets/icons/macbox.png'
@@ -14,11 +7,36 @@ import snapshotIcon from '../assets/icons/snapshot.png'
 import superroutineIcon from '../assets/icons/superroutine.png'
 import tabIcon from '../assets/icons/tab.png'
 
+/** Composed product images, rendered by scripts/shots/compose.mjs into src/assets/apps/<app>/. */
+const SHOTS = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/apps/*/*.jpg',
+  { eager: true }
+)
+
+function shot(name: string): ImageMetadata {
+  const image = SHOTS[`../assets/apps/${name}.jpg`]
+  if (!image)
+    throw new Error(
+      `No product image ${name}; run node scripts/shots/compose.mjs`
+    )
+  return image.default
+}
+
+/** A composed product image from scripts/shots (16:9 when wide, 5:4 otherwise). */
+export interface Shot {
+  src: ImageMetadata
+  alt: string
+  /** Runs the full width of the gallery. */
+  wide?: boolean
+}
+
 export interface ProductSection {
   /** States a benefit. */
   title: string
   lead: string
   detail?: string
+  /** One wide shot, or two side by side, shown under the section. */
+  shots?: Shot[]
 }
 
 export interface Product {
@@ -45,9 +63,12 @@ export interface Product {
   status?: string
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
+  /** The hero, 16:9, under the product page headline. */
   image?: { src: ImageMetadata; alt: string; caption: string }
-  /** More real screenshots for the product page, after `image`. */
-  gallery?: { src: ImageMetadata; alt: string }[]
+  /** The 5:4 tile on the home page; falls back to `image`. */
+  card?: { src: ImageMetadata; alt: string }
+  /** Shots right after the hero. */
+  gallery?: Shot[]
   /** The app icon, 512 px PNG rendered from the app's design/icon/AppIcon.svg, in src/assets/icons/. */
   icon?: ImageMetadata
   /** Answers to common questions, shown as the support section of the product page. */
@@ -81,41 +102,90 @@ export const PAID_APPS: Product[] = [
         title: 'The agent has the same tools you do',
         lead: 'Ask for a rough cut, captions or a lower third, and the agent works in your project with the editor’s own read, edit, analysis, layout and export tools.',
         detail:
-          'It runs on the Claude Code or Codex CLI you already have installed. Every change it makes lands as one undo step, and rendered reviews are staged for you to check first.'
+          'It runs on the Claude Code or Codex CLI you already have installed. Every change it makes lands as one undo step, and rendered reviews are staged for you to check first.',
+        shots: [
+          {
+            src: shot('filmatte/agent-panel'),
+            alt: 'The Filmatte agent panel: a request for a golden hour look and a slow push-in, and the nine tools the agent used.'
+          },
+          {
+            src: shot('filmatte/agent-viewer'),
+            alt: 'The road shot after the agent’s edit: a warm golden hour look over a sunset road.'
+          }
+        ]
       },
       {
         title: 'A timeline built for real projects',
         lead: 'Multiple video and audio tracks, camera LUTs and creative looks, dialogue processing and feathered adjustments with easing.',
         detail:
-          'Motion graphics stay editable: text, shapes, images, masked groups, lower thirds, chapter cards and charts.'
+          'Motion graphics stay editable: text, shapes, images, masked groups, lower thirds, chapter cards and charts.',
+        shots: [
+          {
+            src: shot('filmatte/timeline'),
+            alt: 'The Filmatte timeline: graphics, captions, two effects tracks, picture in picture and three audio tracks, with a Golden Hour adjustment and its keyframes.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Captions written on your Mac',
         lead: 'Filmatte listens to your clips and writes captions that follow along word by word.',
         detail:
-          'Transcription runs on this Mac, so your footage never leaves it.'
+          'Transcription runs on this Mac, so your footage never leaves it.',
+        shots: [
+          {
+            src: shot('filmatte/captions-detail'),
+            alt: 'A word-by-word caption over an island view, with the current word highlighted.'
+          },
+          {
+            src: shot('filmatte/looks-detail'),
+            alt: 'Caption looks in the Filmatte inspector: Creator, Bold Pop, Documentary, Cinematic, Newsroom, Neon, Minimal and Terminal.'
+          }
+        ]
       },
       {
         title: 'A calm workspace that stays put',
         lead: 'Media, selects and transcript on the left, inspector and agent on the right, playback and timeline fixed in the middle.',
-        detail: 'Nothing floats, and nothing moves while you work.'
+        detail: 'Nothing floats, and nothing moves while you work.',
+        shots: [
+          {
+            src: shot('filmatte/workspace'),
+            alt: 'Filmatte on a MacBook Pro: media on the left, the viewer and timeline in the middle, the agent on the right.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Export everything in one go',
         lead: 'Queue several delivery presets, such as 4K, Shorts, Reels and ProRes, and they render one after another.',
-        detail: 'Original media is never modified.'
+        detail: 'Original media is never modified.',
+        shots: [
+          {
+            src: shot('filmatte/export'),
+            alt: 'The Filmatte export sheet on a MacBook Pro, with YouTube 4K rendering and ProRes, Shorts, Reels and TikTok queued.',
+            wide: true
+          }
+        ]
       }
     ],
     platform: 'Mac · macOS 27 · Apple silicon',
     gallery: [
       {
-        src: filmatteSecond,
-        alt: 'A vertical Filmatte project with captions word by word, text, two filter tracks and caption looks in the inspector.'
+        src: shot('filmatte/motion-detail'),
+        alt: 'An editable section title, “Into Khao Sok”, over a lake at dusk, selected on the graphics track.'
+      },
+      {
+        src: shot('filmatte/vertical-detail'),
+        alt: 'A vertical 9:16 cut of the same project with a two-line caption.'
       }
     ],
+    card: {
+      src: shot('filmatte/card'),
+      alt: 'Filmatte on a MacBook Pro, editing an island travel film.'
+    },
     image: {
-      src: filmatteImage,
-      alt: 'The Filmatte window: a media list on the left, a preview and a multitrack timeline in the middle, and the project inspector on the right.',
+      src: shot('filmatte/hero'),
+      alt: 'Filmatte on a MacBook Pro: an aerial beach shot with a callout and word-by-word caption, the media list, a multitrack timeline and the inspector.',
       caption: 'Fig. 01 / Filmatte on macOS'
     }
   },
@@ -145,37 +215,76 @@ export const PAID_APPS: Product[] = [
         title: 'Nothing to configure',
         lead: 'MacBox handles Wine, Rosetta 2, Apple’s D3DMetal, Steam and publisher launchers.',
         detail:
-          'Each game gets its own isolated setup, and graphics settings are tuned for the Mac it runs on.'
+          'Each game gets its own isolated setup, and graphics settings are tuned for the Mac it runs on.',
+        shots: [
+          {
+            src: shot('macbox/game'),
+            alt: 'Red Dead Redemption 2 in MacBox: full-window art, the game’s details and one Play button, ready on this Mac.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Sign in to Steam once',
         lead: 'Sign in with your password or a QR code, inside MacBox.',
         detail:
-          'Your library shows up with what’s installed, what’s downloading and what you played last.'
+          'Your library shows up with what’s installed, what’s downloading and what you played last.',
+        shots: [
+          {
+            src: shot('macbox/library'),
+            alt: 'The MacBox library on a MacBook Pro: 220 games in a grid with filters for installed, Steam library, Mac native and free games.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Mac versions included',
         lead: 'When a game has a Mac version, such as Cyberpunk 2077, MacBox plays that version.',
         detail:
-          'Same sign-in, same Play button, same per-Mac settings. Steam for Mac runs out of sight.'
+          'Same sign-in, same Play button, same per-Mac settings. Steam for Mac runs out of sight.',
+        shots: [
+          {
+            src: shot('macbox/mac-native'),
+            alt: 'Cyberpunk 2077 in MacBox, marked Mac Native, ready to play on this Mac.'
+          },
+          {
+            src: shot('macbox/mac-badge'),
+            alt: 'Game cards in the MacBox library, with a Mac badge on Cyberpunk 2077 and Owned on Counter-Strike 2.'
+          }
+        ]
       },
       {
         title: 'Stream from your other Mac',
         lead: 'Run the game on your most powerful Mac and play it on another one on the same network.',
         detail:
-          'A private virtual display, hardware HEVC encoding and Wi-Fi that avoids AirDrop interference keep it smooth. Macs on the same Apple ID pair on their own.'
+          'A private virtual display, hardware HEVC encoding and Wi-Fi that avoids AirDrop interference keep it smooth. Macs on the same Apple ID pair on their own.',
+        shots: [
+          {
+            src: shot('macbox/stream'),
+            alt: 'A MacBook Pro running a game next to the MacBox streaming settings, with a pairing code for another Mac.',
+            wide: true
+          }
+        ]
       }
     ],
     platform: 'Mac · Apple silicon',
     gallery: [
       {
-        src: macboxSecond,
-        alt: 'The MacBox library: every game in a grid, with filters for installed, Steam library, Mac native and free games.'
+        src: shot('macbox/download'),
+        alt: 'Elden Ring in MacBox, downloading on this Mac at 33 percent.'
+      },
+      {
+        src: shot('macbox/library-detail'),
+        alt: 'The top of the MacBox library: filters, 220 games and the first cards.'
       }
     ],
+    card: {
+      src: shot('macbox/card'),
+      alt: 'MacBox on a MacBook Pro, with Red Dead Redemption 2 ready to play.'
+    },
     image: {
-      src: macboxImage,
-      alt: 'The MacBox home screen: a large Play banner for the last game played and rows of games installed on your Macs and in your Steam library.',
+      src: shot('macbox/hero'),
+      alt: 'MacBox on a MacBook Pro: a large Play banner for Red Dead Redemption 2 and rows of games on your Macs and in your Steam library.',
       caption: 'Fig. 01 / MacBox on macOS'
     }
   },
@@ -205,30 +314,75 @@ export const PAID_APPS: Product[] = [
         title: 'Capture everything at once',
         lead: 'A display, a window or an area, with system audio, your microphone and a webcam overlay.',
         detail:
-          'Cursor and keyboard input are tracked too, so the edit can follow what you did.'
+          'Cursor and keyboard input are tracked too, so the edit can follow what you did.',
+        shots: [
+          {
+            src: shot('screencap/editor'),
+            alt: 'The Screencap editor: a website recording on an orange gradient, the background palette on the left and zoom segments on the timeline.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Effects that match on export',
         lead: 'Backgrounds, cursor styles, auto-zoom, the camera overlay and motion blur render with Metal.',
         detail:
-          'What you see in the preview is what you get in the file, frame for frame.'
+          'What you see in the preview is what you get in the file, frame for frame.',
+        shots: [
+          {
+            src: shot('screencap/backgrounds-detail'),
+            alt: 'The Screencap background palette: 36 gradients, with one applied behind the recording.'
+          },
+          {
+            src: shot('screencap/mockup-detail'),
+            alt: 'The recording inside a MacBook Pro mockup, with the layout, mockup and shadow settings beside it.'
+          }
+        ]
       },
       {
         title: 'Projects you can keep',
         lead: 'Each recording is a self-contained project with its voiceovers, saved as you go.',
         detail:
-          'Export with hardware-accelerated H.264 or HEVC when you’re ready.'
+          'Export with hardware-accelerated H.264 or HEVC when you’re ready.',
+        shots: [
+          {
+            src: shot('screencap/projects'),
+            alt: 'The Screencap welcome window with recent projects, in front of a MacBook Pro showing the editor.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Private by design',
         lead: 'Recording, editing and export all happen on your Mac.',
-        detail: 'Nothing is uploaded anywhere.'
+        detail: 'Nothing is uploaded anywhere.',
+        shots: [
+          {
+            src: shot('screencap/export'),
+            alt: 'The Screencap export sheet on a MacBook Pro: MP4 at 4K, Studio quality, about 36 seconds to render.',
+            wide: true
+          }
+        ]
       }
     ],
     platform: 'Mac · macOS 26 · Apple silicon',
+    gallery: [
+      {
+        src: shot('screencap/zoom-detail'),
+        alt: 'An auto-zoom in Screencap, close on a click with its ripple.'
+      },
+      {
+        src: shot('screencap/motion-detail'),
+        alt: 'Screencap camera tracking, cursor smoothing and cinematic motion blur, with the blur visible in the preview.'
+      }
+    ],
+    card: {
+      src: shot('screencap/card'),
+      alt: 'The Screencap editor on a MacBook Pro.'
+    },
     image: {
-      src: screencapImage,
-      alt: 'The Screencap welcome window on an orange backdrop.',
+      src: shot('screencap/hero'),
+      alt: 'The Screencap editor on a MacBook Pro: a website recording on a blue-violet gradient, the background palette and zoom segments on the timeline.',
       caption: 'Fig. 01 / Screencap on macOS'
     }
   },
@@ -256,21 +410,58 @@ export const PAID_APPS: Product[] = [
       {
         title: 'One list for today',
         lead: 'Events, reminders and tasks sit in one checklist, grouped into morning, afternoon and evening.',
-        detail: 'Unfinished tasks roll over to tomorrow, so nothing slips.'
+        detail: 'Unfinished tasks roll over to tomorrow, so nothing slips.',
+        shots: [
+          {
+            src: shot('superroutine/day'),
+            alt: 'Superroutine’s day view: a now-line at 9:41 across the morning’s events and reminders, with today’s habits below.'
+          },
+          {
+            src: shot('superroutine/list'),
+            alt: 'Today’s to-dos in Superroutine, with a passport renewal carried over from an earlier day.'
+          }
+        ]
       },
       {
         title: 'Habits and mood next to your plans',
         lead: 'Check off daily habits and log how you feel in the same place.',
-        detail: 'A daily summary shows how the day went.'
+        detail: 'A daily summary shows how the day went.',
+        shots: [
+          {
+            src: shot('superroutine/habit'),
+            alt: 'A Meditate habit in Superroutine: a 17-day streak, 90 percent this month and the last 26 weeks.'
+          },
+          {
+            src: shot('superroutine/mood'),
+            alt: 'Mood check-in and the monthly mood grid, averaging 3.8.'
+          }
+        ]
       },
       {
         title: 'See your streaks',
-        lead: 'Insights show streaks, completion and mood by day, week, month, year or all time.'
+        lead: 'Insights show streaks, completion and mood by day, week, month, year or all time.',
+        shots: [
+          {
+            src: shot('superroutine/streaks'),
+            alt: 'Three iPhones with Superroutine insights: monthly completion, the week’s completion chart and a yearly grid.',
+            wide: true
+          }
+        ]
       },
       {
         title: 'Your data, your iCloud',
         lead: 'Superroutine reads the Calendar and Reminders you already use and syncs through your own iCloud.',
-        detail: 'Arrange the Home dashboard the way you like it.'
+        detail: 'Arrange the Home dashboard the way you like it.',
+        shots: [
+          {
+            src: shot('superroutine/month'),
+            alt: 'A November month view in Superroutine, full of calendar events.'
+          },
+          {
+            src: shot('superroutine/goal'),
+            alt: 'A Launch my portfolio goal at 63 percent, with its habit and scheduled tasks.'
+          }
+        ]
       }
     ],
     faq: [
@@ -328,15 +519,23 @@ export const PAID_APPS: Product[] = [
     platform: 'iPhone · iOS 26',
     gallery: [
       {
-        src: superroutineSecond,
-        alt: 'Superroutine on three iPhones: the Plan view with goals, the Do view with the daily score and habits, and the Review view with the week’s completion.'
+        src: shot('superroutine/habits-week'),
+        alt: 'Habits this week at 64 percent and 30-day habit adherence at 84 percent, on an iPhone.'
+      },
+      {
+        src: shot('superroutine/weight'),
+        alt: 'A weight goal in Superroutine: 81.7 kg toward 78 kg, ahead of pace, with a trend chart.'
       }
     ],
     status: 'Coming to the App Store.',
     appStore: true,
+    card: {
+      src: shot('superroutine/card'),
+      alt: 'Superroutine on two iPhones: today’s habits and the daily completion ring.'
+    },
     image: {
-      src: superroutineImage,
-      alt: 'Three iPhones showing Superroutine: a month calendar, the day’s checklist and weekly insights.',
+      src: shot('superroutine/hero'),
+      alt: 'Three iPhones showing Superroutine: today’s habits, the daily completion ring with mood, and a weight goal with its trend.',
       caption: 'Fig. 01 / Superroutine on iPhone'
     }
   }

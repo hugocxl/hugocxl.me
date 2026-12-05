@@ -1,0 +1,25 @@
+---
+// Product shots in a ds-gallery: wide shots run full width at 16:9, the rest pair up at 5:4.
+import { Image } from 'astro:assets'
+import type { Shot } from '../data/products'
+
+const { shots } = Astro.props as { shots: Shot[] }
+---
+
+<ul class="ds-gallery ds-wide">
+  {
+    shots.map(shot => (
+      <li data-span={shot.wide ? 2 : undefined}>
+        <figure>
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            widths={shot.wide ? [800, 1600, 3200] : [640, 1280, 2000]}
+            sizes={shot.wide ? '(min-width: 64rem) 51.25rem, 100vw' : '(min-width: 64rem) 25.5rem, 100vw'}
+            loading="lazy"
+          />
+        </figure>
+      </li>
+    ))
+  }
+</ul>

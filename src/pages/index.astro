@@ -114,10 +114,10 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </p>
     <ul class="ds-gallery ds-wide">
       {
-        PAID_APPS.filter(app => app.image).map(app => (
+        PAID_APPS.filter(app => app.card ?? app.image).map(app => (
           <li>
             <a href={productUrl(app)} aria-label={app.name}>
-              <Image src={app.image!.src} alt={app.image!.alt} widths={[640, 1280]} sizes="(min-width: 64rem) 31rem, 100vw" />
+              <Image src={(app.card ?? app.image)!.src} alt={(app.card ?? app.image)!.alt} widths={[640, 1280, 2000]} sizes="(min-width: 64rem) 31rem, 100vw" />
             </a>
           </li>
         ))

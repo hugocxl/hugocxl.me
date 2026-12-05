@@ -155,3 +155,6 @@ common/autoinstallers/*/.npmrc
 # Sound recordings copied from @hugocxl/sounds at build time
 public/sounds/
 .astro/
+
+# Raw app captures for scripts/shots (large, regenerated)
+scripts/shots/raw/

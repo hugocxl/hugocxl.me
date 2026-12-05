@@ -2,6 +2,7 @@
 // One product page per paid app, served at <app>.hugocxl.com by the subdomains worker.
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
+import Shots from '../components/Shots.astro'
 import { PAID_APPS, type Product, productUrl } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
@@ -41,23 +42,26 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
 
   {
     product.image && (
-      <ul class="ds-gallery ds-wide">
-        {[product.image, ...(product.gallery ?? [])].map((shot, i, all) => (
-          <li data-span={i === 0 && all.length % 2 === 1 ? 2 : undefined}>
+      <figure class="ds-wide">
+        <ul class="ds-gallery">
+          <li data-span="2">
             <figure>
               <Image
-                src={shot.src}
-                alt={shot.alt}
-                widths={[800, 1600]}
-                sizes="(min-width: 64rem) 62rem, 100vw"
-                loading={i === 0 ? 'eager' : 'lazy'}
+                src={product.image.src}
+                alt={product.image.alt}
+                widths={[800, 1600, 3200]}
+                sizes="(min-width: 64rem) 51.25rem, 100vw"
+                loading="eager"
               />
             </figure>
           </li>
-        ))}
-      </ul>
+        </ul>
+        <figcaption class="ds-caption"><span class="ds-label">{product.image.caption}</span></figcaption>
+      </figure>
     )
   }
+
+  {product.gallery && <Shots shots={product.gallery} />}
 
   <section class="ds-section" id="features">
     <p>
@@ -78,6 +82,7 @@ const others = PAID_APPS.filter(app => app.id !== product.id)
         <p>
           {section.lead} {section.detail && <span class="ds-muted">{section.detail}</span>}
         </p>
+        {section.shots && <Shots shots={section.shots} />}
       </section>
     ))
   }
