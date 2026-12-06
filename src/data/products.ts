@@ -22,12 +22,10 @@ function shot(name: string): ImageMetadata {
   return image.default
 }
 
-/** A composed product image from scripts/shots (16:9 when wide, 5:4 otherwise). */
+/** A composed product image from scripts/shots, sized for the product page tile it sits in. */
 export interface Shot {
   src: ImageMetadata
   alt: string
-  /** Runs the full width of the gallery. */
-  wide?: boolean
 }
 
 export interface ProductSection {
@@ -35,8 +33,15 @@ export interface ProductSection {
   title: string
   lead: string
   detail?: string
-  /** One wide shot, or two side by side, shown under the section. */
+  /** One shot beside the words (wide canvas), or two: one above the words (top) and one beside them (square). */
   shots?: Shot[]
+}
+
+/** One line in the product page's feature grid, with a Stroke icon from @hugocxl/icons. */
+export interface Feature {
+  icon: string
+  title: string
+  text: string
 }
 
 export interface Product {
@@ -63,14 +68,16 @@ export interface Product {
   status?: string
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
-  /** The hero, 16:9, under the product page headline. */
-  image?: { src: ImageMetadata; alt: string; caption: string }
+  /** The opening picture beside the headline (hero canvas). */
+  image?: { src: ImageMetadata; alt: string }
   /** The 5:4 tile on the home page; falls back to `image`. */
   card?: { src: ImageMetadata; alt: string }
-  /** Shots right after the hero. */
+  /** Two shots for the overview row after the opening: top, then square. */
   gallery?: Shot[]
   /** The app icon, 512 px PNG rendered from the app's design/icon/AppIcon.svg, in src/assets/icons/. */
   icon?: ImageMetadata
+  /** Eight features for the product page grid, each a short claim from the sections above. */
+  features?: Feature[]
   /** Answers to common questions, shown as the support section of the product page. */
   faq?: { question: string; answer: string }[]
 }
@@ -122,8 +129,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('filmatte/timeline'),
-            alt: 'The Filmatte timeline: graphics, captions, two effects tracks, picture in picture and three audio tracks, with a Golden Hour adjustment and its keyframes.',
-            wide: true
+            alt: 'The Filmatte timeline: graphics, captions, two effects tracks, picture in picture and three audio tracks, with a Golden Hour adjustment and its keyframes.'
           }
         ]
       },
@@ -150,8 +156,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('filmatte/workspace'),
-            alt: 'Filmatte on a MacBook Pro: media on the left, the viewer and timeline in the middle, the agent on the right.',
-            wide: true
+            alt: 'Filmatte on a MacBook Pro: media on the left, the viewer and timeline in the middle, the agent on the right.'
           }
         ]
       },
@@ -162,10 +167,51 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('filmatte/export'),
-            alt: 'The Filmatte export sheet on a MacBook Pro, with YouTube 4K rendering and ProRes, Shorts, Reels and TikTok queued.',
-            wide: true
+            alt: 'The Filmatte export sheet on a MacBook Pro, with YouTube 4K rendering and ProRes, Shorts, Reels and TikTok queued.'
           }
         ]
+      }
+    ],
+    features: [
+      {
+        icon: 'sparkles',
+        title: 'Built-in agent',
+        text: 'Runs on the Claude Code or Codex you have.'
+      },
+      {
+        icon: 'undo',
+        title: 'One undo step',
+        text: 'Every change the agent makes can be undone.'
+      },
+      {
+        icon: 'timeline',
+        title: 'Multitrack timeline',
+        text: 'Video and audio tracks, with feathered adjustments.'
+      },
+      {
+        icon: 'swatch-palette',
+        title: 'Looks and LUTs',
+        text: 'Camera LUTs and creative looks for every clip.'
+      },
+      {
+        icon: 'captions',
+        title: 'Captions',
+        text: 'Written on your Mac, word by word.'
+      },
+      {
+        icon: 'text-box',
+        title: 'Motion graphics',
+        text: 'Lower thirds, chapter cards and charts that stay editable.'
+      },
+      {
+        icon: 'lock',
+        title: 'Untouched media',
+        text: 'Your original files are never modified.'
+      },
+      {
+        icon: 'upload',
+        title: 'Render queue',
+        text: '4K, Shorts, Reels and ProRes in one go.'
       }
     ],
     platform: 'Mac · macOS 27 · Apple silicon',
@@ -185,8 +231,7 @@ export const PAID_APPS: Product[] = [
     },
     image: {
       src: shot('filmatte/hero'),
-      alt: 'Filmatte on a MacBook Pro: an aerial beach shot with a callout and word-by-word caption, the media list, a multitrack timeline and the inspector.',
-      caption: 'Fig. 01 / Filmatte on macOS'
+      alt: 'Filmatte on a MacBook Pro: an aerial beach shot with a callout and word-by-word caption, the media list, a multitrack timeline and the inspector.'
     }
   },
   {
@@ -219,8 +264,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('macbox/game'),
-            alt: 'Red Dead Redemption 2 in MacBox: full-window art, the game’s details and one Play button, ready on this Mac.',
-            wide: true
+            alt: 'Red Dead Redemption 2 in MacBox: full-window art, the game’s details and one Play button, ready on this Mac.'
           }
         ]
       },
@@ -232,8 +276,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('macbox/library'),
-            alt: 'The MacBox library on a MacBook Pro: 220 games in a grid with filters for installed, Steam library, Mac native and free games.',
-            wide: true
+            alt: 'The MacBox library on a MacBook Pro: 220 games in a grid with filters for installed, Steam library, Mac native and free games.'
           }
         ]
       },
@@ -261,10 +304,51 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('macbox/stream'),
-            alt: 'A MacBook Pro running a game next to the MacBox streaming settings, with a pairing code for another Mac.',
-            wide: true
+            alt: 'A MacBook Pro running a game next to the MacBox streaming settings, with a pairing code for another Mac.'
           }
         ]
+      }
+    ],
+    features: [
+      {
+        icon: 'play',
+        title: 'One Play button',
+        text: 'Click Play and the game starts.'
+      },
+      {
+        icon: 'cpu',
+        title: 'Nothing to set up',
+        text: 'Wine, Rosetta 2 and D3DMetal, handled for you.'
+      },
+      {
+        icon: 'layers',
+        title: 'Isolated games',
+        text: 'Each game gets its own setup.'
+      },
+      {
+        icon: 'gauge-high',
+        title: 'Tuned per Mac',
+        text: 'Graphics settings fit the Mac it runs on.'
+      },
+      {
+        icon: 'lock',
+        title: 'Steam sign-in',
+        text: 'With a password or a QR code, inside MacBox.'
+      },
+      {
+        icon: 'apple',
+        title: 'Mac versions',
+        text: 'Games with a Mac version play that one.'
+      },
+      {
+        icon: 'cast',
+        title: 'Stream between Macs',
+        text: 'Run on one Mac, play on another.'
+      },
+      {
+        icon: 'wifi',
+        title: 'Smooth streaming',
+        text: 'Hardware HEVC encoding on your own network.'
       }
     ],
     platform: 'Mac · Apple silicon',
@@ -284,8 +368,7 @@ export const PAID_APPS: Product[] = [
     },
     image: {
       src: shot('macbox/hero'),
-      alt: 'MacBox on a MacBook Pro: a large Play banner for Red Dead Redemption 2 and rows of games on your Macs and in your Steam library.',
-      caption: 'Fig. 01 / MacBox on macOS'
+      alt: 'MacBox on a MacBook Pro: a large Play banner for Red Dead Redemption 2 and rows of games on your Macs and in your Steam library.'
     }
   },
   {
@@ -318,8 +401,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('screencap/editor'),
-            alt: 'The Screencap editor: a website recording on an orange gradient, the background palette on the left and zoom segments on the timeline.',
-            wide: true
+            alt: 'The Screencap editor: a website recording on an orange gradient, the background palette on the left and zoom segments on the timeline.'
           }
         ]
       },
@@ -347,8 +429,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('screencap/projects'),
-            alt: 'The Screencap welcome window with recent projects, in front of a MacBook Pro showing the editor.',
-            wide: true
+            alt: 'The Screencap welcome window with recent projects, in front of a MacBook Pro showing the editor.'
           }
         ]
       },
@@ -359,10 +440,51 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('screencap/export'),
-            alt: 'The Screencap export sheet on a MacBook Pro: MP4 at 4K, Studio quality, about 36 seconds to render.',
-            wide: true
+            alt: 'The Screencap export sheet on a MacBook Pro: MP4 at 4K, Studio quality, about 36 seconds to render.'
           }
         ]
+      }
+    ],
+    features: [
+      {
+        icon: 'monitor',
+        title: 'Any part of the screen',
+        text: 'A display, a window or an area.'
+      },
+      {
+        icon: 'microphone',
+        title: 'Audio and webcam',
+        text: 'System audio, your microphone and a camera overlay.'
+      },
+      {
+        icon: 'cursor-motion',
+        title: 'Cursor tracking',
+        text: 'Cursor and keyboard input are recorded too.'
+      },
+      {
+        icon: 'zoom-in',
+        title: 'Auto-zoom',
+        text: 'The edit follows what you did.'
+      },
+      {
+        icon: 'swatch-palette',
+        title: 'Backgrounds',
+        text: 'Gradients and mockups behind your recording.'
+      },
+      {
+        icon: 'zap',
+        title: 'Metal effects',
+        text: 'Preview and export match, frame for frame.'
+      },
+      {
+        icon: 'folder',
+        title: 'Projects',
+        text: 'Self-contained, with voiceovers and autosave.'
+      },
+      {
+        icon: 'shield-check',
+        title: 'Private',
+        text: 'Nothing is uploaded anywhere.'
       }
     ],
     platform: 'Mac · macOS 26 · Apple silicon',
@@ -382,8 +504,7 @@ export const PAID_APPS: Product[] = [
     },
     image: {
       src: shot('screencap/hero'),
-      alt: 'The Screencap editor on a MacBook Pro: a website recording on a blue-violet gradient, the background palette and zoom segments on the timeline.',
-      caption: 'Fig. 01 / Screencap on macOS'
+      alt: 'The Screencap editor on a MacBook Pro: a website recording on a blue-violet gradient, the background palette and zoom segments on the timeline.'
     }
   },
   {
@@ -443,8 +564,7 @@ export const PAID_APPS: Product[] = [
         shots: [
           {
             src: shot('superroutine/streaks'),
-            alt: 'Three iPhones with Superroutine insights: monthly completion, the week’s completion chart and a yearly grid.',
-            wide: true
+            alt: 'Three iPhones with Superroutine insights: monthly completion, the week’s completion chart and a yearly grid.'
           }
         ]
       },
@@ -516,6 +636,44 @@ export const PAID_APPS: Product[] = [
           'Tasks and habits you create live on your device and in your iCloud device backup. Calendar events and reminders live in Apple’s apps and sync through iCloud. More export options may come later.'
       }
     ],
+    features: [
+      {
+        icon: 'checklist',
+        title: 'One daily list',
+        text: 'Events, reminders and tasks together.'
+      },
+      {
+        icon: 'refresh',
+        title: 'Rolls over',
+        text: 'Unfinished tasks move to tomorrow.'
+      },
+      {
+        icon: 'repeat',
+        title: 'Habits',
+        text: 'Daily, weekly or custom repeats.'
+      },
+      {
+        icon: 'smile',
+        title: 'Mood',
+        text: 'Log how you feel during the day.'
+      },
+      {
+        icon: 'chart-bar',
+        title: 'Insights',
+        text: 'Streaks and completion by week, month or year.'
+      },
+      { icon: 'target', title: 'Goals', text: 'See how far along you are.' },
+      {
+        icon: 'layout-grid',
+        title: 'Your dashboard',
+        text: 'Arrange Home the way you like it.'
+      },
+      {
+        icon: 'cloud',
+        title: 'Your iCloud',
+        text: 'Syncs through your own iCloud.'
+      }
+    ],
     platform: 'iPhone · iOS 26',
     gallery: [
       {
@@ -535,8 +693,7 @@ export const PAID_APPS: Product[] = [
     },
     image: {
       src: shot('superroutine/hero'),
-      alt: 'Three iPhones showing Superroutine: today’s habits, the daily completion ring with mood, and a weight goal with its trend.',
-      caption: 'Fig. 01 / Superroutine on iPhone'
+      alt: 'Three iPhones showing Superroutine: today’s habits, the daily completion ring with mood, and a weight goal with its trend.'
     }
   }
 ]

@@ -1,165 +1,162 @@
-// The product images: one entry per output file in src/assets/apps/<name>.jpg.
-// Canvas: 'wide' is 1600x900 (16:9 hero and full-width shots), 'half' is 1000x800 (5:4 pairs and home tiles).
-// Layers: 'macbook' and 'iphone' put a capture in a device frame (x, y, width of the device body);
-// 'window' places a capture so `focus` [x, y, width] in capture px lands at `into` [x, y, width] in canvas px.
-// Mac captures are 3456x2234 (1728x1117 pt windows), iPhone captures 1206x2622.
+// The product images: one entry per output file in src/assets/apps/<name>.jpg, each on one of
+// Screencap's gradient wallpapers (scripts/shots/backgrounds/gradient-<bg>.jpg).
+// Canvases match the product page tiles (rendered at 2x):
+//   hero   the opening tile beside the headline      960x835
+//   wide   a section's picture beside its words      840x672
+//   top    a picture above words in a half tile      720x480
+//   square a picture alone in a half tile            720x720
+//   card   the home page tile (5:4)                  1000x800
+// Layers: 'window' (a Mac window, x, y, width), 'detail' (a close-up cut to a rounded card) and
+// 'iphone' (a phone that runs off the bottom). Raw captures live in scripts/shots/raw/<app>/.
 
-const MAC = [3456, 2234]
+export const CANVAS = {
+  hero: [960, 835],
+  wide: [840, 672],
+  top: [720, 480],
+  square: [720, 720],
+  card: [1000, 800]
+}
 
-const VIOLET = [139, 92, 246]
-const EMBER = [242, 106, 59]
-const COBALT = [61, 95, 214]
-const AMBER = [255, 128, 56]
-const LAGOON = [32, 150, 170]
+/** Whole Mac windows, cut from a MacBook screen: 1763x1137, with the notch over the title bar. */
+const MAC = [1763, 1137]
+const NOTCH = [782, 0, 200, 32]
+/** MacBox centres a toolbar control under the notch; cover what peeks out below it too. */
+const MACBOX_NOTCH = [780, 0, 206, 46]
+/** The top of a window at full width, cut off at the bottom. */
+const TOP = [2480, 1200]
+/** Close-ups at 1:1: centre cuts, and corners with the window's real top and right or left edges. */
+const CENTER = [1440, 1152]
+const CORNER = [1280, 912]
 
-const laptopHero = (app, src, tint) => ({
-  name: `${app}/hero`, app, tint,
-  layers: [{ type: 'macbook', src, x: 260, y: 96, width: 1080 }]
-})
+const size = canvas => CANVAS[canvas]
 
-const laptopCard = (app, src, tint) => ({
-  name: `${app}/card`, app, canvas: 'half', tint, glow: [50, 52],
-  layers: [{ type: 'macbook', src, x: 80, y: 150, width: 840 }]
-})
+/** A whole Mac window, centred (or bleeding off the right in the hero). */
+function mac(name, src, bg, canvas = 'wide') {
+  const notch = name.startsWith('macbox/') ? MACBOX_NOTCH : NOTCH
+  const [w, h] = size(canvas)
+  const width = Math.round(w * (canvas === 'hero' ? 0.9 : 0.86))
+  const height = (width * MAC[1]) / MAC[0]
+  const x = canvas === 'hero' ? Math.round(w * 0.115) : Math.round((w - width) / 2)
+  const y = Math.round((h - height) / 2 + h * 0.02)
+  return { name, app: name.split('/')[0], canvas, bg, layers: [{ type: 'window', src, size: MAC, x, y, width, notch }] }
+}
 
-const center = (app, name, src, focus, tint, glow = [50, 40]) => ({
-  name: `${app}/${name}`, app, canvas: 'half', tint, glow,
-  layers: [{ type: 'window', src, size: MAC, focus, into: [0, 0, 1000], fade: ['left', 'right', 'bottom', 'top'], fadeFrom: 86 }]
-})
+/** The top of a window rising from the bottom edge. */
+function rising(name, src, bg, canvas = 'wide') {
+  const [w, h] = size(canvas)
+  const width = Math.round(w * 0.92)
+  const y = Math.round(h - (width * TOP[1]) / TOP[0] + 4)
+  return { name, app: name.split('/')[0], canvas, bg, layers: [{ type: 'window', src, size: TOP, x: Math.round((w - width) / 2), y, width, radius: 32 }] }
+}
 
-const rightPanel = (app, name, src, tint) => ({
-  name: `${app}/${name}`, app, canvas: 'half', tint, glow: [70, 35],
-  layers: [{ type: 'window', src, size: MAC, focus: [1456, 0, 2000], into: [-80, 120, 1000], fade: ['left', 'bottom'] }]
-})
+/** A close-up cut to a rounded card. */
+function closeUp(name, src, bg, canvas) {
+  const [w, h] = size(canvas)
+  return { name, app: name.split('/')[0], canvas, bg, layers: [{ type: 'detail', src, box: [w * 0.07, h * 0.1, w * 0.86, h * 0.8] }] }
+}
 
-const BLUE = [47, 111, 228]
-const IPHONE = { type: 'iphone', color: 'deep-blue' }
+/**
+ * A window corner: `side` is the real edge kept on the canvas ('right' or 'left'); the piece
+ * bleeds off the other side and the bottom. `cutTop` pieces also bleed off the top.
+ */
+function corner(name, src, bg, canvas, side, piece = CORNER, cutTop = false) {
+  const [w, h] = size(canvas)
+  const y = cutTop ? -Math.round(h * 0.1) : Math.round(h * 0.12)
+  const width = Math.round(Math.max(w, ((h - y + 24) * piece[0]) / piece[1]))
+  const x = side === 'right' ? Math.round(w * 0.93) - width : Math.round(w * 0.07)
+  return { name, app: name.split('/')[0], canvas, bg, layers: [{ type: 'window', src, size: piece, x, y, width, radius: 32 }] }
+}
 
-/** Three iPhones in a row, the middle one forward. */
-const trio = (name, [left, middle, right], tint = BLUE) => ({
-  name: `superroutine/${name}`, app: 'superroutine', tint, glow: [50, 62], sink: 78,
-  layers: [
-    { ...IPHONE, color: 'silver', src: left, x: 160, y: 150, width: 380, z: 1 },
-    { ...IPHONE, src: middle, x: 590, y: 70, width: 420, z: 2 },
-    { ...IPHONE, color: 'silver', src: right, x: 1060, y: 150, width: 380, z: 1 }
-  ]
-})
+/** How far down the screen each iPhone capture reaches, in screen widths. */
+const REACH = { tall: 1233 / 767, short: 900 / 986 }
+const TALL = new Set(['home-dark.png', 'insights-dark.png'])
 
-/** One large iPhone, its lower half sinking into the black. */
-const tall = (name, src, tint = BLUE, color = 'deep-blue') => ({
-  name: `superroutine/${name}`, app: 'superroutine', canvas: 'half', tint, glow: [50, 55], sink: 70,
-  layers: [{ ...IPHONE, color, src, x: 230, y: 90, width: 540 }]
-})
+/** An iPhone `width` CSS px wide at x, placed as high as its capture allows (or `lift` lower). */
+function phone(src, canvas, x, width, color = 'deep-blue', lift = 0) {
+  const [, h] = size(canvas)
+  const screen = (width * 1204) / 1319
+  const reach = (TALL.has(src) ? REACH.tall : REACH.short) * screen
+  const screenTop = Math.max(h - reach + 8, h * 0.12) + lift
+  return { type: 'iphone', src, x, y: screenTop - (width * 49) / 1319, width, color }
+}
+
+const single = (name, src, bg, canvas, color) => {
+  const [w] = size(canvas)
+  const width = Math.round(w * (canvas === 'top' ? 0.6 : 0.75))
+  return { name, app: 'superroutine', canvas, bg, layers: [phone(src, canvas, Math.round((w - width) / 2), width, color)] }
+}
 
 export const SHOTS = [
   // Superroutine
-  trio('hero', ['habits-dark.png', 'home-dark.png', 'goal-weight-dark.png']),
   {
-    name: 'superroutine/card', app: 'superroutine', canvas: 'half', tint: BLUE, glow: [50, 60], sink: 84,
+    name: 'superroutine/hero', app: 'superroutine', canvas: 'hero', bg: '24',
+    layers: [phone('insights-dark.png', 'hero', 150, 340, 'silver', 70), phone('home-dark.png', 'hero', 450, 380)]
+  },
+  {
+    name: 'superroutine/card', app: 'superroutine', canvas: 'card', bg: '24',
+    layers: [phone('insights-dark.png', 'card', 180, 330, 'silver', 60), phone('home-dark.png', 'card', 480, 360)]
+  },
+  single('superroutine/habits-week', 'home-habits-dark.png', '19', 'top'),
+  single('superroutine/weight', 'goal-weight-dark.png', '12', 'square', 'silver'),
+  single('superroutine/day', 'calendar-day-dark.png', '24', 'top'),
+  single('superroutine/list', 'today-list-dark.png', '13', 'square', 'silver'),
+  single('superroutine/habit', 'habit-detail-dark.png', '12', 'top', 'silver'),
+  single('superroutine/mood', 'home-mood-dark.png', '19', 'square'),
+  {
+    name: 'superroutine/streaks', app: 'superroutine', canvas: 'wide', bg: '13',
     layers: [
-      { ...IPHONE, color: 'silver', src: 'habits-dark.png', x: 160, y: 150, width: 330, z: 1 },
-      { ...IPHONE, src: 'home-dark.png', x: 500, y: 100, width: 350, z: 2 }
+      phone('calendar-month-dark.png', 'wide', 50, 300, 'silver'),
+      phone('goal-dark.png', 'wide', 490, 300, 'silver'),
+      phone('insights-dark.png', 'wide', 240, 360)
     ]
   },
-  tall('habits-week', 'home-habits-dark.png'),
-  tall('mood', 'home-mood-dark.png', [255, 170, 60]),
-  tall('day', 'calendar-day-dark.png'),
-  tall('list', 'today-list-dark.png', BLUE, 'silver'),
-  tall('habit', 'habit-detail-dark.png', [40, 200, 190], 'silver'),
-  tall('goal', 'goal-dark.png', [235, 60, 90]),
-  trio('streaks', ['home-month-dark.png', 'insights-dark.png', 'home-year-dark.png']),
-  tall('month', 'calendar-month-dark.png'),
-  tall('weight', 'goal-weight-dark.png', [120, 90, 255], 'silver'),
+  single('superroutine/month', 'calendar-month-dark.png', '24', 'top'),
+  single('superroutine/goal', 'goal-dark.png', '13', 'square'),
 
   // Filmatte
-  laptopHero('filmatte', 'hero.png', LAGOON),
-  laptopCard('filmatte', 'hero.png', LAGOON),
-  center('filmatte', 'motion-detail', 'motion.png', [700, 60, 2000], AMBER),
-  center('filmatte', 'vertical-detail', 'vertical.png', [570, 40, 2000], LAGOON),
-  rightPanel('filmatte', 'agent-panel', 'agent.png', AMBER),
-  center('filmatte', 'agent-viewer', 'agent.png', [575, 60, 2000], AMBER),
-  {
-    name: 'filmatte/timeline', app: 'filmatte', tint: LAGOON, glow: [50, 45],
-    layers: [{ type: 'window', src: 'timeline.png', size: MAC, focus: [0, 0, 3456], into: [180, 120, 1240], fade: ['bottom'], fadeFrom: 80 }]
-  },
-  center('filmatte', 'captions-detail', 'captions.png', [575, 60, 2000], LAGOON),
-  rightPanel('filmatte', 'looks-detail', 'captions.png', AMBER),
-  {
-    name: 'filmatte/workspace', app: 'filmatte', tint: AMBER, glow: [50, 55],
-    layers: [{ type: 'macbook', src: 'agent.png', x: 260, y: 96, width: 1080 }]
-  },
-  {
-    name: 'filmatte/export', app: 'filmatte', tint: LAGOON, glow: [50, 60],
-    layers: [{ type: 'macbook', src: 'export.png', x: 260, y: 96, width: 1080 }]
-  },
+  mac('filmatte/hero', 'hero.png', '17', 'hero'),
+  mac('filmatte/card', 'hero.png', '17', 'card'),
+  closeUp('filmatte/motion-detail', 'motion-patch.png', '16', 'top'),
+  closeUp('filmatte/vertical-detail', 'vertical-patch.png', '24', 'square'),
+  corner('filmatte/agent-panel', 'agent-patch.png', '16', 'top', 'right'),
+  closeUp('filmatte/agent-viewer', 'viewer-patch.png', '16', 'square'),
+  rising('filmatte/timeline', 'timeline-top.png', '17'),
+  closeUp('filmatte/captions-detail', 'captions-patch.png', '24', 'top'),
+  corner('filmatte/looks-detail', 'looks-patch.png', '16', 'square', 'right'),
+  mac('filmatte/workspace', 'agent.png', '16'),
+  mac('filmatte/export', 'export.png', '24'),
 
   // MacBox
-  laptopHero('macbox', 'hero.png', VIOLET),
-  laptopCard('macbox', 'hero.png', VIOLET),
+  mac('macbox/hero', 'hero.png', '15', 'hero'),
+  mac('macbox/card', 'hero.png', '15', 'card'),
+  corner('macbox/download', 'download-patch.png', '03', 'top', 'left', [1440, 1280], true),
+  corner('macbox/library-detail', 'library-patch.png', '09', 'square', 'left'),
+  rising('macbox/game', 'game-top.png', '03'),
+  mac('macbox/library', 'library.png', '15'),
+  corner('macbox/mac-native', 'cyberpunk-patch.png', '09', 'top', 'left', [1280, 1152], true),
+  closeUp('macbox/mac-badge', 'badge-patch.png', '03', 'square'),
   {
-    name: 'macbox/download', app: 'macbox', canvas: 'half', tint: VIOLET, glow: [25, 35],
-    layers: [{ type: 'window', src: 'download.png', size: MAC, focus: [0, 600, 2000], into: [80, 0, 1000], fade: ['right', 'bottom'], fadeFrom: 80 }]
-  },
-  {
-    name: 'macbox/library-detail', app: 'macbox', canvas: 'half', tint: VIOLET, glow: [25, 35],
-    layers: [{ type: 'window', src: 'library.png', size: MAC, focus: [0, 0, 2000], into: [80, 120, 1000], fade: ['right', 'bottom'] }]
-  },
-  {
-    name: 'macbox/game', app: 'macbox', tint: VIOLET, glow: [50, 45],
-    layers: [{ type: 'window', src: 'game.png', size: MAC, focus: [0, 0, 3456], into: [180, 120, 1240], fade: ['bottom'], fadeFrom: 80 }]
-  },
-  {
-    name: 'macbox/library', app: 'macbox', tint: VIOLET, glow: [50, 60],
-    layers: [{ type: 'macbook', src: 'library.png', x: 260, y: 96, width: 1080 }]
-  },
-  {
-    name: 'macbox/mac-native', app: 'macbox', canvas: 'half', tint: [214, 220, 60], glow: [25, 35],
-    layers: [{ type: 'window', src: 'game-cyberpunk.png', size: MAC, focus: [0, 1150, 2000], into: [80, 120, 1000], fade: ['right', 'bottom'] }]
-  },
-  {
-    name: 'macbox/mac-badge', app: 'macbox', canvas: 'half', tint: VIOLET, glow: [50, 45],
-    layers: [{ type: 'window', src: 'library.png', size: MAC, focus: [1130, 230, 2000], into: [0, 0, 1000], fade: ['right', 'bottom', 'left', 'top'], fadeFrom: 78 }]
-  },
-  {
-    name: 'macbox/stream', app: 'macbox', tint: VIOLET, glow: [50, 50],
+    name: 'macbox/stream', app: 'macbox', canvas: 'wide', bg: '09',
     layers: [
-      { type: 'macbook', src: 'game.png', x: 60, y: 160, width: 960 },
-      { type: 'window', src: 'stream.png', size: [1280, 1216], focus: [0, 0, 1280], into: [890, 196, 640], radius: 52 }
+      { type: 'window', src: 'hero.png', size: MAC, x: 42, y: 110, width: 600, notch: MACBOX_NOTCH },
+      { type: 'window', src: 'stream.png', size: [1280, 1216], x: 440, y: 230, width: 360, radius: 32 }
     ]
   },
 
   // Screencap
-  laptopHero('screencap', 'hero.png', COBALT),
-  laptopCard('screencap', 'hero.png', COBALT),
+  mac('screencap/hero', 'hero.png', '07', 'hero'),
+  mac('screencap/card', 'hero.png', '07', 'card'),
+  closeUp('screencap/zoom-detail', 'zoom-patch.png', '25', 'top'),
+  corner('screencap/motion-detail', 'cursor-patch.png', '07', 'square', 'left'),
+  rising('screencap/editor', 'backgrounds-top.png', '21'),
+  corner('screencap/backgrounds-detail', 'backgrounds-patch.png', '25', 'top', 'left'),
+  corner('screencap/mockup-detail', 'mockup-patch.png', '07', 'square', 'right'),
   {
-    name: 'screencap/zoom-detail', app: 'screencap', canvas: 'half', tint: EMBER, glow: [55, 40],
-    layers: [{ type: 'window', src: 'zoom.png', size: MAC, focus: [1000, 60, 2000], into: [0, 0, 1000], fade: ['left', 'right', 'bottom', 'top'], fadeFrom: 86 }]
-  },
-  {
-    name: 'screencap/motion-detail', app: 'screencap', canvas: 'half', tint: COBALT, glow: [25, 35],
-    layers: [{ type: 'window', src: 'cursor.png', size: MAC, focus: [0, 0, 2000], into: [80, 120, 1000], fade: ['right', 'bottom'] }]
-  },
-  {
-    name: 'screencap/editor', app: 'screencap', tint: EMBER, glow: [55, 45],
-    layers: [{ type: 'window', src: 'backgrounds.png', size: MAC, focus: [0, 0, 3456], into: [180, 120, 1240], fade: ['bottom'], fadeFrom: 80 }]
-  },
-  {
-    name: 'screencap/backgrounds-detail', app: 'screencap', canvas: 'half', tint: EMBER, glow: [25, 35],
-    layers: [{ type: 'window', src: 'backgrounds.png', size: MAC, focus: [0, 0, 2000], into: [80, 120, 1000], fade: ['right', 'bottom'] }]
-  },
-  {
-    name: 'screencap/mockup-detail', app: 'screencap', canvas: 'half', tint: EMBER, glow: [70, 35],
-    layers: [{ type: 'window', src: 'mockup.png', size: MAC, focus: [1456, 0, 2000], into: [-80, 120, 1000], fade: ['left', 'bottom'] }]
-  },
-  {
-    name: 'screencap/projects', app: 'screencap', tint: COBALT, glow: [50, 50],
+    name: 'screencap/projects', app: 'screencap', canvas: 'wide', bg: '21',
     layers: [
-      { type: 'macbook', src: 'mockup.png', x: 60, y: 160, width: 960 },
-      { type: 'window', src: 'welcome.png', size: [1600, 1054], focus: [0, 0, 1600], into: [740, 300, 800], radius: 52 }
+      { type: 'window', src: 'hero.png', size: MAC, x: 42, y: 100, width: 600, notch: NOTCH },
+      { type: 'window', src: 'welcome.png', size: [1600, 1054], x: 380, y: 250, width: 420, radius: 32 }
     ]
   },
-  {
-    name: 'screencap/export', app: 'screencap', tint: EMBER, glow: [50, 60],
-    layers: [{ type: 'macbook', src: 'export.png', x: 260, y: 96, width: 1080 }]
-  }
+  mac('screencap/export', 'export.png', '25')
 ]

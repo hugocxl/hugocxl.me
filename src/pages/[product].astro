@@ -1,9 +1,10 @@
 ---
 // One product page per paid app, served at <app>.hugocxl.com by the subdomains worker.
+// Laid out as ds-bento tiles: the opening, an overview, one row per section, the features,
+// support and a closing row.
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
-import Shots from '../components/Shots.astro'
-import { PAID_APPS, type Product, productUrl } from '../data/products'
+import { PAID_APPS, type Product, productUrl, type Shot } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
@@ -16,129 +17,173 @@ const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
 const subscribe = `${site}/subscription`
 const email = CONTACT.find(item => item.label === 'Email')
-const others = PAID_APPS.filter(app => app.id !== product.id)
+
+/** A row of two tiles: one picture and the words, or the words under a picture beside a second one. */
+interface Row {
+  title: string
+  lead: string
+  detail?: string
+  shots: Shot[]
+}
+const rows: Row[] = [
+  ...(product.gallery ? [{ title: product.lead, lead: product.detail, shots: product.gallery }] : []),
+  ...product.sections.map(section => ({
+    title: section.title,
+    lead: section.lead,
+    detail: section.detail,
+    shots: section.shots ?? []
+  }))
+]
+const half = '(min-width: 56rem) 50vw, 100vw'
+const wide = '(min-width: 56rem) 60vw, 100vw'
 ---
 
 <Base
   title={`${product.name} · ${product.summary}`}
   description={`${product.lead} Included in the hugocxl.com subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
   product={{ name: product.name, url: productUrl(product) }}
+  tiles
 >
-  <section class="ds-hero">
-    <p class="ds-eyebrow">{product.name}</p>
-    <h1>{product.hero.text} <span class="ds-accent">{product.hero.accent}</span></h1>
-    <p>{product.lead}</p>
-    <p class="ds-actions">
-      <a class="ds-button" href={subscribe}>
-        <Icon name="credit-card" />
-        Get {product.name}
-      </a>
-      <a class="ds-more" href="#features">
-        See what it does
-        <Icon name="arrow-right" />
-      </a>
-    </p>
-  </section>
+  <div class="ds-bento">
+    <section class="ds-tile" data-kind="hero" data-span="4">
+      {product.icon && <Image src={product.icon} alt="" width={144} height={144} loading="eager" />}
+      <h1>
+        {product.name}. <span class="ds-muted">{product.hero.text} {product.hero.accent}</span>
+      </h1>
+      <p class="ds-actions">
+        <a class="ds-button" href={subscribe}><Icon name="credit-card" />Get {product.name}</a>
+        <a class="ds-more" href="#features">What it does<Icon name="arrow-right" /></a>
+      </p>
+      <p>
+        <span class="ds-label">
+          {product.platform}
+          {product.status && ` · ${product.status}`}
+        </span>
+      </p>
+    </section>
 
-  {
-    product.image && (
-      <figure class="ds-wide">
-        <ul class="ds-gallery">
-          <li data-span="2">
+    {
+      product.image && (
+        <div class="ds-tile" data-span="8">
+          <figure>
+            <Image
+              src={product.image.src}
+              alt={product.image.alt}
+              widths={[800, 1400, 2400]}
+              sizes="(min-width: 56rem) 66vw, 100vw"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      )
+    }
+
+    {
+      rows.map((row, index) => {
+        const [first, second] = row.shots
+        const words = (
+          <>
+            <h2>
+              {row.title}
+              {row.title.endsWith('.') ? ' ' : '. '}
+              <span class="ds-muted">{row.lead}</span>
+            </h2>
+            {row.detail && <p>{row.detail}</p>}
+          </>
+        )
+        if (second)
+          return (
+            <>
+              <section class="ds-tile" id={index === 0 ? 'features' : undefined}>
+                <figure>
+                  <Image src={first.src} alt={first.alt} widths={[700, 1400]} sizes={half} />
+                </figure>
+                {words}
+              </section>
+              <div class="ds-tile">
+                <figure>
+                  <Image src={second.src} alt={second.alt} widths={[700, 1400, 2000]} sizes={half} />
+                </figure>
+              </div>
+            </>
+          )
+        const picture = first && (
+          <div class="ds-tile" data-span="7">
             <figure>
-              <Image
-                src={product.image.src}
-                alt={product.image.alt}
-                widths={[800, 1600, 3200]}
-                sizes="(min-width: 64rem) 51.25rem, 100vw"
-                loading="eager"
-              />
+              <Image src={first.src} alt={first.alt} widths={[800, 1400, 2400]} sizes={wide} />
             </figure>
-          </li>
-        </ul>
-        <figcaption class="ds-caption"><span class="ds-label">{product.image.caption}</span></figcaption>
-      </figure>
-    )
-  }
+          </div>
+        )
+        const text = (
+          <section class="ds-tile" data-span={first ? '5' : '12'} id={index === 0 ? 'features' : undefined}>
+            {words}
+          </section>
+        )
+        return index % 2 ? (
+          <>
+            {text}
+            {picture}
+          </>
+        ) : (
+          <>
+            {picture}
+            {text}
+          </>
+        )
+      })
+    }
 
-  {product.gallery && <Shots shots={product.gallery} />}
+    {
+      product.features && (
+        <div class="ds-tile" data-span="12">
+          <ul class="ds-features">
+            {product.features.map(feature => (
+              <li>
+                <Icon name={feature.icon} />
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
 
-  <section class="ds-section" id="features">
-    <p>
-      {product.detail} <span class="ds-muted">{product.highlights.join(' ')}</span>
-    </p>
-    <p>
-      <span class="ds-label">
-        {product.platform}
-        {product.status && ` · ${product.status}`}
-      </span>
-    </p>
-  </section>
-
-  {
-    product.sections.map(section => (
-      <section class="ds-section">
-        <h2>{section.title}</h2>
-        <p>
-          {section.lead} {section.detail && <span class="ds-muted">{section.detail}</span>}
-        </p>
-        {section.shots && <Shots shots={section.shots} />}
-      </section>
-    ))
-  }
-
-  {
-    product.faq && (
-      <section class="ds-section" id="support">
-        <h2>Support</h2>
-        <p>
-          Answers to common questions about {product.name}.{' '}
-          <span class="ds-muted">
-            For anything else, write to <a href={email?.href}>{email?.handle}</a>. Include your
-            device model and system version.
-          </span>
-        </p>
-        <ol class="ds-index">
-          {product.faq.map((item, index) => (
-            <li>
-              <span class="ds-label">{String(index + 1).padStart(2, '0')}</span>
-              <div>
+    {
+      product.faq && (
+        <section class="ds-tile" data-span="12" id="support">
+          <h2>
+            Support.{' '}
+            <span class="ds-muted">
+              Answers to common questions about {product.name}. For anything else, write to{' '}
+              <a href={email?.href}>{email?.handle}</a> with your device model and system version.
+            </span>
+          </h2>
+          <ol class="ds-index">
+            {product.faq.map(item => (
+              <li>
                 <h3>{item.question}</h3>
                 <p>{item.answer}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
 
-  <section class="ds-section" id="get">
-    <h2>Get {product.name}</h2>
-    <p>
-      {product.name} comes with the hugocxl.com subscription: {INCLUDED_APPS_TEXT} for {
-        `${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}`
-      }. <span class="ds-muted"
-        >Prices include VAT. Cancel any time and keep access until the period ends.</span
-      >
-    </p>
-    <p class="ds-actions">
-      <a class="ds-button" href={subscribe}><Icon name="credit-card" />Subscribe</a><a
-        class="ds-more"
-        href={`${site}/#apps`}>See the other apps<Icon name="arrow-right" /></a
-      >
-    </p>
-    <ul class="ds-grid" data-columns="3">
-      {
-        others.map(app => (
-          <li>
-            <h3>
-              <a href={productUrl(app)}>{app.name}</a>
-            </h3>
-            <p>{app.summary}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+    <section class="ds-cta" id="get">
+      {product.icon && <Image src={product.icon} alt="" width={152} height={152} />}
+      <h2>
+        Get {product.name}. <span class="ds-muted"
+          >It comes with the hugocxl.com subscription: {INCLUDED_APPS_TEXT} for {
+            `${PLANS.monthly.price} ${PLANS.monthly.per}`
+          }.</span
+        >
+      </h2>
+      <p class="ds-actions">
+        <a class="ds-more" href={`${site}/#apps`}>Other apps</a>
+        <a class="ds-button" href={subscribe}><Icon name="credit-card" />Subscribe</a>
+      </p>
+    </section>
+  </div>
 </Base>
