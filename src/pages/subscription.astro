@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
 import { PAID_APPS, productUrl } from '../data/products'
 import { PLANS, QUESTIONS, SUBSCRIPTION_API, YEARLY_SAVING } from '../data/subscription'
@@ -36,6 +37,17 @@ const device = (platform: string) => platform.split(' · ')[0]
         >Apps I add later join at the same price. Tab, Snapshot and everything open source stay free.</span
       >
     </p>
+    <ul class="ds-gallery ds-wide">
+      {
+        apps.filter(app => app.card ?? app.image).map(app => (
+          <li>
+            <a href={productUrl(app)} aria-label={app.name}>
+              <Image src={(app.card ?? app.image)!.src} alt={(app.card ?? app.image)!.alt} widths={[640, 1280, 2000]} sizes="(min-width: 64rem) 31rem, 100vw" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <ul class="ds-grid" data-columns="2">
       {
         apps.map(app => (

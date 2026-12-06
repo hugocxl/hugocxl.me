@@ -20,7 +20,7 @@ export const STACK: Project[] = [
     name: '@hugocxl/design',
     href: 'https://github.com/hugocxl/design',
     description:
-      'The look of my sites: the system font, ink greys and one accent, light and dark.'
+      'The look of my sites: the system font, neutral greys and one blue accent, dark only.'
   },
   {
     name: '@hugocxl/icons',

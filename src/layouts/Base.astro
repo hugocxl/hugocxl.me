@@ -10,12 +10,21 @@ interface Props {
   description: string
   /** Product pages live on their own subdomain: their name is the wordmark, and site links are absolute. */
   product?: { name: string; url: string }
+  /** Tiles across the page (ds-bento) instead of the prose column. */
+  tiles?: boolean
 }
 
-const { title, description, product } = Astro.props
+const { title, description, product, tiles } = Astro.props
 const canonical = product ? new URL(product.url) : new URL(Astro.url.pathname, Astro.site)
 const site = product ? String(Astro.site).replace(/\/$/, '') : ''
 const year = new Date().getFullYear()
+/** The main sections, in the masthead; the current one is marked. */
+const path = product ? '' : Astro.url.pathname.replace(/\/$/, '')
+const sections = [
+  { href: '/#apps', label: 'Apps', icon: 'layout-grid', current: false },
+  { href: '/about', label: 'About', icon: 'user', current: path === '/about' },
+  { href: '/subscription', label: 'Subscription', icon: 'credit-card', current: path === '/subscription' }
+]
 ---
 
 <!doctype html>
@@ -45,26 +54,38 @@ const year = new Date().getFullYear()
   </head>
   <body class="ds" data-layout="plain">
     <header class="ds-masthead">
-      <a class="ds-wordmark" href="/">{product?.name ?? 'Hugo Corta'}</a>
+      <a class="ds-wordmark" href="/">{product?.name ?? 'hugocxl'}</a>
       <nav aria-label="Main">
-        <a href={`${site}/#about`}><Icon name="user" />About</a>
-        <a href={`${site}/#apps`}><Icon name="layout-grid" />{product ? 'All apps' : 'Apps'}</a>
-        <a href={`${site}/#open-source`}><Icon name="code" />Open source</a>
+        {
+          sections.map(section => (
+            <a href={`${site}${section.href}`} aria-current={section.current ? 'page' : undefined}>
+              <Icon name={section.icon} />
+              {section.label}
+            </a>
+          ))
+        }
       </nav>
-      <a href={`${site}/subscription`}>Subscribe</a>
+      <a href={`${site}/subscription#access`}>Subscribe</a>
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >
     </header>
     <main>
-      <article class="ds-column ds-opening">
-        <slot />
-      </article>
+      {
+        tiles ? (
+          <slot />
+        ) : (
+          <article class="ds-column ds-opening">
+            <slot />
+          </article>
+        )
+      }
     </main>
     <footer class="ds-footer">
       <a class="ds-wordmark" href={`${site}/`}>Hugo Corta</a>
       <hr />
       <ul>
+        <li><a href={`${site}/about`}>About</a></li>
         <li><a href={`${site}/subscription`}>Subscription</a></li>
         <li><a href={`${site}/privacy`}>Privacy</a></li>
         <li><a href={`${site}/terms`}>Terms</a></li>

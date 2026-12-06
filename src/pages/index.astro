@@ -1,31 +1,21 @@
 ---
+// The landing page: who I am in one line, my apps, my free tools and how to reach me.
+// Everything else about me lives on /about.
 import { Image } from 'astro:assets'
 import { FREE_APPS, PAID_APPS, productUrl } from '../data/products'
-import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
-import { MADRID_TECH_VALLEY, OLDER_WORK, STACK } from '../data/projects'
+import { CONTACT } from '../data/profile'
 import { PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
-const profiles = CONTACT.filter(item => item !== email)
 
 /** The platform, without versions: "Mac" or "iPhone". */
 const device = (platform: string) => platform.split(' · ')[0]
-/** What I use, in order. */
-const GEAR_ORDER = [
-  'macbook-air-m2',
-  'iphone-17-pro-max',
-  'lofree-flow',
-  'airpods-pro',
-  'garmin-tactix-delta',
-  'kindle-oasis'
-]
-const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
 ---
 
 <Base
   title="Hugo Corta · CTO, engineer and maker of native apps"
-  description="Hugo Corta is CTO at Vitruve. He builds digital products and developer tools, native apps for the Mac and iPhone, and open-source libraries, and runs Madrid Tech Valley."
+  description="Hugo Corta is CTO at Vitruve. He builds native apps for the Mac and iPhone, developer tools and open-source libraries."
 >
   <section class="ds-split ds-wide" aria-label="Introduction">
     <div class="ds-panel">
@@ -38,7 +28,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
         </h1>
       </div>
       <p class="ds-actions">
-        <a class="ds-button" href="#about">About me</a><a class="ds-more" href="#contact">Say hello</a>
+        <a class="ds-button" href="/about">About me</a><a class="ds-more" href={email?.href}>Say hello</a>
       </p>
     </div>
     <a class="ds-panel" data-tone="glow" href="#apps">
@@ -54,62 +44,11 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </a>
   </section>
 
-  <section class="ds-section" id="about">
-    <h2>About me</h2>
-    <p>
-      I started in construction. <span class="ds-muted"
-        >I hold degrees in architectural and civil engineering and worked in the field for a few
-        years before I turned to software in 2017.</span
-      >
-    </p>
-    <p>
-      Since then I’ve led frontend teams at NPAW and Sygris, built games at Champion Games and taught
-      web development at Ironhack. Today I lead engineering and product at Vitruve. <span
-        class="ds-muted"
-        >I’m at my best working across every level of a product, from its first definition down to
-        the smallest implementation detail.</span
-      >
-    </p>
-    <p>
-      Away from the desk I lift weights most days, and run and cycle. <span class="ds-muted"
-        >I read science fiction (Dune, Foundation, The Three-Body Problem), play the guitar I picked
-        up at 13, and used to make electronic music.</span
-      >
-    </p>
-  </section>
-
-  <section class="ds-section" id="experience">
-    <h2>Experience</h2>
-    <ol class="ds-rows" data-kind="dates">
-      {
-        EXPERIENCE.map(item => (
-          <li>
-            <div>
-              <span class="ds-mono">{item.date}</span>
-              <p>
-                {item.role},{' '}
-                {item.href ? <a href={item.href}>{item.company}</a> : item.company}.{' '}
-                <span class="ds-muted">{item.description}</span>
-              </p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="ds-section" id="projects">
-    <h2>Projects</h2>
-    <p>
-      {MADRID_TECH_VALLEY.name}. <span class="ds-muted">{MADRID_TECH_VALLEY.lead}</span>
-    </p>
-  </section>
-
   <section class="ds-section" id="apps">
-    <h2>My software stack</h2>
+    <h2>Apps</h2>
     <p>
       Native apps I build for my own work and use every day. <span class="ds-muted"
-        >One subscription gives you all of them, on every Mac and iPhone you sign in on.</span
+        >One subscription gives you all of them for {PLANS.monthly.price} {PLANS.monthly.per}.</span
       >
     </p>
     <ul class="ds-gallery ds-wide">
@@ -141,19 +80,13 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
         ))
       }
     </ul>
-    <p>
-      {PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, for every app
-      here and every one I add. <span class="ds-muted">Prices include VAT. Cancel any time.</span>
-    </p>
     <p class="ds-actions">
-      <a class="ds-button" href="/subscription">Get access</a><a class="ds-more" href="/subscription#how"
-        >How it works</a
-      >
+      <a class="ds-button" href="/subscription">See the subscription</a>
     </p>
   </section>
 
   <section class="ds-section" id="free">
-    <h2>Free apps</h2>
+    <h2>Free tools</h2>
     <p>Tools I made for my own work, free to download. <span class="ds-muted">No account needed.</span></p>
     <ul class="ds-rows">
       {
@@ -172,56 +105,11 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ul>
   </section>
 
-  <section class="ds-section" id="open-source">
-    <h2>Open source</h2>
-    <p>
-      The @hugocxl stack is behind everything I build. <span class="ds-muted"
-        >Below it, older work. All of it is free on <a href="https://github.com/hugocxl">GitHub</a>.</span
-      >
-    </p>
-    <ul class="ds-list">
-      {
-        [...STACK, ...OLDER_WORK].map(project => (
-          <li>
-            {project.href ? <a href={project.href}>{project.name}</a> : project.name}{' '}
-            <span class="ds-muted">{project.description}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" id="gear">
-    <h2>What I use</h2>
-    <p>The tools on my desk and on my wrist.</p>
-    <ul class="ds-shelf ds-wide">
-      {
-        gear.map(item => (
-          <li>
-            <figure>
-              <Image src={item.image} alt={item.name} widths={[400, 800]} sizes="(min-width: 64rem) 20rem, 50vw" />
-            </figure>
-            <p>
-              {item.name}. <span class="ds-muted">{item.description}</span>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
   <section class="ds-section" id="contact">
     <h2>Say hello</h2>
     <p>
       Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
-        >I’m hugocxl everywhere else: {
-          profiles.map((item, i) => (
-            <>
-              <a href={item.href}>{item.label}</a>
-              {i < profiles.length - 2 ? ', ' : i === profiles.length - 2 ? ' and ' : '.'}
-            </>
-          ))
-        }</span
+        >More about me, my work and open source on the <a href="/about">about page</a>.</span
       >
     </p>
   </section>
