@@ -22,7 +22,7 @@ export const INCLUDED_APPS_TEXT = (() => {
 export const QUESTIONS = [
   {
     q: 'What do I get?',
-    a: `${INCLUDED_APPS_TEXT}, on every Mac and iPhone you sign in on. Apps I ship later are included at the same price.`
+    a: `${INCLUDED_APPS_TEXT}, on up to 2 Macs or iPhones at a time (all apps on one device count as one). You can swap devices any time on this page or inside any app. Apps I ship later are included at the same price.`
   },
   {
     q: 'Is there a free version?',

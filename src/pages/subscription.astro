@@ -19,7 +19,7 @@ const device = (platform: string) => platform.split(' · ')[0]
     <h1>My personal software stack, <span class="ds-accent">yours to work with.</span></h1>
     <p>
       These are the apps I build for my own work and use every day. Subscribe and you get all of
-      them, on every Mac and iPhone you sign in on, to work the way I do.
+      them, on up to 2 Macs or iPhones at a time, to work the way I do.
     </p>
     <p class="ds-actions">
       <a class="ds-button" href="#access"><Icon name="key" />Get access</a><a
@@ -152,12 +152,23 @@ const device = (platform: string) => platform.split(' · ')[0]
     </ul>
   </section>
 
+  <section class="ds-section" data-view="devices" hidden>
+    <h2>Devices</h2>
+    <p>
+      <span data-devices-summary></span> <span class="ds-muted"
+        >All apps on the same Mac or iPhone count as one device. Remove a device to sign out its
+        apps and free a slot.</span
+      >
+    </p>
+    <ul class="ds-grid" data-columns="2" data-devices-list></ul>
+  </section>
+
   <section class="ds-section" data-view="account" hidden>
     <h2>Account</h2>
     <p>
       Signed in with Apple<span data-email></span>. <span class="ds-muted"
-        >Deleting your account removes it and its subscription history. Cancel a renewing
-        subscription first.</span
+        >Deleting your account removes it, its devices and its subscription history immediately,
+        including any remaining paid period. Cancel a renewing subscription first.</span
       >
     </p>
     <p class="ds-actions">
@@ -205,7 +216,19 @@ const device = (platform: string) => platform.split(' · ')[0]
     period_end: string | null
     will_renew: boolean
   }
-  type Me = { user: { id: string; email: string | null }; entitlement: Entitlement }
+  type Device = {
+    id: string
+    name: string
+    platform: string
+    last_seen_at: string
+    current: boolean
+  }
+  type Me = {
+    user: { id: string; email: string | null }
+    entitlement: Entitlement
+    device?: { id: string | null; authorized: boolean; limit: number }
+    devices?: Device[]
+  }
 
   const root = document.querySelector<HTMLElement>('[data-subscription]')!
   const api = root.dataset.api!
@@ -244,12 +267,56 @@ const device = (platform: string) => platform.split(' · ')[0]
   const date = (iso: string) =>
     new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 
+  function renderDevices(me: Me) {
+    const devices = me.devices ?? []
+    const limit = me.device?.limit ?? 2
+    $('[data-devices-summary]').textContent = `${devices.length} of ${limit} devices active.`
+    const list = $('[data-devices-list]')
+    list.innerHTML = ''
+    if (devices.length === 0) {
+      const empty = document.createElement('li')
+      const p = document.createElement('p')
+      p.className = 'ds-muted'
+      p.textContent = 'No Mac or iPhone apps signed in yet.'
+      empty.append(p)
+      list.append(empty)
+      return
+    }
+    for (const d of devices) {
+      const li = document.createElement('li')
+      const label = document.createElement('span')
+      label.className = 'ds-label'
+      label.textContent = `${d.platform === 'ios' ? 'iPhone' : 'Mac'} · Active ${date(d.last_seen_at)}`
+      const h3 = document.createElement('h3')
+      h3.textContent = d.name
+      const actions = document.createElement('p')
+      actions.className = 'ds-actions'
+      const button = document.createElement('button')
+      button.className = 'ds-more'
+      button.type = 'button'
+      button.textContent = 'Remove'
+      button.addEventListener('click', () =>
+        act(button, async () => {
+          await call('DELETE', `/v1/devices/${encodeURIComponent(d.id)}`)
+          const fresh = await call<Me>('GET', '/v1/me')
+          noticeText = `Removed ${d.name}.`
+          notice(noticeText)
+          render(fresh)
+        })
+      )
+      actions.append(button)
+      li.append(label, h3, actions)
+      list.append(li)
+    }
+  }
+
   function render(me: Me) {
     const e = me.entitlement
     $('[data-email]').textContent = me.user.email ? ` as ${me.user.email}` : ''
+    renderDevices(me)
     if (!e.active) {
       $('[data-lapsed]').hidden = e.source === null
-      show('subscribe', 'account', ...(noticeText ? ['notice'] : []))
+      show('subscribe', 'devices', 'account', ...(noticeText ? ['notice'] : []))
       return
     }
     const plan = e.plan === 'yearly' ? 'yearly' : 'monthly'
@@ -262,7 +329,7 @@ const device = (platform: string) => platform.split(' · ')[0]
       : ''
     $('[data-portal-row]').hidden = e.source !== 'polar'
     $('[data-appstore-row]').hidden = e.source !== 'appstore'
-    show('subscribed', 'downloads', 'account', ...(noticeText ? ['notice'] : []))
+    show('subscribed', 'downloads', 'devices', 'account', ...(noticeText ? ['notice'] : []))
     loadReleases()
   }
 
@@ -301,6 +368,10 @@ const device = (platform: string) => platform.split(' · ')[0]
         show('notice', 'account')
         await new Promise(resolve => setTimeout(resolve, 2000))
         me = await call<Me>('GET', '/v1/me')
+      }
+      // If the webhook hasn't arrived yet, ask the service to pull directly from Polar.
+      if (fromCheckout && !me.entitlement.active) {
+        me = await call<Me>('POST', '/v1/billing/sync').catch(() => me)
       }
       if (fromCheckout) noticeText = me.entitlement.active ? 'Thanks. Your subscription is active.' : 'Payment received. It can take a minute to show here; reload the page soon.'
       notice(noticeText)

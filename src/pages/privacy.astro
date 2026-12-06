@@ -4,7 +4,7 @@ import { CONTACT } from '../data/profile'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
-const UPDATED = '3 December 2026'
+const UPDATED = '6 December 2026'
 ---
 
 <Base
@@ -35,8 +35,10 @@ const UPDATED = '3 December 2026'
     <p>
       When you sign in with Apple, I store the identifier Apple gives me for you and the email
       address Apple shares, which can be a private relay address. <span class="ds-muted"
-        >I also store your sessions (as one-way hashes) and your subscription: where you bought it,
-        the plan, its status and when it renews or ends. Nothing else.</span
+        >I also store your sessions (as one-way hashes), up to 2 signed-in devices (a one-way
+        device hash, device name, platform and last active date so you can manage them) and your
+        subscription: where you bought it, the plan, its status and when it renews or ends. Nothing
+        else.</span
       >
     </p>
     <p>
