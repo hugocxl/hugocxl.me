@@ -90,6 +90,19 @@ const device = (platform: string) => platform.split(' · ')[0]
 
     <p data-view="notice" hidden><span data-notice></span></p>
 
+    <div data-view="device-approve" hidden>
+      <p>
+        <span data-approve-device></span> <span class="ds-muted"
+          >wants to sign in with code <span class="ds-mono" data-approve-code></span>.</span
+        >
+      </p>
+      <p class="ds-actions">
+        <button class="ds-button" type="button" data-approve-confirm
+          ><Icon name="check" />Approve device</button
+        ><button class="ds-more" type="button" data-approve-cancel>Cancel</button>
+      </p>
+    </div>
+
     <div data-view="signed-out" hidden>
       <p>
         Sign in with Apple to subscribe. <span class="ds-muted"
@@ -173,6 +186,11 @@ const device = (platform: string) => platform.split(' · ')[0]
       >
     </p>
     <ul class="ds-grid" data-columns="2" data-devices-list></ul>
+    <p class="ds-actions">
+      <button class="ds-more" type="button" data-approve-prompt
+        ><Icon name="key" />Approve a device with a code</button
+      >
+    </p>
   </section>
 
   <section class="ds-section" data-view="account" hidden>
@@ -366,9 +384,40 @@ const device = (platform: string) => platform.split(' · ')[0]
   }
 
   const params = new URLSearchParams(location.search)
+  const CODE_STORAGE_KEY = 'hx_device_code'
+  const queryCode = params.get('code')?.trim() ?? ''
+  if (queryCode) sessionStorage.setItem(CODE_STORAGE_KEY, queryCode)
+  let pendingCode = queryCode || (sessionStorage.getItem(CODE_STORAGE_KEY)?.trim() ?? '')
+  let activeDeviceCode = ''
   let noticeText = params.get('error') ? (ERRORS[params.get('error')!] ?? 'Sign-in failed. Try again.') : ''
   const fromCheckout = params.get('checkout') === 'success'
   if (params.size) history.replaceState(null, '', location.pathname)
+
+  function clearPendingCode() {
+    pendingCode = ''
+    activeDeviceCode = ''
+    sessionStorage.removeItem(CODE_STORAGE_KEY)
+    $('[data-view="device-approve"]').hidden = true
+  }
+
+  async function loadDeviceCode(code: string) {
+    try {
+      const info = await call<{ user_code: string; device_name: string; platform: string }>(
+        'GET',
+        `/v1/auth/device/info?code=${encodeURIComponent(code)}`
+      )
+      activeDeviceCode = info.user_code
+      $('[data-approve-device]').textContent = info.device_name
+      $('[data-approve-code]').textContent = info.user_code
+      $('[data-view="device-approve"]').hidden = false
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } catch (error) {
+      clearPendingCode()
+      noticeText = (error as Error).message
+      notice(noticeText)
+      $('[data-view="notice"]').hidden = false
+    }
+  }
 
   async function load() {
     try {
@@ -388,8 +437,13 @@ const device = (platform: string) => platform.split(' · ')[0]
       if (fromCheckout) noticeText = me.entitlement.active ? 'Thanks. Your subscription is active.' : 'Payment received. It can take a minute to show here; reload the page soon.'
       notice(noticeText)
       render(me)
+      if (pendingCode) await loadDeviceCode(pendingCode)
     } catch (error) {
       if ((error as { status?: number }).status === 401) {
+        if (pendingCode && !noticeText) {
+          noticeText = 'Sign in with Apple to approve your device.'
+          root.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
         notice(noticeText)
         show('signed-out', ...(noticeText ? ['notice'] : []))
       } else {
@@ -445,6 +499,30 @@ const device = (platform: string) => platform.split(' · ')[0]
       show('signed-out', 'notice')
     })
   )
+
+  $<HTMLButtonElement>('[data-approve-confirm]').addEventListener('click', event =>
+    act(event.currentTarget as HTMLButtonElement, async () => {
+      if (!activeDeviceCode) return
+      const result = await call<{ device_name: string }>('POST', '/v1/auth/device/approve', {
+        code: activeDeviceCode
+      })
+      clearPendingCode()
+      noticeText = `Approved ${result.device_name}. You can return to it now.`
+      notice(noticeText)
+      $('[data-view="notice"]').hidden = false
+    })
+  )
+
+  $<HTMLButtonElement>('[data-approve-cancel]').addEventListener('click', () => {
+    clearPendingCode()
+  })
+
+  $<HTMLButtonElement>('[data-approve-prompt]').addEventListener('click', () => {
+    const entered = prompt('Enter the 8-character code shown on your device:')?.trim()
+    if (!entered) return
+    pendingCode = entered
+    loadDeviceCode(entered)
+  })
 
   load()
 </script>
