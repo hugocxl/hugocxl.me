@@ -1,6 +1,6 @@
 import { PAID_APPS } from './products'
 
-/** The subscription service behind sign-in and billing (hugocxl/subscription). */
+/** The subscription service behind sign-in and billing (hugocxl/api.hugocxl.com). */
 export const SUBSCRIPTION_API =
   import.meta.env.PUBLIC_SUBSCRIPTION_API ?? 'https://api.hugocxl.com'
 
