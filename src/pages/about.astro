@@ -2,7 +2,7 @@
 // Everything about me: background, experience, projects, open source, gear and contact.
 import { Image } from 'astro:assets'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
-import { MADRID_TECH_VALLEY, OLDER_WORK, STACK } from '../data/projects'
+import { LIBRARIES, MADRID_TECH_VALLEY } from '../data/projects'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
@@ -96,13 +96,14 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
   <section class="ds-section" id="open-source">
     <h2>Open source</h2>
     <p>
-      The @hugocxl stack is behind everything I build. <span class="ds-muted"
-        >Below it, older work. All of it is free on <a href="https://github.com/hugocxl">GitHub</a>.</span
+      The libraries behind everything I build, and the tools and notes I shared along the way. <span
+        class="ds-muted"
+        >All of it is free on <a href="https://github.com/hugocxl">GitHub</a>.</span
       >
     </p>
     <ul class="ds-list">
       {
-        [...STACK, ...OLDER_WORK].map(project => (
+        LIBRARIES.map(project => (
           <li>
             {project.href ? <a href={project.href}>{project.name}</a> : project.name}{' '}
             <span class="ds-muted">{project.description}</span>

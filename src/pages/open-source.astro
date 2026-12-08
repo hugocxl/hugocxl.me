@@ -1,8 +1,8 @@
 ---
-// Open source: my free Mac apps, the Swift packages and web libraries they are built on, the
-// tooling that releases them, and older work.
+// Open source: my free Mac apps, then the libraries and misc they are built on, in the same
+// order as the GitHub profile README (hugocxl/hugocxl).
 import { Image } from 'astro:assets'
-import { OLDER_WORK, OPEN_APPS, STACK, SWIFT_PACKAGES, TOOLING, type Project } from '../data/projects'
+import { LIBRARIES, OPEN_APPS, type Project } from '../data/projects'
 import Base from '../layouts/Base.astro'
 
 const groups: { id: string; title: string; lead: string; muted: string; projects: Project[] }[] = [
@@ -14,39 +14,18 @@ const groups: { id: string; title: string; lead: string; muted: string; projects
     projects: OPEN_APPS
   },
   {
-    id: 'swift',
-    title: 'Swift packages',
-    lead: 'The pieces I took out of my apps so other developers can build on them.',
-    muted: 'Native, documented and ready to drop into a Mac or iPhone app.',
-    projects: SWIFT_PACKAGES
-  },
-  {
-    id: 'stack',
-    title: 'The @hugocxl stack',
-    lead: 'The libraries behind every project I build, open to anyone who wants them.',
-    muted: 'Design, icons, illustrations, sounds and the setup for AI agents.',
-    projects: STACK
-  },
-  {
-    id: 'tooling',
-    title: 'Tooling',
-    lead: 'How I build and release my projects, in the open.',
-    muted: 'Copy any of it into your own repositories.',
-    projects: TOOLING
-  },
-  {
-    id: 'older-work',
-    title: 'Older work',
-    lead: 'Where it started.',
-    muted: 'Libraries, themes and notes I shared while I learned the craft, still free to use.',
-    projects: OLDER_WORK
+    id: 'libraries',
+    title: 'Libraries and misc',
+    lead: 'The libraries behind every project I build, and the tools and notes I shared along the way.',
+    muted: 'Design, icons, illustrations and sounds, React and TypeScript libraries, and my Mac setup.',
+    projects: LIBRARIES
   }
 ]
 ---
 
 <Base
   title="Open source · Hugo Corta"
-  description="Hugo Corta believes in open source and loves giving back to the community: free Mac apps, Swift packages, web libraries and older work, all on GitHub."
+  description="Hugo Corta believes in open source and loves giving back to the community: free Mac apps, the libraries behind them and the tools he shared along the way, all on GitHub."
 >
   <section class="ds-hero">
     <p class="ds-eyebrow">Open source</p>
