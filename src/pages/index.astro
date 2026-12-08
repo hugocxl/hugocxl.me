@@ -1,104 +1,98 @@
 ---
-// The landing page: who I am in one line, my apps, my free tools and how to reach me.
+// The landing page: who I am, my apps and open source, what I use and how to reach me.
 // Everything else about me lives on /about.
 import { Image } from 'astro:assets'
-import { FREE_APPS, PAID_APPS, productUrl } from '../data/products'
-import { CONTACT } from '../data/profile'
-import { PLANS } from '../data/subscription'
+import { PAID_APPS } from '../data/products'
+import { CONTACT, GEAR } from '../data/profile'
+import { OPEN_APPS } from '../data/projects'
+import CommunityCard from '../components/CommunityCard.astro'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
 
-/** The platform, without versions: "Mac" or "iPhone". */
-const device = (platform: string) => platform.split(' · ')[0]
+/** What I use, in the same order as the about page. */
+const GEAR_ORDER = ['macbook-air-m2', 'iphone-17-pro-max', 'lofree-flow', 'airpods-pro', 'garmin-tactix-delta', 'kindle-oasis']
+const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
 ---
 
 <Base
   title="Hugo Corta · CTO, engineer and maker of native apps"
   description="Hugo Corta is CTO at Vitruve. He builds native apps for the Mac and iPhone, developer tools and open-source libraries."
 >
-  <section class="ds-split ds-wide" aria-label="Introduction">
-    <div class="ds-panel">
-      <span class="ds-mono">Hugo Corta · CTO at Vitruve</span>
-      <div>
-        <h1>
-          Hi, I’m Hugo. <span class="ds-muted"
-            >I build digital products, from the first idea to the last detail.</span
-          >
-        </h1>
-      </div>
-      <p class="ds-actions">
-        <a class="ds-button" href="/about">About me</a><a class="ds-more" href={email?.href}>Say hello</a>
-      </p>
-    </div>
-    <a class="ds-panel" data-tone="glow" href="#apps">
-      <span class="ds-icons">
-        {PAID_APPS.filter(app => app.icon).map(app => <Image src={app.icon!} alt="" width={112} height={112} />)}
-      </span>
-      <div>
-        <h2>
-          My software stack. <span class="ds-muted">Native apps for the Mac and iPhone.</span>
-        </h2>
-      </div>
-      <p class="ds-actions"><span class="ds-more">See the apps</span></p>
-    </a>
+  <section class="ds-hero">
+    <p class="ds-eyebrow">Hugo Corta</p>
+    <h1>Hi, I’m Hugo. I build digital products, from the first idea to <span class="ds-accent">the last detail.</span></h1>
+    <p>CTO at Vitruve. I make native apps for the Mac and iPhone, developer tools and open-source libraries.</p>
+    <p class="ds-actions">
+      <a class="ds-button" href="/subscription">See the apps</a><a class="ds-more" href="/about">About me</a>
+    </p>
   </section>
 
-  <section class="ds-section" id="apps">
-    <h2>Apps</h2>
+  <section class="ds-section" aria-label="About me">
     <p>
-      Native apps I build for my own work and use every day. <span class="ds-muted"
-        >One subscription gives you all of them for {PLANS.monthly.price} {PLANS.monthly.per}.</span
+      I’m a craftsman, passionate about technology. <span class="ds-muted"
+        >I’ve led frontend teams, built games and taught web development. Today I lead
+        engineering and product at Vitruve, and in my own time I build the apps and tools I want to use
+        every day. I care most about the whole of a product, from its first definition down to the
+        smallest detail.</span
       >
     </p>
-    <ul class="ds-gallery ds-wide">
-      {
-        PAID_APPS.filter(app => app.card ?? app.image).map(app => (
-          <li>
-            <a href={productUrl(app)} aria-label={app.name}>
-              <Image src={(app.card ?? app.image)!.src} alt={(app.card ?? app.image)!.alt} widths={[640, 1280, 2000]} sizes="(min-width: 64rem) 31rem, 100vw" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <ul class="ds-rows">
-      {
-        PAID_APPS.map(app => (
-          <li>
-            {app.icon ? <Image src={app.icon} alt="" width={96} height={96} /> : <span />}
-            <div>
-              <p>
-                <a href={productUrl(app)}>{app.name}.</a> <span class="ds-muted">{app.summary}</span>
-              </p>
-              <span class="ds-mono">
-                {device(app.platform)}
-                {app.status && ` · ${app.status.replace(/\.$/, '')}`}
-              </span>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="ds-actions">
-      <a class="ds-button" href="/subscription">See the subscription</a>
+    <p>
+      I also love bringing people together. <span class="ds-muted"
+        >I organize tech and community events in Madrid, where builders meet, show their work and push
+        each other forward. Madrid Tech Valley is the latest.</span
+      >
     </p>
   </section>
 
-  <section class="ds-section" id="free">
-    <h2>Free tools</h2>
-    <p>Tools I made for my own work, free to download. <span class="ds-muted">No account needed.</span></p>
-    <ul class="ds-rows">
+  <section class="ds-section" id="community">
+    <h2>Community</h2>
+    <CommunityCard />
+  </section>
+
+  <section class="ds-section" id="technology">
+    <h2>Technology</h2>
+    <div class="ds-split">
+      <a class="ds-panel" data-tone="glow" href="/subscription">
+        <span class="ds-icons">
+          {PAID_APPS.filter(app => app.icon).map(app => <Image src={app.icon!} alt="" width={112} height={112} />)}
+        </span>
+        <div>
+          <h2>
+            My personal stack. <span class="ds-muted"
+              >Native apps for the Mac and iPhone, all in one subscription.</span
+            >
+          </h2>
+        </div>
+        <p class="ds-actions"><span class="ds-more">See the subscription</span></p>
+      </a>
+      <a class="ds-panel" data-tone="ember" href="/open-source">
+        <span class="ds-icons">
+          {OPEN_APPS.map(app => <Image src={app.icon} alt="" width={112} height={112} />)}
+        </span>
+        <div>
+          <h2>
+            Open source. <span class="ds-muted">I believe in open source and love giving back to the community.</span>
+          </h2>
+        </div>
+        <p class="ds-actions"><span class="ds-more">See open source</span></p>
+      </a>
+    </div>
+  </section>
+
+  <section class="ds-section" id="gear">
+    <h2>What I use</h2>
+    <p>The tools on my desk and on my wrist.</p>
+    <ul class="ds-shelf ds-wide">
       {
-        FREE_APPS.map(app => (
+        gear.map(item => (
           <li>
-            {app.icon ? <Image src={app.icon} alt="" width={96} height={96} /> : <span />}
-            <div>
-              <p>
-                <a href={app.href}>{app.name}.</a> <span class="ds-muted">{app.description}</span>
-              </p>
-              <span class="ds-mono">{app.label}</span>
-            </div>
+            <figure>
+              <Image src={item.image} alt={item.name} widths={[400, 800]} sizes="(min-width: 64rem) 20rem, 50vw" />
+            </figure>
+            <p>
+              {item.name}. <span class="ds-muted">{item.description}</span>
+            </p>
           </li>
         ))
       }

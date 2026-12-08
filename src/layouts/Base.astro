@@ -21,7 +21,6 @@ const year = new Date().getFullYear()
 /** The main sections, in the masthead; the current one is marked. */
 const path = product ? '' : Astro.url.pathname.replace(/\/$/, '')
 const sections = [
-  { href: '/#apps', label: 'Apps', icon: 'layout-grid', current: false },
   { href: '/about', label: 'About', icon: 'user', current: path === '/about' },
   { href: '/subscription', label: 'Subscription', icon: 'credit-card', current: path === '/subscription' }
 ]
@@ -52,7 +51,7 @@ const sections = [
       import '@hugocxl/design/design.js'
     </script>
   </head>
-  <body class="ds" data-layout="plain">
+  <body class="ds" data-layout="contained">
     <header class="ds-masthead">
       <a class="ds-wordmark" href="/">{product?.name ?? 'hugocxl'}</a>
       <nav aria-label="Main">
@@ -87,8 +86,6 @@ const sections = [
       <ul>
         <li><a href={`${site}/about`}>About</a></li>
         <li><a href={`${site}/subscription`}>Subscription</a></li>
-        <li><a href={`${site}/privacy`}>Privacy</a></li>
-        <li><a href={`${site}/terms`}>Terms</a></li>
         <li><a href="https://github.com/hugocxl">GitHub</a></li>
         <li><a href="https://x.com/hugocxl">@hugocxl</a></li>
         <li>© {year}</li>

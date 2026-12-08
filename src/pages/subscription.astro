@@ -9,6 +9,13 @@ const apps = PAID_APPS
 const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
 /** The platform, without versions: "Mac" or "iPhone". */
 const device = (platform: string) => platform.split(' · ')[0]
+
+/** "€2.99" → 2.99. */
+const amount = (price: string) => Number(price.replace(/[^0-9.]/g, ''))
+const euros = (value: number) => `€${value.toFixed(2)}`
+/** What each app costs a month on the monthly plan, and the yearly plan as a monthly price. */
+const perApp = euros(amount(PLANS.monthly.price) / apps.length)
+const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
 ---
 
 <Base
@@ -17,74 +24,114 @@ const device = (platform: string) => platform.split(' · ')[0]
 >
   <section class="ds-hero">
     <p class="ds-eyebrow">Subscription</p>
-    <h1>My personal software stack, <span class="ds-accent">yours to work with.</span></h1>
+    <h1>Every app I make, <span class="ds-accent">for {PLANS.monthly.price} {PLANS.monthly.per}.</span></h1>
     <p>
-      These are the apps I build for my own work and use every day. Subscribe and you get all of
-      them, on up to 2 Macs or iPhones at a time, to work the way I do.
+      The software I use for my own work every day, built with almost a decade of making products
+      behind it. One subscription gets you all of it, and every app I ship next.
     </p>
     <p class="ds-actions">
-      <a class="ds-button" href="#access"><Icon name="key" />Get access</a><a
+      <a class="ds-button" href="#access"><Icon name="key" />Get every app</a><a
         class="ds-more"
-        href="#included">What’s included<Icon name="arrow-right" /></a
+        href="#included">See what you get<Icon name="arrow-right" /></a
       >
     </p>
   </section>
 
+  <section class="ds-section" aria-label="The deal in numbers">
+    <div class="ds-split">
+      <div class="ds-panel" data-tone="glow">
+        <span class="ds-mono">Per app</span>
+        <div>
+          <h2>{perApp} a month each. <span class="ds-muted">Less than many apps in these categories charge for one.</span></h2>
+        </div>
+      </div>
+      <div class="ds-panel" data-tone="ember">
+        <span class="ds-mono">What’s next</span>
+        <div>
+          <h2>New apps included. <span class="ds-muted">Every app I ship later joins at the same price.</span></h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="ds-section" id="included">
-    <h2>What’s included</h2>
+    <h2>Everything you get</h2>
     <p>
-      Every app in the stack. <span class="ds-muted"
-        >Apps I add later join at the same price. Tab, Snapshot and everything open source stay free.</span
+      Four apps that usually come as four separate purchases. <span class="ds-muted"
+        >Here they come as one, kept up to date. Tab, Snapshot and everything open source stay free.</span
       >
     </p>
-    <ul class="ds-gallery ds-wide">
+    <ul class="ds-rows">
       {
-        apps.filter(app => app.card ?? app.image).map(app => (
+        apps.map(app => (
           <li>
-            <a href={productUrl(app)} aria-label={app.name}>
-              <Image src={(app.card ?? app.image)!.src} alt={(app.card ?? app.image)!.alt} widths={[640, 1280, 2000]} sizes="(min-width: 64rem) 31rem, 100vw" />
-            </a>
+            {app.icon ? <Image src={app.icon} alt="" width={96} height={96} /> : <span />}
+            <div>
+              <p>
+                <a href={productUrl(app)}>{app.name}.</a> <span class="ds-muted">{app.summary}</span>
+              </p>
+              <span class="ds-mono">
+                {device(app.platform)}
+                {app.status && ` · ${app.status.replace(/\.$/, '')}`}
+              </span>
+            </div>
           </li>
         ))
       }
     </ul>
-    <ul class="ds-grid" data-columns="2">
-      {
-        apps.map(app => (
-          <li>
-            <span class="ds-label">
-              {device(app.platform)}
-              {app.status && ` · ${app.status}`}
-            </span>
-            <h3>
-              <a href={productUrl(app)}>{app.name}</a>
-            </h3>
-            <p>{app.summary}</p>
-          </li>
-        ))
-      }
+  </section>
+
+  <section class="ds-section" aria-label="Why I made it">
+    <h2>Made by someone who uses it</h2>
+    <p>
+      I’ve built software since 2017, from frontend teams to leading engineering and product at
+      Vitruve. <span class="ds-muted"
+        >These apps are what I made for my own work. I use them every day, so when something bothers
+        me, I fix it, and you get the fix too.</span
+      >
+    </p>
+    <p>
+      Native and private. <span class="ds-muted"
+        >Every app is written for the Mac or iPhone, and checking your subscription sends nothing
+        about how you use it.</span
+      >
+    </p>
+  </section>
+
+  <section class="ds-section" id="pricing">
+    <h2>Pricing</h2>
+    <ul class="ds-rows" data-kind="dates">
+      <li>
+        <div>
+          <span class="ds-mono">Yearly · Best value · Saves {YEARLY_SAVING}</span>
+          <p>
+            {PLANS.yearly.price} {PLANS.yearly.per}. <span class="ds-muted"
+              >{yearlyPerMonth} a month for every app, more than two months free compared with monthly.</span
+            >
+          </p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="ds-mono">Monthly</span>
+          <p>
+            {PLANS.monthly.price} {PLANS.monthly.per}. <span class="ds-muted"
+              >Try every app with no commitment, and cancel whenever you like.</span
+            >
+          </p>
+        </div>
+      </li>
     </ul>
   </section>
 
   <section class="ds-section" id="access" data-subscription data-api={SUBSCRIPTION_API}>
-    <h2>Get access</h2>
+    <h2>Get every app</h2>
     <p>
       One subscription, two ways to pay. <span class="ds-muted"
-        >Both unlock everything. Prices include VAT, and you can cancel any time.</span
+        >Both unlock everything. Prices include VAT, and you can cancel any time; the apps keep
+        working until the end of the period you paid for.</span
       >
     </p>
-    <ul class="ds-grid" data-columns="2">
-      <li>
-        <span class="ds-label">Yearly · Saves {YEARLY_SAVING}</span>
-        <h3>{PLANS.yearly.price} {PLANS.yearly.per}</h3>
-        <p>The whole stack for a year, for less than ten months of monthly.</p>
-      </li>
-      <li>
-        <span class="ds-label">Monthly</span>
-        <h3>{PLANS.monthly.price} {PLANS.monthly.per}</h3>
-        <p>Try everything without a commitment.</p>
-      </li>
-    </ul>
 
     <p data-view="loading">Checking your subscription.</p>
 
@@ -118,7 +165,7 @@ const device = (platform: string) => platform.split(' · ')[0]
     <div data-view="subscribe" hidden>
       <p>
         <span data-lapsed hidden>Your subscription has ended. </span>Pick a plan to unlock every app.
-        <span class="ds-muted">By subscribing you agree to the <a href="/terms">terms</a> and the <a href="/privacy">privacy policy</a>.</span>
+        <span class="ds-muted">By subscribing you agree to the <a href="/subscription/terms">terms</a> and the <a href="/subscription/privacy">privacy policy</a>.</span>
       </p>
       <p class="ds-actions">
         <button class="ds-button" type="button" data-checkout="yearly"
@@ -234,6 +281,19 @@ const device = (platform: string) => platform.split(' · ')[0]
         </p>
       ))
     }
+  </section>
+
+  <section class="ds-section" id="legal">
+    <h2>Privacy and terms</h2>
+    <p>
+      What you agree to when you subscribe, and what I do with your data. <span class="ds-muted"
+        >Written in plain words.</span
+      >
+    </p>
+    <ul class="ds-list">
+      <li><a href="/subscription/privacy">Privacy</a> <span class="ds-muted">What the subscription and my apps store, and your rights.</span></li>
+      <li><a href="/subscription/terms">Terms</a> <span class="ds-muted">The subscription, refunds, your license and the law that applies.</span></li>
+    </ul>
   </section>
 </Base>
 

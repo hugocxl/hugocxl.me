@@ -25,12 +25,8 @@ export const QUESTIONS = [
     a: `${INCLUDED_APPS_TEXT}, on up to 2 Macs or iPhones at a time (all apps on one device count as one). You can swap devices any time on this page or inside any app. Apps I ship later are included at the same price.`
   },
   {
-    q: 'Is there a free version?',
-    a: 'No. The apps open to a sign-in and work while your subscription is active. Tab, Snapshot and my open-source projects are free.'
-  },
-  {
-    q: 'How do I sign in?',
-    a: 'With your Apple account, in each app and on this site. There is no password to make up.'
+    q: 'Can I try it first?',
+    a: `Start monthly for ${PLANS.monthly.price} and cancel whenever you like; every app keeps working until the month you paid for ends. Tab, Snapshot and my open-source projects are free.`
   },
   {
     q: 'Can I cancel?',
@@ -39,9 +35,5 @@ export const QUESTIONS = [
   {
     q: 'Do the apps need the internet?',
     a: 'Only to check your subscription. They keep working for 14 days without a connection, and the check sends nothing about how you use them.'
-  },
-  {
-    q: 'Who handles payment?',
-    a: 'Polar sells on my behalf on this site and takes care of VAT and receipts, so prices include tax. On iPhone you can also pay through the App Store.'
   }
 ]

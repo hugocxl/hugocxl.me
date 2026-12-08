@@ -1,0 +1,88 @@
+---
+// Open source: my free Mac apps, the Swift packages and web libraries they are built on, the
+// tooling that releases them, and older work.
+import { Image } from 'astro:assets'
+import { OLDER_WORK, OPEN_APPS, STACK, SWIFT_PACKAGES, TOOLING, type Project } from '../data/projects'
+import Base from '../layouts/Base.astro'
+
+const groups: { id: string; title: string; lead: string; muted: string; projects: Project[] }[] = [
+  {
+    id: 'apps',
+    title: 'Apps',
+    lead: 'Apps I made for my own work, shared with everyone.',
+    muted: 'Free to download, with every line of source on GitHub.',
+    projects: OPEN_APPS
+  },
+  {
+    id: 'swift',
+    title: 'Swift packages',
+    lead: 'The pieces I took out of my apps so other developers can build on them.',
+    muted: 'Native, documented and ready to drop into a Mac or iPhone app.',
+    projects: SWIFT_PACKAGES
+  },
+  {
+    id: 'stack',
+    title: 'The @hugocxl stack',
+    lead: 'The libraries behind every project I build, open to anyone who wants them.',
+    muted: 'Design, icons, illustrations, sounds and the setup for AI agents.',
+    projects: STACK
+  },
+  {
+    id: 'tooling',
+    title: 'Tooling',
+    lead: 'How I build and release my projects, in the open.',
+    muted: 'Copy any of it into your own repositories.',
+    projects: TOOLING
+  },
+  {
+    id: 'older-work',
+    title: 'Older work',
+    lead: 'Where it started.',
+    muted: 'Libraries, themes and notes I shared while I learned the craft, still free to use.',
+    projects: OLDER_WORK
+  }
+]
+---
+
+<Base
+  title="Open source · Hugo Corta"
+  description="Hugo Corta believes in open source and loves giving back to the community: free Mac apps, Swift packages, web libraries and older work, all on GitHub."
+>
+  <section class="ds-hero">
+    <p class="ds-eyebrow">Open source</p>
+    <h1>I believe in open source, and I love <span class="ds-accent">giving back to the community.</span></h1>
+    <p>
+      Most of what I know I learned from code other people shared. So when I build something useful,
+      I share it too, for anyone to use, learn from and make better.
+    </p>
+    <p class="ds-actions">
+      <a class="ds-button" href="https://github.com/hugocxl">See my GitHub</a><a class="ds-more" href="#apps"
+        >What I share</a
+      >
+    </p>
+  </section>
+
+  {
+    groups.map(group => (
+      <section class="ds-section" id={group.id}>
+        <h2>{group.title}</h2>
+        <p>
+          {group.lead} <span class="ds-muted">{group.muted}</span>
+        </p>
+        <ul class="ds-rows">
+          {group.projects.map(project => (
+            <li>
+              <Image src={project.icon} alt="" width={96} height={96} />
+              <div>
+                <p>
+                  {project.href ? <a href={project.href}>{project.name}.</a> : <>{project.name}.</>}{' '}
+                  <span class="ds-muted">{project.goal}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

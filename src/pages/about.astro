@@ -28,8 +28,8 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     <p class="ds-eyebrow">About</p>
     <h1>Hi, I’m Hugo. <span class="ds-muted">I build digital products, from the first idea to the last detail.</span></h1>
     <p>
-      I lead engineering and product at Vitruve, build native apps for the Mac and iPhone, and run
-      Madrid Tech Valley.
+      I lead engineering and product at Vitruve, build native apps for the Mac and iPhone, and
+      organize tech and community events in Madrid.
     </p>
     <p class="ds-actions">
       <a class="ds-button" href={email?.href}>Email me</a><a class="ds-more" href="#experience">Experience</a>
@@ -80,10 +80,16 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
     </ol>
   </section>
 
-  <section class="ds-section" id="projects">
-    <h2>Projects</h2>
+  <section class="ds-section" id="community">
+    <h2>Community</h2>
     <p>
-      {MADRID_TECH_VALLEY.name}. <span class="ds-muted">{MADRID_TECH_VALLEY.lead}</span>
+      I love bringing people together. <span class="ds-muted"
+        >I organize tech and community events in Madrid, where engineers, designers and founders meet,
+        show what they’re building and push each other forward.</span
+      >
+    </p>
+    <p>
+      {MADRID_TECH_VALLEY.name}. <span class="ds-muted">{MADRID_TECH_VALLEY.headline} {MADRID_TECH_VALLEY.detail}</span>
     </p>
   </section>
 
