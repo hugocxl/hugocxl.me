@@ -33,12 +33,12 @@ export const MADRID_TECH_VALLEY = {
   label: 'Community · Madrid',
   /** Not public yet: no link until it is. */
   href: undefined as string | undefined,
-  lead: 'A private community of founders and engineers building with AI.',
+  lead: 'The community in Madrid for tech builders.',
   /** The landing page card: the point in ink, then the detail in muted. */
   headline:
-    'The engineers, designers and founders building in Madrid, in one room.',
+    'Building alone is not the same. Tech builders in Madrid, in one room.',
   detail:
-    'Every month on a Saturday morning, you show what you’ve built and commit to what’s next.'
+    'A Showroom and a Debate every month, on Saturday mornings, and a beer after.'
 }
 
 /** Free Mac apps and the Swift package behind them, with their source on GitHub. */
