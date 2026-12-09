@@ -6,7 +6,7 @@
   "homepage": "https://hugocxl.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hugocxl/hugocxl.me"
+    "url": "https://github.com/hugocxl/hugocxl.com"
   },
   "scripts": {
     "dev": "astro dev",
