@@ -64,7 +64,7 @@ const sections = [
           ))
         }
       </nav>
-      <a href={`${site}/studio#access`}>Subscribe</a>
+      {path === '/studio' && <a href="#access">Subscribe</a>}
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >
