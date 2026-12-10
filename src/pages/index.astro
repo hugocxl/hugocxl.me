@@ -27,12 +27,12 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
       >, where I lead engineering and product.
     </h1>
     <p>
-      I also run <a href="/subscription">my personal software studio</a>, where we make native apps for the
+      I also run <a href="/studio">my personal software studio</a>, where we make native apps for the
       Mac and iPhone and open-source tools, and I lead <a href="#community">Madrid Tech Valley</a>, the
       community in Madrid for tech builders.
     </p>
     <p class="ds-actions">
-      <a class="ds-button" href="/subscription">See the apps</a><a class="ds-more" href="/about">About me</a>
+      <a class="ds-button" href="/studio">See the apps</a><a class="ds-more" href="/about">About me</a>
     </p>
   </section>
 
@@ -60,7 +60,7 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
   <section class="ds-section" id="technology">
     <h2>Technology</h2>
     <div class="ds-split">
-      <a class="ds-panel" data-tone="glow" href="/subscription">
+      <a class="ds-panel" data-tone="glow" href="/studio">
         <span class="ds-icons">
           {PAID_APPS.filter(app => app.icon).map(app => <Image src={app.icon!} alt="" width={112} height={112} />)}
         </span>

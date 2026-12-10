@@ -15,7 +15,7 @@ export function getStaticPaths() {
 
 const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
-const subscribe = `${site}/subscription`
+const subscribe = `${site}/studio`
 const email = CONTACT.find(item => item.label === 'Email')
 
 /** A row of two tiles: one picture and the words, or the words under a picture beside a second one. */
@@ -181,7 +181,7 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
         >
       </h2>
       <p class="ds-actions">
-        <a class="ds-more" href={`${site}/subscription`}>Other apps</a>
+        <a class="ds-more" href={`${site}/studio`}>Other apps</a>
         <a class="ds-button" href={subscribe}><Icon name="credit-card" />Subscribe</a>
       </p>
     </section>

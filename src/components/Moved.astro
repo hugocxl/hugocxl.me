@@ -1,0 +1,26 @@
+---
+// A page that moved. Astro's redirects drop the query and the hash, but the API and released
+// apps still open the old addresses with ?code=, ?checkout=, ?error= and #access, so keep them.
+interface Props {
+  to: string
+}
+
+const { to } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(to, Astro.site)} />
+    <script is:inline define:vars={{ to }}>
+      location.replace(to + location.search + location.hash)
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${to}`} /></noscript>
+  </head>
+  <body>
+    <a href={to}>This page moved.</a>
+  </body>
+</html>

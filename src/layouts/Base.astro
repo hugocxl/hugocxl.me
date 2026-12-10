@@ -22,7 +22,7 @@ const year = new Date().getFullYear()
 const path = product ? '' : Astro.url.pathname.replace(/\/$/, '')
 const sections = [
   { href: '/about', label: 'About', icon: 'user', current: path === '/about' },
-  { href: '/subscription', label: 'Subscription', icon: 'credit-card', current: path === '/subscription' }
+  { href: '/studio', label: 'Studio', icon: 'layout-grid', current: path === '/studio' }
 ]
 ---
 
@@ -64,7 +64,7 @@ const sections = [
           ))
         }
       </nav>
-      <a href={`${site}/subscription#access`}>Subscribe</a>
+      <a href={`${site}/studio#access`}>Subscribe</a>
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >
@@ -85,7 +85,7 @@ const sections = [
       <hr />
       <ul>
         <li><a href={`${site}/about`}>About</a></li>
-        <li><a href={`${site}/subscription`}>Subscription</a></li>
+        <li><a href={`${site}/studio`}>Studio</a></li>
         <li><a href="https://github.com/hugocxl">GitHub</a></li>
         <li><a href="https://x.com/hugocxl">@hugocxl</a></li>
         <li><a href="https://instagram.com/hugocxl">Instagram</a></li>

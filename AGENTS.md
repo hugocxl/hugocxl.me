@@ -10,9 +10,10 @@ Tab site (https://hugocxl.github.io/tab/).
   libraries in the same order as the GitHub profile README (hugocxl/hugocxl).
 - `src/pages/[product].astro`: one page per paid app (`hugocxl.com/<app>/`), laid out as
   `ds-bento` tiles.
-- `src/pages/subscription.astro`: sign-in, billing and downloads for the hugocxl.com subscription.
-  It talks to api.hugocxl.com (hugocxl/api.hugocxl.com). Privacy and terms live under
-  `src/pages/subscription/`.
+- `src/pages/studio.astro` (`/studio`): sign-in, billing and downloads for the hugocxl.com
+  subscription. It talks to api.hugocxl.com (hugocxl/api.hugocxl.com). Privacy and terms live
+  under `src/pages/studio/`. The old `/subscription` addresses are `Moved` pages that keep the
+  query and hash, because the API and released apps still open them: keep them.
 - `src/data/`: all content (`products.ts`, `subscription.ts`, `profile.ts`, `projects.ts`).
 - `subdomains/`: the Cloudflare Worker `hugocxl-subdomains`. It serves `<app>.hugocxl.com` from
   `hugocxl.com/<app>/` and redirects old names (screen-director → screencap). No workflow deploys
