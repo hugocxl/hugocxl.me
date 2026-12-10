@@ -7,7 +7,7 @@ export default defineConfig({
   // Products that changed their name keep their old page path.
   redirects: {
     '/screen-director': '/screencap',
-    // The account page became the subscription page, now the studio page.
-    '/account': '/studio'
+    // The account page became the subscription page, now under the studio.
+    '/account': '/studio/subscription'
   }
 })

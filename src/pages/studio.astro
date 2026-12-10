@@ -1,588 +1,143 @@
 ---
+// The studio: all my engineering work outside Vitruve. The paid apps (in the subscription, whose
+// details live on /studio/subscription), then open source: the free apps and the libraries and
+// misc behind them, in the same order as the GitHub profile README (hugocxl/hugocxl).
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
 import { PAID_APPS, productUrl } from '../data/products'
-import { PLANS, QUESTIONS, SUBSCRIPTION_API, YEARLY_SAVING } from '../data/subscription'
+import { LIBRARIES, OPEN_APPS } from '../data/projects'
+import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
 
-const apps = PAID_APPS
-const signInUrl = `${SUBSCRIPTION_API}/v1/auth/apple/start`
-/** The platform, without versions: "Mac" or "iPhone". */
+/** The platform label up to its first detail, e.g. "macOS 15 or later". */
 const device = (platform: string) => platform.split(' · ')[0]
-
-/** "€2.99" → 2.99. */
-const amount = (price: string) => Number(price.replace(/[^0-9.]/g, ''))
-const euros = (value: number) => `€${value.toFixed(2)}`
-/** What each app costs a month on the monthly plan, and the yearly plan as a monthly price. */
-const perApp = euros(amount(PLANS.monthly.price) / apps.length)
-const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
 ---
 
 <Base
   title="Studio · Hugo Corta"
-  description={`My personal software stack: every app I build for my own work, ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
+  description="My personal software studio: everything I build outside Vitruve. Native apps for the Mac and iPhone in one subscription, and free apps and libraries, all open source on GitHub."
+  tiles
 >
-  <section class="ds-hero">
-    <p class="ds-eyebrow">Studio</p>
-    <h1>Every app I make, <span class="ds-accent">for {PLANS.monthly.price} {PLANS.monthly.per}.</span></h1>
-    <p>
-      The software I use for my own work every day, built with almost a decade of making products
-      behind it. One subscription gets you all of it, and every app I ship next.
-    </p>
-    <p class="ds-actions">
-      <a class="ds-button" href="#access"><Icon name="key" />Get every app</a><a
-        class="ds-more"
-        href="#included">See what you get<Icon name="arrow-right" /></a
-      >
-    </p>
-  </section>
-
-  <section class="ds-section" aria-label="The deal in numbers">
-    <div class="ds-split">
-      <div class="ds-panel" data-tone="glow">
-        <span class="ds-mono">Per app</span>
-        <div>
-          <h2>{perApp} a month each. <span class="ds-muted">Less than many apps in these categories charge for one.</span></h2>
-        </div>
-      </div>
-      <div class="ds-panel" data-tone="ember">
-        <span class="ds-mono">What’s next</span>
-        <div>
-          <h2>New apps included. <span class="ds-muted">Every app I ship later joins at the same price.</span></h2>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ds-section" id="included">
-    <h2>Everything you get</h2>
-    <p>
-      Four apps that usually come as four separate purchases. <span class="ds-muted"
-        >Here they come as one, kept up to date. Tab, Snapshot and everything open source stay free.</span
-      >
-    </p>
-    <ul class="ds-rows">
-      {
-        apps.map(app => (
-          <li>
-            {app.icon ? <Image src={app.icon} alt="" width={96} height={96} /> : <span />}
-            <div>
-              <p>
-                <a href={productUrl(app)}>{app.name}.</a> <span class="ds-muted">{app.summary}</span>
-              </p>
-              <span class="ds-mono">
-                {device(app.platform)}
-                {app.status && ` · ${app.status.replace(/\.$/, '')}`}
-              </span>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" aria-label="Why I made it">
-    <h2>Made by someone who uses it</h2>
-    <p>
-      I’ve built software since 2017, from frontend teams to leading engineering and product at
-      Vitruve. <span class="ds-muted"
-        >These apps are what I made for my own work. I use them every day, so when something bothers
-        me, I fix it, and you get the fix too.</span
-      >
-    </p>
-    <p>
-      Native and private. <span class="ds-muted"
-        >Every app is written for the Mac or iPhone, and checking your subscription sends nothing
-        about how you use it.</span
-      >
-    </p>
-  </section>
-
-  <section class="ds-section" id="pricing">
-    <h2>Pricing</h2>
-    <ul class="ds-rows" data-kind="dates">
-      <li>
-        <div>
-          <span class="ds-mono">Yearly · Best value · Saves {YEARLY_SAVING}</span>
-          <p>
-            {PLANS.yearly.price} {PLANS.yearly.per}. <span class="ds-muted"
-              >{yearlyPerMonth} a month for every app, more than two months free compared with monthly.</span
-            >
-          </p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <span class="ds-mono">Monthly</span>
-          <p>
-            {PLANS.monthly.price} {PLANS.monthly.per}. <span class="ds-muted"
-              >Try every app with no commitment, and cancel whenever you like.</span
-            >
-          </p>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="ds-section" id="access" data-subscription data-api={SUBSCRIPTION_API}>
-    <h2>Get every app</h2>
-    <p>
-      One subscription, two ways to pay. <span class="ds-muted"
-        >Both unlock everything. Prices include VAT, and you can cancel any time; the apps keep
-        working until the end of the period you paid for.</span
-      >
-    </p>
-
-    <p data-view="loading">Checking your subscription.</p>
-
-    <p data-view="notice" hidden><span data-notice></span></p>
-
-    <div data-view="device-approve" hidden>
+  <script is:inline>
+    // Sign-in, checkout and #access links from before the subscription page moved still land there.
+    if (/[?&](code|error|checkout)=/.test(location.search) || location.hash === '#access')
+      location.replace(`/studio/subscription${location.search}${location.hash}`)
+  </script>
+  <div class="ds-bento">
+    <section class="ds-tile" data-kind="hero" data-span="12">
+      <span class="ds-label">Studio</span>
+      <h1>My studio. <span class="ds-muted">Everything I build outside Vitruve.</span></h1>
       <p>
-        <span data-approve-device></span> <span class="ds-muted"
-          >wants to sign in with code <span class="ds-mono" data-approve-code></span>.</span
-        >
+        Native apps for the Mac and iPhone, made for my own work, and the open-source tools and
+        libraries behind them.
       </p>
       <p class="ds-actions">
-        <button class="ds-button" type="button" data-approve-confirm
-          ><Icon name="check" />Approve device</button
-        ><button class="ds-more" type="button" data-approve-cancel>Cancel</button>
+        <a class="ds-button" href="#apps">See the apps</a><a class="ds-more" href="#open-source"
+          >Open source<Icon name="arrow-down" /></a
+        >
       </p>
-    </div>
+    </section>
 
-    <div data-view="signed-out" hidden>
+    <section class="ds-section" id="apps">
+      <h2>Apps</h2>
       <p>
-        Sign in with Apple to subscribe. <span class="ds-muted"
-          >Use the same Apple account in each app and it unlocks there too. There’s no password to
-          make up.</span
+        The apps I use every day. <span class="ds-muted"
+          >{INCLUDED_APPS_TEXT}, all in one subscription for {`${PLANS.monthly.price} ${PLANS.monthly.per}`}.</span
         >
       </p>
-      <p class="ds-actions">
-        <a class="ds-button" href={signInUrl}><Icon name="apple" />Sign in with Apple</a>
-      </p>
-    </div>
+    </section>
 
-    <div data-view="subscribe" hidden>
-      <p>
-        <span data-lapsed hidden>Your subscription has ended. </span>Pick a plan to unlock every app.
-        <span class="ds-muted">By subscribing you agree to the <a href="/studio/terms">terms</a> and the <a href="/studio/privacy">privacy policy</a>.</span>
-      </p>
-      <p class="ds-actions">
-        <button class="ds-button" type="button" data-checkout="yearly"
-          ><Icon name="credit-card" />Subscribe for {PLANS.yearly.price} {PLANS.yearly.per}</button
-        ><button class="ds-more" type="button" data-checkout="monthly"
-          >Or {PLANS.monthly.price} {PLANS.monthly.per}<Icon name="arrow-right" /></button
-        >
-      </p>
-    </div>
-
-    <div data-view="subscribed" hidden>
-      <p>
-        <span data-summary></span> <span class="ds-muted" data-detail></span>
-      </p>
-      <div data-portal-row hidden>
-        <p class="ds-actions">
-          <button class="ds-button" type="button" data-portal
-            ><Icon name="receipt" />Manage billing</button
-          >
-        </p>
-      </div>
-      <div data-appstore-row hidden>
-        <p class="ds-actions">
-          <a class="ds-button" href="https://apps.apple.com/account/subscriptions"
-            ><Icon name="apple" />Manage in the App Store</a
-          >
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ds-section" data-view="downloads" hidden>
-    <h2>Downloads</h2>
-    <p>
-      The newest version of every app. <span class="ds-muted"
-        >Sign in inside each app with the same Apple account to unlock it.</span
-      >
-    </p>
-    <ul class="ds-grid" data-columns="2">
-      {
-        apps.map(app => (
-          <li data-download={app.appStore ? undefined : app.id}>
-            <h3>
-              {app.appStore ? (
-                <span>{app.name}</span>
-              ) : (
-                <a href={`${SUBSCRIPTION_API}/v1/downloads/${app.id}`} data-download-link>
-                  Download {app.name}
-                </a>
-              )}
-            </h3>
-            <p data-download-info>{app.appStore ? `${app.platform}. ${app.status ?? ''}` : app.platform}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" data-view="devices" hidden>
-    <h2>Devices</h2>
-    <p>
-      <span data-devices-summary></span> <span class="ds-muted"
-        >All apps on the same Mac or iPhone count as one device. Remove a device to sign out its
-        apps and free a slot.</span
-      >
-    </p>
-    <ul class="ds-grid" data-columns="2" data-devices-list></ul>
-    <p class="ds-actions">
-      <button class="ds-more" type="button" data-approve-prompt
-        ><Icon name="key" />Approve a device with a code</button
-      >
-    </p>
-  </section>
-
-  <section class="ds-section" data-view="account" hidden>
-    <h2>Account</h2>
-    <p>
-      Signed in with Apple<span data-email></span>. <span class="ds-muted"
-        >Deleting your account removes it, its devices and its subscription history immediately,
-        including any remaining paid period. Cancel a renewing subscription first.</span
-      >
-    </p>
-    <p class="ds-actions">
-      <button class="ds-more" type="button" data-signout>Sign out<Icon name="log-out" /></button
-      ><button class="ds-more" type="button" data-delete>Delete account<Icon name="trash" /></button>
-    </p>
-  </section>
-
-  <section class="ds-section" id="how">
-    <h2>How it works</h2>
-    <ol>
-      <li>Sign in with your Apple account, here or in any of the apps.</li>
-      <li>
-        Pick yearly or monthly. <span class="ds-muted"
-          >Polar handles the payment, VAT and receipts. On iPhone you can also subscribe through the
-          App Store.</span
-        >
-      </li>
-      <li>
-        Download the Mac apps from this page and get the iPhone apps from the App Store. <span
-          class="ds-muted">Sign in to each with the same Apple account and it unlocks.</span
-        >
-      </li>
-    </ol>
-  </section>
-
-  <section class="ds-section" id="questions">
-    <h2>Questions</h2>
     {
-      QUESTIONS.map(item => (
-        <p>
-          <strong>{item.q}</strong> <span class="ds-muted">{item.a}</span>
-        </p>
+      PAID_APPS.map(app => (
+        <a class="ds-tile" data-span="3" href={productUrl(app)}>
+          {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
+          <h2>{app.name}</h2>
+          <p>{app.summary}</p>
+          <p class="ds-footnote">
+            {device(app.platform)}
+            {app.status && ` · ${app.status.replace(/\.$/, '')}`}
+          </p>
+        </a>
       ))
     }
-  </section>
 
-  <section class="ds-section" id="legal">
-    <h2>Privacy and terms</h2>
-    <p>
-      What you agree to when you subscribe, and what I do with your data. <span class="ds-muted"
-        >Written in plain words.</span
-      >
-    </p>
-    <ul class="ds-list">
-      <li><a href="/studio/privacy">Privacy</a> <span class="ds-muted">What the subscription and my apps store, and your rights.</span></li>
-      <li><a href="/studio/terms">Terms</a> <span class="ds-muted">The subscription, refunds, your license and the law that applies.</span></li>
-    </ul>
-  </section>
-</Base>
+    <a class="ds-tile" data-span="12" data-tone="meadow" data-layout="split" href="/studio/subscription">
+      <div>
+        <span class="ds-label">Subscription</span>
+        <h2>Every app, one subscription.</h2>
+        <p>
+          {PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, and every app I
+          ship next. Sign in with Apple, and manage billing and downloads in one place.
+        </p>
+        <p class="ds-actions"><span class="ds-more">See the subscription<Icon name="arrow-right" /></span></p>
+      </div>
+      <ul class="ds-points">
+        <li>
+          <h3>New apps included</h3>
+          <p>Every app I ship later joins at the same price.</p>
+        </li>
+        <li>
+          <h3>Cancel any time</h3>
+          <p>The apps keep working until the end of the period you paid for.</p>
+        </li>
+        <li>
+          <h3>Native and private</h3>
+          <p>Written for the Mac or iPhone; checking your subscription sends nothing about how you use it.</p>
+        </li>
+      </ul>
+    </a>
 
-<script>
-  type Entitlement = {
-    active: boolean
-    source: 'polar' | 'appstore' | null
-    plan: 'monthly' | 'yearly' | null
-    status: string | null
-    period_end: string | null
-    will_renew: boolean
-  }
-  type Device = {
-    id: string
-    name: string
-    platform: string
-    last_seen_at: string
-    current: boolean
-  }
-  type Me = {
-    user: { id: string; email: string | null }
-    entitlement: Entitlement
-    device?: { id: string | null; authorized: boolean; limit: number }
-    devices?: Device[]
-  }
+    <section class="ds-section" id="open-source">
+      <h2>Open source</h2>
+      <p>
+        I believe in open source and love giving back to the community. <span class="ds-muted"
+          >Most of what I know I learned from code other people shared, so when I build something useful,
+          I share it too, for anyone to use, learn from and make better.</span
+        >
+      </p>
+    </section>
 
-  const root = document.querySelector<HTMLElement>('[data-subscription]')!
-  const api = root.dataset.api!
-  const views = document.querySelectorAll<HTMLElement>('[data-view]')
-  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!
-
-  const ERRORS: Record<string, string> = {
-    expired: 'That sign-in took too long. Try again.',
-    user_cancelled_authorize: 'Sign-in was cancelled.',
-    invalid_token: 'Apple could not confirm the sign-in. Try again.',
-    signed_out: 'Sign in to download the apps.',
-    not_subscribed: 'Downloads are part of the subscription.',
-    not_released: 'That app has no download yet.'
-  }
-
-  function show(...names: string[]) {
-    for (const view of views) view.hidden = !names.includes(view.dataset.view!)
-  }
-
-  function notice(text: string) {
-    $('[data-notice]').textContent = text
-  }
-
-  async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const response = await fetch(`${api}${path}`, {
-      method,
-      credentials: 'include',
-      headers: body ? { 'content-type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined
-    })
-    const data = await response.json().catch(() => ({}))
-    if (!response.ok) throw Object.assign(new Error(data.message ?? 'Something went wrong. Try again.'), { status: response.status, code: data.error })
-    return data as T
-  }
-
-  const date = (iso: string) =>
-    new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
-
-  function renderDevices(me: Me) {
-    const devices = me.devices ?? []
-    const limit = me.device?.limit ?? 2
-    $('[data-devices-summary]').textContent = `${devices.length} of ${limit} devices active.`
-    const list = $('[data-devices-list]')
-    list.innerHTML = ''
-    if (devices.length === 0) {
-      const empty = document.createElement('li')
-      const p = document.createElement('p')
-      p.className = 'ds-muted'
-      p.textContent = 'No Mac or iPhone apps signed in yet.'
-      empty.append(p)
-      list.append(empty)
-      return
+    {
+      OPEN_APPS.map(app => {
+        const Tag = app.href ? 'a' : 'section'
+        return (
+          <Tag class="ds-tile" data-span="6" href={app.href}>
+            {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
+            <h2>{app.name}</h2>
+            <p>{app.goal}</p>
+            {app.href && (
+              <p class="ds-actions">
+                <span class="ds-more">
+                  See {app.name}
+                  <Icon name="arrow-up-right" />
+                </span>
+              </p>
+            )}
+          </Tag>
+        )
+      })
     }
-    for (const d of devices) {
-      const li = document.createElement('li')
-      const label = document.createElement('span')
-      label.className = 'ds-label'
-      label.textContent = `${d.platform === 'ios' ? 'iPhone' : 'Mac'} · Active ${date(d.last_seen_at)}`
-      const h3 = document.createElement('h3')
-      h3.textContent = d.name
-      const actions = document.createElement('p')
-      actions.className = 'ds-actions'
-      const button = document.createElement('button')
-      button.className = 'ds-more'
-      button.type = 'button'
-      button.textContent = 'Remove'
-      button.addEventListener('click', () =>
-        act(button, async () => {
-          await call('DELETE', `/v1/devices/${encodeURIComponent(d.id)}`)
-          const fresh = await call<Me>('GET', '/v1/me')
-          noticeText = `Removed ${d.name}.`
-          notice(noticeText)
-          render(fresh)
-        })
-      )
-      actions.append(button)
-      li.append(label, h3, actions)
-      list.append(li)
-    }
-  }
 
-  function render(me: Me) {
-    const e = me.entitlement
-    $('[data-email]').textContent = me.user.email ? ` as ${me.user.email}` : ''
-    renderDevices(me)
-    if (!e.active) {
-      $('[data-lapsed]').hidden = e.source === null
-      show('subscribe', 'devices', 'account', ...(noticeText ? ['notice'] : []))
-      return
-    }
-    const plan = e.plan === 'yearly' ? 'yearly' : 'monthly'
-    const where = e.source === 'appstore' ? ' from the App Store' : ''
-    $('[data-summary]').textContent = `You have the ${plan} plan${where}.`
-    $('[data-detail]').textContent = e.period_end
-      ? e.will_renew
-        ? `It renews on ${date(e.period_end)}.`
-        : `It ends on ${date(e.period_end)} and won’t renew.`
-      : ''
-    $('[data-portal-row]').hidden = e.source !== 'polar'
-    $('[data-appstore-row]').hidden = e.source !== 'appstore'
-    show('subscribed', 'downloads', 'devices', 'account', ...(noticeText ? ['notice'] : []))
-    loadReleases()
-  }
-
-  const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`
-
-  async function loadReleases() {
-    for (const item of document.querySelectorAll<HTMLElement>('[data-download]')) {
-      const info = item.querySelector<HTMLElement>('[data-download-info]')!
-      const link = item.querySelector<HTMLElement>('[data-download-link]')!
-      fetch(`${api}/v1/apps/${item.dataset.download}/latest`)
-        .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
-        .then(release => {
-          info.textContent = `Version ${release.version} · ${megabytes(release.size)} · ${date(release.published_at)}`
-        })
-        .catch(status => {
-          if (status === 404) {
-            link.replaceWith(Object.assign(document.createElement('span'), { textContent: link.textContent }))
-            info.textContent = 'Not released yet. It will appear here when it ships.'
-          }
-        })
-    }
-  }
-
-  const params = new URLSearchParams(location.search)
-  const CODE_STORAGE_KEY = 'hx_device_code'
-  const queryCode = params.get('code')?.trim() ?? ''
-  if (queryCode) sessionStorage.setItem(CODE_STORAGE_KEY, queryCode)
-  let pendingCode = queryCode || (sessionStorage.getItem(CODE_STORAGE_KEY)?.trim() ?? '')
-  let activeDeviceCode = ''
-  let noticeText = params.get('error') ? (ERRORS[params.get('error')!] ?? 'Sign-in failed. Try again.') : ''
-  const fromCheckout = params.get('checkout') === 'success'
-  if (params.size) history.replaceState(null, '', location.pathname)
-
-  function clearPendingCode() {
-    pendingCode = ''
-    activeDeviceCode = ''
-    sessionStorage.removeItem(CODE_STORAGE_KEY)
-    $('[data-view="device-approve"]').hidden = true
-  }
-
-  async function loadDeviceCode(code: string) {
-    try {
-      const info = await call<{ user_code: string; device_name: string; platform: string }>(
-        'GET',
-        `/v1/auth/device/info?code=${encodeURIComponent(code)}`
-      )
-      activeDeviceCode = info.user_code
-      $('[data-approve-device]').textContent = info.device_name
-      $('[data-approve-code]').textContent = info.user_code
-      $('[data-view="device-approve"]').hidden = false
-      root.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    } catch (error) {
-      clearPendingCode()
-      noticeText = (error as Error).message
-      notice(noticeText)
-      $('[data-view="notice"]').hidden = false
-    }
-  }
-
-  async function load() {
-    try {
-      let me = await call<Me>('GET', '/v1/me')
-      // Polar confirms a checkout by webhook, usually within seconds.
-      for (let attempt = 0; fromCheckout && !me.entitlement.active && attempt < 10; attempt++) {
-        noticeText = 'Thanks. Confirming your payment.'
-        notice(noticeText)
-        show('notice', 'account')
-        await new Promise(resolve => setTimeout(resolve, 2000))
-        me = await call<Me>('GET', '/v1/me')
-      }
-      // If the webhook hasn't arrived yet, ask the service to pull directly from Polar.
-      if (fromCheckout && !me.entitlement.active) {
-        me = await call<Me>('POST', '/v1/billing/sync').catch(() => me)
-      }
-      if (fromCheckout) noticeText = me.entitlement.active ? 'Thanks. Your subscription is active.' : 'Payment received. It can take a minute to show here; reload the page soon.'
-      notice(noticeText)
-      render(me)
-      if (pendingCode) await loadDeviceCode(pendingCode)
-    } catch (error) {
-      if ((error as { status?: number }).status === 401) {
-        if (pendingCode && !noticeText) {
-          noticeText = 'Sign in with Apple to approve your device.'
-          root.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    <section class="ds-tile" data-span="12" id="libraries">
+      <h2>Libraries and misc</h2>
+      <p>
+        The libraries behind every project I build, and the tools I shared along the way.
+        A Swift package for AI agents in Mac apps, icons, illustrations and sounds, localization, React libraries and a VS Code extension.
+      </p>
+      <ul class="ds-points" data-columns="3">
+        {
+          LIBRARIES.map(project => (
+            <li>
+              {project.vector && (
+                <Fragment set:html={project.vector.replace('<svg ', '<svg class="ds-vector" aria-hidden="true" ')} />
+              )}
+              <h3>{project.href ? <a href={project.href}>{project.name}</a> : project.name}</h3>
+              <p>{project.goal}</p>
+            </li>
+          ))
         }
-        notice(noticeText)
-        show('signed-out', ...(noticeText ? ['notice'] : []))
-      } else {
-        notice('The subscription service isn’t reachable right now. Try again in a moment.')
-        show('notice')
-      }
-    }
-  }
-
-  async function act(button: HTMLButtonElement, task: () => Promise<void>) {
-    button.disabled = true
-    try {
-      await task()
-    } catch (error) {
-      noticeText = (error as Error).message
-      notice(noticeText)
-      $('[data-view="notice"]').hidden = false
-    } finally {
-      button.disabled = false
-    }
-  }
-
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-checkout]')) {
-    button.addEventListener('click', () =>
-      act(button, async () => {
-        const { url } = await call<{ url: string }>('POST', '/v1/checkout', { plan: button.dataset.checkout })
-        location.href = url
-      })
-    )
-  }
-
-  $<HTMLButtonElement>('[data-portal]').addEventListener('click', event =>
-    act(event.currentTarget as HTMLButtonElement, async () => {
-      const { url } = await call<{ url: string }>('POST', '/v1/portal')
-      location.href = url
-    })
-  )
-
-  $<HTMLButtonElement>('[data-signout]').addEventListener('click', event =>
-    act(event.currentTarget as HTMLButtonElement, async () => {
-      await call('POST', '/v1/auth/signout')
-      noticeText = ''
-      show('signed-out')
-    })
-  )
-
-  $<HTMLButtonElement>('[data-delete]').addEventListener('click', event =>
-    act(event.currentTarget as HTMLButtonElement, async () => {
-      if (!confirm('Delete your account? This can’t be undone.')) return
-      await call('DELETE', '/v1/me')
-      noticeText = 'Your account is deleted.'
-      notice(noticeText)
-      show('signed-out', 'notice')
-    })
-  )
-
-  $<HTMLButtonElement>('[data-approve-confirm]').addEventListener('click', event =>
-    act(event.currentTarget as HTMLButtonElement, async () => {
-      if (!activeDeviceCode) return
-      const result = await call<{ device_name: string }>('POST', '/v1/auth/device/approve', {
-        code: activeDeviceCode
-      })
-      clearPendingCode()
-      noticeText = `Approved ${result.device_name}. You can return to it now.`
-      notice(noticeText)
-      $('[data-view="notice"]').hidden = false
-    })
-  )
-
-  $<HTMLButtonElement>('[data-approve-cancel]').addEventListener('click', () => {
-    clearPendingCode()
-  })
-
-  $<HTMLButtonElement>('[data-approve-prompt]').addEventListener('click', () => {
-    const entered = prompt('Enter the 8-character code shown on your device:')?.trim()
-    if (!entered) return
-    pendingCode = entered
-    loadDeviceCode(entered)
-  })
-
-  load()
-</script>
+      </ul>
+      <p class="ds-actions"><a class="ds-more" href="https://github.com/hugocxl">See my GitHub<Icon name="arrow-up-right" /></a></p>
+    </section>
+  </div>
+</Base>

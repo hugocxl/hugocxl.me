@@ -1,11 +1,14 @@
 ---
-// Everything about me: background, experience, projects, open source, gear and contact.
+// Everything about me, as cards: the opening, background, experience, community, the studio,
+// what I use and how to reach me.
 import { Image } from 'astro:assets'
+import Icon from '../components/Icon.astro'
 import { CONTACT, EXPERIENCE, GEAR } from '../data/profile'
-import { LIBRARIES, MADRID_TECH_VALLEY } from '../data/projects'
+import { MADRID_TECH_VALLEY } from '../data/projects'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
+const linkedin = CONTACT.find(item => item.label === 'LinkedIn')
 const profiles = CONTACT.filter(item => item !== email)
 
 /** What I use, in order. */
@@ -23,133 +26,127 @@ const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
 <Base
   title="About · Hugo Corta"
   description="Hugo Corta is a product engineer and CTO at Vitruve. He runs his personal software studio and leads Madrid Tech Valley."
+  tiles
 >
-  <section class="ds-hero">
-    <p class="ds-eyebrow">About</p>
-    <h1>
-      I’m Hugo Corta, product engineer and CTO at <a href="https://vitruve.fit">Vitruve</a>, <span
-        class="ds-muted">where I lead engineering and product.</span
-      >
-    </h1>
-    <p>
-      I also run <a href="/studio">my personal software studio</a>, where we make native apps for the
-      Mac and iPhone and open-source tools, and I lead <a href="#community">Madrid Tech Valley</a>, the
-      community in Madrid for tech builders.
-    </p>
-    <p class="ds-actions">
-      <a class="ds-button" href={email?.href}>Email me</a><a class="ds-more" href="#experience">Experience</a>
-    </p>
-  </section>
+  <div class="ds-bento">
+    <section class="ds-tile" data-kind="hero" data-span="12">
+      <h1>
+        I’m Hugo Corta. <span class="ds-muted"
+          >Product engineer and CTO at Vitruve, where I lead engineering and product.</span
+        >
+      </h1>
+      <p>
+        I also run <a href="/studio">my personal software studio</a>, where we make native apps for the
+        Mac and iPhone and open-source tools, and I lead <a href="#community">Madrid Tech Valley</a>, the
+        community in Madrid for tech builders.
+      </p>
+      <p class="ds-actions">
+        <a class="ds-button" href={email?.href}>Email me</a><a class="ds-more" href="#experience"
+          >Experience<Icon name="arrow-down" /></a
+        >
+      </p>
+    </section>
 
-  <section class="ds-section" id="background">
-    <h2>Background</h2>
-    <p>
-      I started in construction. <span class="ds-muted"
-        >I hold degrees in architectural and civil engineering and worked in the field for a few
-        years before I turned to software in 2017.</span
-      >
-    </p>
-    <p>
-      Since then I’ve led frontend teams at NPAW and Sygris, built games at Champion Games and taught
-      web development at Ironhack. Today I lead engineering and product at Vitruve. <span
-        class="ds-muted"
-        >I’m at my best working across every level of a product, from its first definition down to
-        the smallest implementation detail.</span
-      >
-    </p>
-    <p>
-      Away from the desk I lift weights most days, and run and cycle. <span class="ds-muted"
-        >I read science fiction (Dune, Foundation, The Three-Body Problem), play the guitar I picked
-        up at 13, and used to make electronic music.</span
-      >
-    </p>
-  </section>
+    <section class="ds-section" id="background">
+      <h2>Background</h2>
+      <p>
+        I started in construction. <span class="ds-muted"
+          >I hold degrees in architectural and civil engineering and worked in the field for a few
+          years before I turned to software in 2017.</span
+        >
+      </p>
+      <p>
+        Since then I’ve led frontend teams at NPAW and Sygris, built games at Champion Games and taught
+        web development at Ironhack. Today I lead engineering and product at Vitruve. <span
+          class="ds-muted"
+          >I’m at my best working across every level of a product, from its first definition down to
+          the smallest implementation detail.</span
+        >
+      </p>
+      <p>
+        Away from the desk I lift weights most days, and run and cycle. <span class="ds-muted"
+          >I read science fiction (Dune, Foundation, The Three-Body Problem), play the guitar I picked
+          up at 13, and used to make electronic music.</span
+        >
+      </p>
+    </section>
 
-  <section class="ds-section" id="experience">
-    <h2>Experience</h2>
-    <ol class="ds-rows" data-kind="dates">
-      {
-        EXPERIENCE.map(item => (
-          <li>
-            <div>
-              <span class="ds-mono">{item.date}</span>
-              <p>
-                {item.role},{' '}
-                {item.href ? <a href={item.href}>{item.company}</a> : item.company}.{' '}
-                <span class="ds-muted">{item.description}</span>
-              </p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="ds-section" id="community">
-    <h2>Community</h2>
-    <p>
-      I love bringing people together. <span class="ds-muted"
-        >I organize tech and community events in Madrid, where engineers, designers and founders meet,
-        show what they’re building and push each other forward.</span
-      >
-    </p>
-    <p>
-      {MADRID_TECH_VALLEY.name}. <span class="ds-muted">{MADRID_TECH_VALLEY.headline} {MADRID_TECH_VALLEY.detail}</span>
-    </p>
-  </section>
-
-  <section class="ds-section" id="open-source">
-    <h2>Open source</h2>
-    <p>
-      The libraries behind everything I build, and the tools and notes I shared along the way. <span
-        class="ds-muted"
-        >All of it is free on <a href="https://github.com/hugocxl">GitHub</a>.</span
-      >
-    </p>
-    <ul class="ds-list">
-      {
-        LIBRARIES.map(project => (
-          <li>
-            {project.href ? <a href={project.href}>{project.name}</a> : project.name}{' '}
-            <span class="ds-muted">{project.description}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" id="gear">
-    <h2>What I use</h2>
-    <p>The tools on my desk and on my wrist.</p>
-    <ul class="ds-shelf ds-wide">
-      {
-        gear.map(item => (
-          <li>
-            <figure>
-              <Image src={item.image} alt={item.name} widths={[400, 800]} sizes="(min-width: 64rem) 20rem, 50vw" />
-            </figure>
-            <p>
-              {item.name}. <span class="ds-muted">{item.description}</span>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" id="contact">
-    <h2>Say hello</h2>
-    <p>
-      Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
-        >I’m hugocxl everywhere else: {
-          profiles.map((item, i) => (
-            <>
-              <a href={item.href}>{item.label}</a>
-              {i < profiles.length - 2 ? ', ' : i === profiles.length - 2 ? ' and ' : '.'}
-            </>
+    <section class="ds-tile" id="experience" data-span="12" data-layout="split">
+      <div>
+        <h2>Experience</h2>
+        <p>From frontend developer at NPAW in 2017 to CTO at Vitruve today.</p>
+        <p class="ds-actions">
+          <a class="ds-more" href={linkedin?.href}>LinkedIn<Icon name="arrow-up-right" /></a>
+        </p>
+      </div>
+      <ul class="ds-points">
+        {
+          EXPERIENCE.map(item => (
+            <li>
+              <span class="ds-label">{item.date}</span>
+              <h3>
+                {item.role}, {item.href ? <a href={item.href}>{item.company}</a> : item.company}
+              </h3>
+              <p>{item.description}</p>
+            </li>
           ))
-        }</span
-      >
-    </p>
-  </section>
+        }
+      </ul>
+    </section>
+
+    <section class="ds-tile" id="community" data-span="7">
+      <span class="ds-label">Community</span>
+      <p>
+        I love bringing people together. <span class="ds-muted"
+          >I organize tech and community events in Madrid, where engineers, designers and founders meet,
+          show what they’re building and push each other forward.</span
+        >
+      </p>
+    </section>
+    <section class="ds-tile" data-span="5" data-tone="peach">
+      <span class="ds-label">{MADRID_TECH_VALLEY.label}</span>
+      <h2>{MADRID_TECH_VALLEY.name}</h2>
+      <p>{MADRID_TECH_VALLEY.headline} {MADRID_TECH_VALLEY.detail}</p>
+      <p class="ds-footnote">Not public yet.</p>
+    </section>
+
+    <a class="ds-tile" id="studio" data-span="12" data-tone="ink" href="/studio">
+      <span class="ds-label">Studio</span>
+      <h2>Everything I build outside Vitruve. <span class="ds-muted">Native apps for the Mac and iPhone, and the open-source tools and libraries behind them.</span></h2>
+      <p class="ds-actions"><span class="ds-more">See my studio<Icon name="arrow-right" /></span></p>
+    </a>
+
+    <section class="ds-section" id="gear">
+      <h2>What I use</h2>
+      <p>The tools on my desk and on my wrist.</p>
+    </section>
+
+    {
+      gear.map(item => (
+        <section class="ds-tile" data-span="4">
+          <h2>{item.name}</h2>
+          <p>{item.description}</p>
+          <figure>
+            <Image src={item.image} alt={item.name} widths={[600, 1200]} sizes="(min-width: 56rem) 28rem, 100vw" />
+          </figure>
+        </section>
+      ))
+    }
+
+    <section class="ds-section" id="contact">
+      <h2>Say hello</h2>
+      <p>
+        Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
+          >I’m hugocxl everywhere else: {
+            profiles.map((item, i) => (
+              <>
+                <a href={item.href}>{item.label}</a>
+                {i < profiles.length - 2 ? ', ' : i === profiles.length - 2 ? ' and ' : '.'}
+              </>
+            ))
+          }</span
+        >
+      </p>
+    </section>
+  </div>
 </Base>

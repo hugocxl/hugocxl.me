@@ -1,10 +1,11 @@
 ---
 // One product page per paid app, served at <app>.hugocxl.com by the subdomains worker.
-// Laid out as ds-bento tiles: the opening, an overview, one row per section, the features,
-// support and a closing row.
+// A ds-bento page: the opening card beside the hero picture, a statement on the canvas, the
+// gallery, an overview card with points, one row of cards per section (words with pictures),
+// the features, support and the closing row. Links back to the site are absolute.
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
-import { PAID_APPS, type Product, productUrl, type Shot } from '../data/products'
+import { PAID_APPS, type Product, type ProductSection, productUrl } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
@@ -15,44 +16,58 @@ export function getStaticPaths() {
 
 const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
-const subscribe = `${site}/studio`
+const subscribe = `${site}/studio/subscription`
 const email = CONTACT.find(item => item.label === 'Email')
+const price = `${PLANS.monthly.price} ${PLANS.monthly.per}`
 
-/** A row of two tiles: one picture and the words, or the words under a picture beside a second one. */
-interface Row {
-  title: string
-  lead: string
-  detail?: string
-  shots: Shot[]
+/** The other apps in the subscription, as a sentence: "A, B and C". */
+const others = (() => {
+  const names = PAID_APPS.filter(app => app.id !== product.id).map(app => app.name)
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('')
+})()
+
+/**
+ * The section rows. Two sections with one picture each share a row, the words above each
+ * picture. A section with two pictures gets a card with the first picture over its words, beside
+ * the second. Any other section gets a words card beside its picture. Rows alternate sides.
+ */
+type Row =
+  | { kind: 'pair'; sections: [ProductSection, ProductSection] }
+  | { kind: 'double' | 'single'; section: ProductSection; flip: boolean }
+const rows: Row[] = []
+{
+  const sections = product.sections
+  let turn = 1
+  for (let index = 0; index < sections.length; index++) {
+    const section = sections[index]
+    const next = sections[index + 1]
+    const count = section.shots?.length ?? 0
+    if (count === 1 && next?.shots?.length === 1) {
+      rows.push({ kind: 'pair', sections: [section, next] })
+      index++
+    } else rows.push({ kind: count >= 2 ? 'double' : 'single', section, flip: turn++ % 2 === 1 })
+  }
 }
-const rows: Row[] = [
-  ...(product.gallery ? [{ title: product.lead, lead: product.detail, shots: product.gallery }] : []),
-  ...product.sections.map(section => ({
-    title: section.title,
-    lead: section.lead,
-    detail: section.detail,
-    shots: section.shots ?? []
-  }))
-]
+
 const half = '(min-width: 56rem) 50vw, 100vw'
 const wide = '(min-width: 56rem) 60vw, 100vw'
 ---
 
 <Base
   title={`${product.name} · ${product.summary}`}
-  description={`${product.lead} Included in the hugocxl.com subscription, ${PLANS.monthly.price} ${PLANS.monthly.per}.`}
+  description={`${product.lead} Included in the hugocxl.com subscription, ${price}.`}
   product={{ name: product.name, url: productUrl(product) }}
   tiles
 >
   <div class="ds-bento">
-    <section class="ds-tile" data-kind="hero" data-span="4">
+    <section class="ds-tile" data-kind="hero" data-span={product.image ? '5' : '12'}>
       {product.icon && <Image src={product.icon} alt="" width={144} height={144} loading="eager" />}
       <h1>
         {product.name}. <span class="ds-muted">{product.hero.text} {product.hero.accent}</span>
       </h1>
       <p class="ds-actions">
         <a class="ds-button" href={subscribe}><Icon name="credit-card" />Get {product.name}</a>
-        <a class="ds-more" href="#features">What it does<Icon name="arrow-right" /></a>
+        <a class="ds-more" href="#features">What it does<Icon name="arrow-down" /></a>
       </p>
       <p>
         <span class="ds-label">
@@ -61,16 +76,15 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
         </span>
       </p>
     </section>
-
     {
       product.image && (
-        <div class="ds-tile" data-span="8">
+        <div class="ds-tile" data-span="7">
           <figure>
             <Image
               src={product.image.src}
               alt={product.image.alt}
-              widths={[800, 1400, 2400]}
-              sizes="(min-width: 56rem) 66vw, 100vw"
+              widths={[800, 1400, 1920]}
+              sizes={wide}
               loading="eager"
             />
           </figure>
@@ -78,64 +92,114 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
       )
     }
 
+    <section class="ds-section" id="features" aria-label={`What ${product.name} does`}>
+      <p>{product.lead} <span class="ds-muted">{product.detail}</span></p>
+    </section>
+
     {
-      rows.map((row, index) => {
-        const [first, second] = row.shots
-        const words = (
+      product.gallery?.[0] && (
+        <section class="ds-tile">
+          <figure>
+            <Image src={product.gallery[0].src} alt={product.gallery[0].alt} widths={[700, 1440]} sizes={half} />
+          </figure>
+          <h2>{product.headline}</h2>
+        </section>
+      )
+    }
+    {
+      product.gallery?.[1] && (
+        <div class="ds-tile">
+          <figure>
+            <Image src={product.gallery[1].src} alt={product.gallery[1].alt} widths={[700, 1440]} sizes={half} />
+          </figure>
+        </div>
+      )
+    }
+
+    <section class="ds-tile" data-span="12" data-layout="split" data-tone="peach">
+      <div>
+        <h2>{product.summary}</h2>
+        <p>Included in the hugocxl.com subscription, with {others}.</p>
+        <p class="ds-actions">
+          <a class="ds-button" href={subscribe}><Icon name="credit-card" />Get {product.name}</a>
+        </p>
+      </div>
+      <ul class="ds-points">
+        {
+          product.highlights.map(point => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      rows.map(row => {
+        if (row.kind === 'pair')
+          return row.sections.map(section => {
+            const [shot] = section.shots ?? []
+            return (
+              <section class="ds-tile">
+                <h2>{section.title}</h2>
+                <p>
+                  {section.lead} {section.detail}
+                </p>
+                <figure>
+                  <Image src={shot.src} alt={shot.alt} widths={[700, 1400, 1680]} sizes={half} />
+                </figure>
+              </section>
+            )
+          })
+        const { section, flip } = row
+        const [first, second] = section.shots ?? []
+        const heading = (
           <>
-            <h2>
-              {row.title}
-              {row.title.endsWith('.') ? ' ' : '. '}
-              <span class="ds-muted">{row.lead}</span>
-            </h2>
-            {row.detail && <p>{row.detail}</p>}
+            <h2>{section.title}</h2>
+            <p>
+              {section.lead} {section.detail}
+            </p>
           </>
         )
-        if (second)
-          return (
-            <>
-              <section class="ds-tile" id={index === 0 ? 'features' : undefined}>
-                <figure>
-                  <Image src={first.src} alt={first.alt} widths={[700, 1400]} sizes={half} />
-                </figure>
-                {words}
-              </section>
-              <div class="ds-tile">
-                <figure>
-                  <Image src={second.src} alt={second.alt} widths={[700, 1400, 2000]} sizes={half} />
-                </figure>
-              </div>
-            </>
+        if (row.kind === 'double') {
+          const words = (
+            <section class="ds-tile">
+              <figure>
+                <Image src={first.src} alt={first.alt} widths={[700, 1440]} sizes={half} />
+              </figure>
+              {heading}
+            </section>
           )
+          const picture = (
+            <div class="ds-tile">
+              <figure>
+                <Image src={second.src} alt={second.alt} widths={[700, 1440]} sizes={half} />
+              </figure>
+            </div>
+          )
+          return flip ? [picture, words] : [words, picture]
+        }
+        const words = (
+          <section class="ds-tile" data-span={first ? '5' : '12'}>
+            {heading}
+          </section>
+        )
         const picture = first && (
           <div class="ds-tile" data-span="7">
             <figure>
-              <Image src={first.src} alt={first.alt} widths={[800, 1400, 2400]} sizes={wide} />
+              <Image src={first.src} alt={first.alt} widths={[800, 1400, 1680]} sizes={wide} />
             </figure>
           </div>
         )
-        const text = (
-          <section class="ds-tile" data-span={first ? '5' : '12'} id={index === 0 ? 'features' : undefined}>
-            {words}
-          </section>
-        )
-        return index % 2 ? (
-          <>
-            {text}
-            {picture}
-          </>
-        ) : (
-          <>
-            {picture}
-            {text}
-          </>
-        )
+        return flip ? [picture, words] : [words, picture]
       })
     }
 
     {
       product.features && (
-        <div class="ds-tile" data-span="12">
+        <section class="ds-tile" data-span="12" data-tone="ink" aria-label={`Everything in ${product.name}`}>
           <ul class="ds-features">
             {product.features.map(feature => (
               <li>
@@ -145,20 +209,24 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )
     }
 
+    <section class="ds-section" id="support">
+      <h2>Support</h2>
+      <p>
+        {product.faq ? `Answers to common questions about ${product.name} are below.` : `Questions about ${product.name}?`}
+        <span class="ds-muted">
+          {product.faq ? 'For anything else, write' : 'Write'} to <a href={email?.href}>{email?.handle}</a> with your
+          device model and system version.
+        </span>
+      </p>
+    </section>
     {
       product.faq && (
-        <section class="ds-tile" data-span="12" id="support">
-          <h2>
-            Support.{' '}
-            <span class="ds-muted">
-              Answers to common questions about {product.name}. For anything else, write to{' '}
-              <a href={email?.href}>{email?.handle}</a> with your device model and system version.
-            </span>
-          </h2>
+        <section class="ds-tile" data-span="12">
+          <h2>Common questions</h2>
           <ol class="ds-index">
             {product.faq.map(item => (
               <li>
@@ -175,9 +243,7 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
       {product.icon && <Image src={product.icon} alt="" width={152} height={152} />}
       <h2>
         Get {product.name}. <span class="ds-muted"
-          >It comes with the hugocxl.com subscription: {INCLUDED_APPS_TEXT} for {
-            `${PLANS.monthly.price} ${PLANS.monthly.per}`
-          }.</span
+          >It comes with the hugocxl.com subscription: {INCLUDED_APPS_TEXT} for {price}.</span
         >
       </h2>
       <p class="ds-actions">

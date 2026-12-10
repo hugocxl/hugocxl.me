@@ -1,19 +1,22 @@
 # Agent instructions
 
-Hugo's site at hugocxl.com: a static Astro site in `@hugocxl/design` markup, the same look as the
-Tab site (https://hugocxl.github.io/tab/).
+Hugo's site at hugocxl.com: a static Astro site in `@hugocxl/design` markup, light and dark. Every
+page but the legal ones is a `ds-bento` grid of cards with text sections between rows of cards.
 
 ## Layout
 
-- `src/pages/index.astro`: the home page.
-- `src/pages/about.astro` and `src/pages/open-source.astro`: about me, and my free apps and
-  libraries in the same order as the GitHub profile README (hugocxl/hugocxl).
-- `src/pages/[product].astro`: one page per paid app (`hugocxl.com/<app>/`), laid out as
-  `ds-bento` tiles.
-- `src/pages/studio.astro` (`/studio`): sign-in, billing and downloads for the hugocxl.com
-  subscription. It talks to api.hugocxl.com (hugocxl/api.hugocxl.com). Privacy and terms live
-  under `src/pages/studio/`. The old `/subscription` addresses are `Moved` pages that keep the
-  query and hash, because the API and released apps still open them: keep them.
+- `src/pages/index.astro`: the home page, words only: my one line and its three parts (Vitruve,
+  the studio, Madrid Tech Valley).
+- `src/pages/about.astro`: about me, with experience and the gear photos.
+- `src/pages/studio.astro` (`/studio`): the studio, all my engineering work outside Vitruve: the
+  paid apps, then open source (free apps, and libraries in the same order as the GitHub profile
+  README, hugocxl/hugocxl). `/open-source` is a `Moved` page to `/studio#open-source`.
+- `src/pages/studio/subscription.astro` (`/studio/subscription`): sign-in, billing and downloads
+  for the hugocxl.com subscription. It talks to api.hugocxl.com (hugocxl/api.hugocxl.com).
+  Privacy and terms live beside it in `src/pages/studio/`. The old `/subscription` addresses are
+  `Moved` pages that keep the query and hash, because the API and released apps still open them,
+  and `/studio` forwards `?code=`, `?error=`, `?checkout=` and `#access`: keep both.
+- `src/pages/[product].astro`: one page per paid app (`hugocxl.com/<app>/`).
 - `src/data/`: all content (`products.ts`, `subscription.ts`, `profile.ts`, `projects.ts`).
 - `subdomains/`: the Cloudflare Worker `hugocxl-subdomains`. It serves `<app>.hugocxl.com` from
   `hugocxl.com/<app>/` and redirects old names (screen-director → screencap). No workflow deploys

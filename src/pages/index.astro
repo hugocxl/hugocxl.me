@@ -1,117 +1,75 @@
 ---
-// The landing page: who I am, my apps and open source, what I use and how to reach me.
-// Everything else about me lives on /about.
-import { Image } from 'astro:assets'
-import { PAID_APPS } from '../data/products'
-import { CONTACT, GEAR } from '../data/profile'
-import { OPEN_APPS } from '../data/projects'
-import CommunityCard from '../components/CommunityCard.astro'
+// The landing page, words only: the one line about me, then its three parts (Vitruve, the studio,
+// Madrid Tech Valley) and how to reach me. Pictures live on the other pages; everything else
+// about me lives on /about, and the apps and open source on /studio.
+import Icon from '../components/Icon.astro'
+import { CONTACT } from '../data/profile'
+import { MADRID_TECH_VALLEY } from '../data/projects'
 import Base from '../layouts/Base.astro'
 
 const email = CONTACT.find(item => item.label === 'Email')
-
-/** What I use, in the same order as the about page. */
-const GEAR_ORDER = ['macbook-air-m2', 'iphone-17-pro-max', 'lofree-flow', 'airpods-pro', 'garmin-tactix-delta', 'kindle-oasis']
-const gear = GEAR_ORDER.map(id => GEAR.find(item => item.id === id)!)
 ---
 
 <Base
   title="Hugo Corta · Product engineer and CTO at Vitruve"
   description="Hugo Corta is a product engineer and CTO at Vitruve. He runs his personal software studio and leads Madrid Tech Valley."
+  tiles
 >
-  <section class="ds-hero">
-    <p class="ds-eyebrow">Hugo Corta</p>
-    <h1>
-      I’m Hugo Corta, <span class="ds-accent">product engineer</span> and CTO at <a href="https://vitruve.fit"
-        >Vitruve</a
-      >, where I lead engineering and product.
-    </h1>
-    <p>
-      I also run <a href="/studio">my personal software studio</a>, where we make native apps for the
-      Mac and iPhone and open-source tools, and I lead <a href="#community">Madrid Tech Valley</a>, the
-      community in Madrid for tech builders.
-    </p>
-    <p class="ds-actions">
-      <a class="ds-button" href="/studio">See my studio</a><a class="ds-more" href="/about">About me</a>
-    </p>
-  </section>
+  <div class="ds-bento">
+    <section class="ds-tile" data-kind="hero" data-span="12">
+      <h1>Hugo Corta. <span class="ds-muted">Product engineer and CTO at Vitruve.</span></h1>
+      <p>
+        I also run a personal software studio and lead Madrid Tech Valley, the community in Madrid for
+        tech builders.
+      </p>
+      <p class="ds-actions">
+        <a class="ds-button" href="/studio">See my studio</a><a class="ds-more" href="/about">About me</a>
+      </p>
+    </section>
 
-  <section class="ds-section" aria-label="About me">
-    <p>
-      I care about the whole of a product. <span class="ds-muted"
-        >I’ve led frontend teams, built games and taught web development. Today I lead engineering and
-        product at Vitruve, and at my studio we build the apps and tools we want to use every day, from
-        their first definition down to the smallest detail.</span
-      >
-    </p>
-    <p>
-      I also love bringing people together. <span class="ds-muted"
-        >I organize tech and community events in Madrid, where builders meet, show their work and push
-        each other forward. Madrid Tech Valley is the latest.</span
-      >
-    </p>
-  </section>
+    <section class="ds-section" aria-label="What I do">
+      <p>
+        I care about the whole of a product. <span class="ds-muted"
+          >From its first definition down to the smallest detail, in three places at once: a company, a
+          studio of my own and a community.</span
+        >
+      </p>
+    </section>
 
-  <section class="ds-section" id="community">
-    <h2>Community</h2>
-    <CommunityCard />
-  </section>
+    <a class="ds-tile" data-span="4" href="https://vitruve.fit">
+      <span class="ds-label">Since 2023</span>
+      <h2>CTO at Vitruve</h2>
+      <p>
+        I lead engineering and product for sports performance technology, from technical strategy to
+        team growth.
+      </p>
+      <p class="ds-actions"><span class="ds-more">Visit Vitruve<Icon name="arrow-up-right" /></span></p>
+    </a>
+    <a class="ds-tile" data-span="4" data-tone="aurora" href="/studio">
+      <span class="ds-label">Studio</span>
+      <h2>A personal software studio</h2>
+      <p>
+        Everything I build outside Vitruve: native apps for the Mac and iPhone, and the open-source tools
+        and libraries behind them.
+      </p>
+      <p class="ds-actions"><span class="ds-more">See my studio<Icon name="arrow-right" /></span></p>
+    </a>
+    <section class="ds-tile" data-span="4" data-tone="ink">
+      <span class="ds-label">Community · Madrid</span>
+      <h2>{MADRID_TECH_VALLEY.name}</h2>
+      <p>{MADRID_TECH_VALLEY.headline} {MADRID_TECH_VALLEY.detail}</p>
+      <p class="ds-footnote">Not public yet.</p>
+    </section>
 
-  <section class="ds-section" id="technology">
-    <h2>Technology</h2>
-    <div class="ds-split">
-      <a class="ds-panel" data-tone="glow" href="/studio">
-        <span class="ds-icons">
-          {PAID_APPS.filter(app => app.icon).map(app => <Image src={app.icon!} alt="" width={112} height={112} />)}
-        </span>
-        <div>
-          <h2>
-            My personal stack. <span class="ds-muted"
-              >Native apps for the Mac and iPhone, all in one subscription.</span
-            >
-          </h2>
-        </div>
-        <p class="ds-actions"><span class="ds-more">See my studio</span></p>
-      </a>
-      <a class="ds-panel" data-tone="ember" href="/open-source">
-        <span class="ds-icons">
-          {OPEN_APPS.map(app => <Image src={app.icon} alt="" width={112} height={112} />)}
-        </span>
-        <div>
-          <h2>
-            Open source. <span class="ds-muted">I believe in open source and love giving back to the community.</span>
-          </h2>
-        </div>
-        <p class="ds-actions"><span class="ds-more">See open source</span></p>
-      </a>
-    </div>
-  </section>
-
-  <section class="ds-section" id="gear">
-    <h2>What I use</h2>
-    <p>The tools on my desk and on my wrist.</p>
-    <ul class="ds-shelf ds-wide">
-      {
-        gear.map(item => (
-          <li>
-            <figure>
-              <Image src={item.image} alt={item.name} widths={[400, 800]} sizes="(min-width: 64rem) 20rem, 50vw" />
-            </figure>
-            <p>
-              {item.name}. <span class="ds-muted">{item.description}</span>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="ds-section" id="contact">
-    <h2>Say hello</h2>
-    <p>
-      Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
-        >More about me, my work and open source on the <a href="/about">about page</a>.</span
-      >
-    </p>
-  </section>
+    <section class="ds-section" id="contact">
+      <h2>Say hello</h2>
+      <p>
+        Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
+          >More about me on the <a href="/about">about page</a>, and my apps and open source in <a href="/studio"
+            >my studio</a
+          >.</span
+        >
+      </p>
+    </section>
+  </div>
 </Base>

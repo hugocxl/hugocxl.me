@@ -1,6 +1,7 @@
 ---
-// Every page: the head, the masthead, the page column and the footer, in @hugocxl/design
-// markup. The site adds no CSS of its own.
+// Every page: the head, the masthead, the page and the footer, in @hugocxl/design markup, light
+// and dark. Most pages are a grid of cards (ds-bento); legal pages are a prose column. The site
+// adds no CSS of its own.
 import '@hugocxl/design/css'
 import themeScript from '@hugocxl/design/theme.js?raw'
 import Icon from '../components/Icon.astro'
@@ -10,7 +11,7 @@ interface Props {
   description: string
   /** Product pages live on their own subdomain: their name is the wordmark, and site links are absolute. */
   product?: { name: string; url: string }
-  /** Tiles across the page (ds-bento) instead of the prose column. */
+  /** Cards across the page (ds-bento) instead of the prose column. */
   tiles?: boolean
 }
 
@@ -22,7 +23,7 @@ const year = new Date().getFullYear()
 const path = product ? '' : Astro.url.pathname.replace(/\/$/, '')
 const sections = [
   { href: '/about', label: 'About', icon: 'user', current: path === '/about' },
-  { href: '/studio', label: 'Studio', icon: 'layout-grid', current: path === '/studio' }
+  { href: '/studio', label: 'Studio', icon: 'layout-grid', current: path.startsWith('/studio') }
 ]
 ---
 
@@ -46,12 +47,14 @@ const sections = [
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e0e" />
     <script is:inline set:html={themeScript} />
     <script>
       import '@hugocxl/design/design.js'
     </script>
   </head>
-  <body class="ds" data-layout="contained">
+  <body class="ds" data-layout="plain">
     <header class="ds-masthead">
       <a class="ds-wordmark" href="/">{product?.name ?? 'hugocxl'}</a>
       <nav aria-label="Main">
@@ -64,7 +67,7 @@ const sections = [
           ))
         }
       </nav>
-      {path === '/studio' && <a href="#access">Subscribe</a>}
+      {path === '/studio/subscription' && <a href="#access">Subscribe</a>}
       <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"
         ><Icon name="contrast" /></button
       >

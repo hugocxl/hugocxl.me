@@ -167,11 +167,14 @@ importers:
   .:
     dependencies:
       '@hugocxl/design':
-        specifier: ^0.7.1
-        version: 0.7.1(react@19.3.1)
+        specifier: ^0.8.0
+        version: 0.8.0(react@19.3.1)
       '@hugocxl/icons':
         specifier: ^0.2.47
         version: 0.2.47(react@19.3.1)
+      '@hugocxl/vectors':
+        specifier: ^0.1.36
+        version: 0.1.36(react@19.3.1)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(yaml@2.9.1)
@@ -525,8 +528,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@hugocxl/design@0.7.1':
-    resolution: {integrity: sha512-M9DO8dQiNlMqZ8oAqLnP3+6uW+VVgQIt6U8oF2guB7Ca8inULCyJFqilALOTti3aVIWDWrR0I2Z9Ndx5WOfBkg==}
+  '@hugocxl/design@0.8.0':
+    resolution: {integrity: sha512-0ZkD5gEqRMmoYlZQFmXGBEZPNUFJCxRw1oq0t/KSfcY5m2zl9peKrgdooyztJbdllvpEjXn4ABu30CV6SH3YWA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -536,6 +539,20 @@ packages:
 
   '@hugocxl/icons@0.2.47':
     resolution: {integrity: sha512-5UkI5R/gQ/BiInpQ4QjbfojkoOHd259cljH05bzEFg8VDqzEN8R2BVCjIx/LdjWzpCHEeRsf9td/k/Y7sjRy4A==}
+    peerDependencies:
+      react: '>=18'
+      react-native: '>=0.72'
+      react-native-svg: '>=13'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
+
+  '@hugocxl/vectors@0.1.36':
+    resolution: {integrity: sha512-6ygjY4fOcyNlS2q7SjqO9aFEYaTe9shvQff293Sn/duv0RvbwraebYrxstJySqUp777BEG08GO3uSYEzOK5F5g==}
     peerDependencies:
       react: '>=18'
       react-native: '>=0.72'
@@ -2510,11 +2527,15 @@ snapshots:
 
   '@hugocxl/ai@0.1.12': {}
 
-  '@hugocxl/design@0.7.1(react@19.3.1)':
+  '@hugocxl/design@0.8.0(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
   '@hugocxl/icons@0.2.47(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+
+  '@hugocxl/vectors@0.1.36(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
