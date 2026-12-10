@@ -114,5 +114,10 @@ export const CONTACT = [
     label: 'LinkedIn',
     handle: 'hugocxl',
     href: 'https://linkedin.com/in/hugocxl'
+  },
+  {
+    label: 'Instagram',
+    handle: '@hugocxl',
+    href: 'https://instagram.com/hugocxl'
   }
 ]
