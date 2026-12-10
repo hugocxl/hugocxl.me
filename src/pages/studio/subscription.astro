@@ -514,7 +514,32 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
     }
   }
 
+  /** Nobody is signed in: offer the sign-in, with any notice that came with the address. */
+  function showSignedOut() {
+    if (pendingCode && !noticeText) {
+      noticeText = 'Sign in with Apple to approve your device.'
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    notice(noticeText)
+    show('signed-out', ...(noticeText ? ['notice'] : []))
+  }
+
+  /**
+   * Whether a session exists, asked in a way that never fails for visitors who are signed out
+   * (/v1/me answers them 401, which browsers log as an error). If the question itself fails,
+   * the answer is "maybe": /v1/me then decides, as it always did.
+   */
+  async function maybeSignedIn(): Promise<boolean> {
+    try {
+      const session = await call<{ signed_in?: boolean }>('GET', '/v1/session')
+      return session.signed_in !== false
+    } catch {
+      return true
+    }
+  }
+
   async function load() {
+    if (!(await maybeSignedIn())) return showSignedOut()
     try {
       let me = await call<Me>('GET', '/v1/me')
       // Polar confirms a checkout by webhook, usually within seconds.
@@ -534,14 +559,8 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
       render(me)
       if (pendingCode) await loadDeviceCode(pendingCode)
     } catch (error) {
-      if ((error as { status?: number }).status === 401) {
-        if (pendingCode && !noticeText) {
-          noticeText = 'Sign in with Apple to approve your device.'
-          root.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }
-        notice(noticeText)
-        show('signed-out', ...(noticeText ? ['notice'] : []))
-      } else {
+      if ((error as { status?: number }).status === 401) showSignedOut()
+      else {
         notice('The subscription service isn’t reachable right now. Try again in a moment.')
         show('notice')
       }
