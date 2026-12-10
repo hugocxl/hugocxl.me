@@ -14,7 +14,7 @@ const { to } = Astro.props
     <meta charset="utf-8" />
     <title>Moved</title>
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={new URL(to, Astro.site)} />
+    <link rel="canonical" href={new URL(to.split('#')[0], Astro.site)} />
     <script is:inline define:vars={{ to }}>
       location.replace(to + location.search + location.hash)
     </script>

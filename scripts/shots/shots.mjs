@@ -6,15 +6,18 @@
 //   top    a picture above words in a half tile      720x480
 //   square a picture alone in a half tile            720x720
 //   card   the home page tile (5:4)                  1000x800
+//   social the link preview (og:image), at 1x       1200x630
 // Layers: 'window' (a Mac window, x, y, width), 'detail' (a close-up cut to a rounded card) and
 // 'iphone' (a phone that runs off the bottom). Raw captures live in scripts/shots/raw/<app>/.
+// A 'words' layer is the site's own link preview: a line in ink and a line in muted, no capture.
 
 export const CANVAS = {
   hero: [960, 835],
   wide: [840, 672],
   top: [720, 480],
   square: [720, 720],
-  card: [1000, 800]
+  card: [1000, 800],
+  social: [1200, 630]
 }
 
 /** Whole Mac windows, cut from a MacBook screen: 1763x1137, with the notch over the title bar. */
@@ -34,7 +37,8 @@ const size = canvas => CANVAS[canvas]
 function mac(name, src, bg, canvas = 'wide') {
   const notch = name.startsWith('macbox/') ? MACBOX_NOTCH : NOTCH
   const [w, h] = size(canvas)
-  const width = Math.round(w * (canvas === 'hero' ? 0.9 : 0.86))
+  // The link preview is wider than a window: fit the height there, the width everywhere else.
+  const width = Math.round(canvas === 'social' ? (h * 0.82 * MAC[0]) / MAC[1] : w * (canvas === 'hero' ? 0.9 : 0.86))
   const height = (width * MAC[1]) / MAC[0]
   const x = canvas === 'hero' ? Math.round(w * 0.115) : Math.round((w - width) / 2)
   const y = Math.round((h - height) / 2 + h * 0.02)
@@ -87,6 +91,12 @@ const single = (name, src, bg, canvas, color) => {
 }
 
 export const SHOTS = [
+  // The site's own link preview, in the home page's words.
+  {
+    name: 'site/social', app: 'site', canvas: 'social',
+    layers: [{ type: 'words', ink: 'Hugo Corta.', muted: 'Product engineer and CTO at Vitruve.', mark: 'hugocxl.com' }]
+  },
+
   // Superroutine
   {
     name: 'superroutine/hero', app: 'superroutine', canvas: 'hero', bg: '24',
@@ -95,6 +105,14 @@ export const SHOTS = [
   {
     name: 'superroutine/card', app: 'superroutine', canvas: 'card', bg: '24',
     layers: [phone('insights-dark.png', 'card', 180, 330, 'silver', 60), phone('home-dark.png', 'card', 480, 360)]
+  },
+  {
+    name: 'superroutine/social', app: 'superroutine', canvas: 'social', bg: '24',
+    layers: [
+      phone('insights-dark.png', 'social', 110, 300, 'silver', 40),
+      phone('home-dark.png', 'social', 450, 300),
+      phone('calendar-month-dark.png', 'social', 790, 300, 'silver', 40)
+    ]
   },
   single('superroutine/habits-week', 'home-habits-dark.png', '19', 'top'),
   single('superroutine/weight', 'goal-weight-dark.png', '12', 'square', 'silver'),
@@ -116,6 +134,7 @@ export const SHOTS = [
   // Filmatte
   mac('filmatte/hero', 'hero.png', '17', 'hero'),
   mac('filmatte/card', 'hero.png', '17', 'card'),
+  mac('filmatte/social', 'hero.png', '17', 'social'),
   closeUp('filmatte/motion-detail', 'motion-patch.png', '16', 'top'),
   closeUp('filmatte/vertical-detail', 'vertical-patch.png', '24', 'square'),
   corner('filmatte/agent-panel', 'agent-patch.png', '16', 'top', 'right'),
@@ -129,6 +148,7 @@ export const SHOTS = [
   // MacBox
   mac('macbox/hero', 'hero.png', '15', 'hero'),
   mac('macbox/card', 'hero.png', '15', 'card'),
+  mac('macbox/social', 'hero.png', '15', 'social'),
   corner('macbox/download', 'download-patch.png', '03', 'top', 'left', [1440, 1280], true),
   corner('macbox/library-detail', 'library-patch.png', '09', 'square', 'left'),
   rising('macbox/game', 'game-top.png', '03'),
@@ -146,6 +166,7 @@ export const SHOTS = [
   // Screencap
   mac('screencap/hero', 'hero.png', '07', 'hero'),
   mac('screencap/card', 'hero.png', '07', 'card'),
+  mac('screencap/social', 'hero.png', '07', 'social'),
   closeUp('screencap/zoom-detail', 'zoom-patch.png', '25', 'top'),
   corner('screencap/motion-detail', 'cursor-patch.png', '07', 'square', 'left'),
   rising('screencap/editor', 'backgrounds-top.png', '21'),

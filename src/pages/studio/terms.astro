@@ -2,26 +2,36 @@
 import { CONTACT } from '../../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../../data/subscription'
 import Base from '../../layouts/Base.astro'
+import { breadcrumbLd } from '../../lib/seo'
 
 const email = CONTACT.find(item => item.label === 'Email')
 const UPDATED = '6 December 2026'
+/** The same day for machines, as <time datetime>. */
+const UPDATED_ISO = '2026-12-06'
 ---
 
 <Base
-  title="Terms · Hugo Corta"
-  description="The terms of the hugocxl.com subscription and my apps."
+  title="Terms · hugocxl.com subscription and apps by Hugo Corta"
+  description="The terms of the hugocxl.com subscription and my apps, in plain words: refunds, license and law."
+  structured={[
+    breadcrumbLd([
+      ['Studio', '/studio/'],
+      ['Subscription', '/studio/subscription/'],
+      ['Terms', '/studio/terms/']
+    ])
+  ]}
 >
   <hgroup class="ds-title">
     <h1>Terms</h1>
     <p>
       The terms of the hugocxl.com subscription and my apps. <span class="ds-muted"
-        >Last updated {UPDATED}.</span
+        >Last updated <time datetime={UPDATED_ISO}>{UPDATED}</time>.</span
       >
     </p>
   </hgroup>
   <ul class="ds-meta">
-    <li><a class="ds-label" href="/studio/subscription">Subscription</a></li>
-    <li><a class="ds-label" href="/studio/privacy">Privacy</a></li>
+    <li><a class="ds-label" href="/studio/subscription/">Subscription</a></li>
+    <li><a class="ds-label" href="/studio/privacy/">Privacy</a></li>
   </ul>
 
   <section class="ds-section">

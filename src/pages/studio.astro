@@ -8,20 +8,42 @@ import { PAID_APPS, productUrl } from '../data/products'
 import { LIBRARIES, OPEN_APPS } from '../data/projects'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
+import { breadcrumbLd, ORIGIN, personRef } from '../lib/seo'
 
 /** The platform label up to its first detail, e.g. "macOS 15 or later". */
 const device = (platform: string) => platform.split(' · ')[0]
 ---
 
 <Base
-  title="Studio · Hugo Corta"
-  description="My personal software studio: everything I build outside Vitruve. Native apps for the Mac and iPhone in one subscription, and free apps and libraries, all open source on GitHub."
+  title="Studio · Mac and iPhone apps and open source by Hugo Corta"
+  description="My studio: everything I build outside Vitruve. Native apps for the Mac and iPhone in one subscription, and free apps and libraries, all open source on GitHub."
+  structured={[
+    {
+      '@type': 'CollectionPage',
+      '@id': `${ORIGIN}/studio/`,
+      url: `${ORIGIN}/studio/`,
+      name: 'Studio',
+      inLanguage: 'en',
+      isPartOf: { '@id': `${ORIGIN}/#website` },
+      author: personRef,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: [
+          ...PAID_APPS.map(app => ({ name: app.name, url: productUrl(app) })),
+          ...[...OPEN_APPS, ...LIBRARIES]
+            .filter(project => project.href)
+            .map(project => ({ name: project.name, url: project.href }))
+        ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item }))
+      }
+    },
+    breadcrumbLd([['Studio', '/studio/']])
+  ]}
   tiles
 >
   <script is:inline>
     // Sign-in, checkout and #access links from before the subscription page moved still land there.
     if (/[?&](code|error|checkout)=/.test(location.search) || location.hash === '#access')
-      location.replace(`/studio/subscription${location.search}${location.hash}`)
+      location.replace(`/studio/subscription/${location.search}${location.hash}`)
   </script>
   <div class="ds-bento">
     <section class="ds-tile" data-kind="hero" data-span="12">
@@ -61,7 +83,7 @@ const device = (platform: string) => platform.split(' · ')[0]
       ))
     }
 
-    <a class="ds-tile" data-span="12" data-tone="meadow" data-layout="split" href="/studio/subscription">
+    <a class="ds-tile" data-span="12" data-tone="meadow" data-layout="split" href="/studio/subscription/">
       <div>
         <span class="ds-label">Subscription</span>
         <h2>Every app, one subscription.</h2>

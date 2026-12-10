@@ -27,6 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.3.11",
     "@hugocxl/ai": "^0.1.12",
+    "@types/node": "^24.19.4",
     "husky": "^8.0.3",
     "lint-staged": "^15.5.2",
     "typescript": "^5.9.3"

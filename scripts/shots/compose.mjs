@@ -71,9 +71,15 @@ function iphone({ src, x, y, width, color = 'deep-blue' }) {
     </div>`
 }
 
+/** The site's link preview: two lines set like the home page's opening, and the address. */
+function words({ ink, muted, mark }) {
+  return `<div class="words"><p>${ink} <span>${muted}</span></p><small>${mark}</small></div>`
+}
+
 function page(shot) {
   const [w, h] = CANVAS[shot.canvas]
   const body = shot.layers.map(layer => {
+    if (layer.type === 'words') return words(layer)
     const src = file('raw', shot.app, layer.src)
     if (layer.type === 'window') return window({ ...layer, src })
     if (layer.type === 'detail') return detail({ ...layer, src })
@@ -85,7 +91,12 @@ function page(shot) {
     * { margin: 0; box-sizing: border-box }
     html, body { overflow: hidden; background: #000 }
     .stage { position: relative; overflow: hidden; width: ${w}px; height: ${h}px;
-      background: url('${file('backgrounds', `gradient-${shot.bg}.jpg`)}') ${bx}% ${by}% / cover }
+      background: ${shot.bg ? `url('${file('backgrounds', `gradient-${shot.bg}.jpg`)}') ${bx}% ${by}% / cover` : '#0e0e0e'} }
+    .words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 72px 80px; color: #f0f0f0; font-family: system-ui, -apple-system, sans-serif }
+    .words p { max-width: 900px; font-size: 84px; font-weight: 500; line-height: 1.04; letter-spacing: -.04em }
+    .words span { color: #8a8a8a }
+    .words small { font-size: 28px; font-weight: 500; letter-spacing: -.02em }
     .window, .detail { position: absolute; overflow: hidden;
       box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 1px 3px rgb(0 0 0 / .25), 0 24px 60px -12px rgb(0 0 0 / .45), 0 60px 120px -30px rgb(0 0 0 / .35) }
     .window img { display: block; width: 100%; height: 100% }
@@ -98,12 +109,14 @@ function page(shot) {
 
 function render(shot, work) {
   const [w, h] = CANVAS[shot.canvas]
+  // Link previews are served at their canvas size; the page pictures at 2x.
+  const scale = shot.canvas === 'social' ? 1 : 2
   const html = join(work, `${shot.name.replaceAll('/', '-')}.html`)
   const png = html.replace(/\.html$/, '.png')
   writeFileSync(html, page(shot))
   execFileSync(CHROME, [
     '--headless=new', '--hide-scrollbars', '--disable-gpu', '--allow-file-access-from-files',
-    `--window-size=${w},${h}`, '--force-device-scale-factor=2', '--virtual-time-budget=4000',
+    `--window-size=${w},${h}`, `--force-device-scale-factor=${scale}`, '--virtual-time-budget=4000',
     `--screenshot=${png}`, url(html)
   ], { stdio: 'ignore' })
   const out = join(root, 'src/assets/apps', `${shot.name}.jpg`)

@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro'
 import { CONTACT } from '../data/profile'
 import { MADRID_TECH_VALLEY } from '../data/projects'
 import Base from '../layouts/Base.astro'
+import { personLd, websiteLd } from '../lib/seo'
 
 const email = CONTACT.find(item => item.label === 'Email')
 ---
@@ -13,6 +14,7 @@ const email = CONTACT.find(item => item.label === 'Email')
 <Base
   title="Hugo Corta · Product engineer and CTO at Vitruve"
   description="Hugo Corta is a product engineer and CTO at Vitruve. He runs his personal software studio and leads Madrid Tech Valley."
+  structured={[websiteLd(), personLd()]}
   tiles
 >
   <div class="ds-bento">
@@ -23,7 +25,7 @@ const email = CONTACT.find(item => item.label === 'Email')
         tech builders.
       </p>
       <p class="ds-actions">
-        <a class="ds-button" href="/studio">See my studio</a><a class="ds-more" href="/about">About me</a>
+        <a class="ds-button" href="/studio/">See my studio</a><a class="ds-more" href="/about/">About me</a>
       </p>
     </section>
 
@@ -45,7 +47,7 @@ const email = CONTACT.find(item => item.label === 'Email')
       </p>
       <p class="ds-actions"><span class="ds-more">Visit Vitruve<Icon name="arrow-up-right" /></span></p>
     </a>
-    <a class="ds-tile" data-span="4" data-tone="aurora" href="/studio">
+    <a class="ds-tile" data-span="4" data-tone="aurora" href="/studio/">
       <span class="ds-label">Studio</span>
       <h2>A personal software studio</h2>
       <p>
@@ -65,7 +67,7 @@ const email = CONTACT.find(item => item.label === 'Email')
       <h2>Say hello</h2>
       <p>
         Email me at <a href={email?.href}>{email?.handle}</a>. <span class="ds-muted"
-          >More about me on the <a href="/about">about page</a>, and my apps and open source in <a href="/studio"
+          >More about me on the <a href="/about/">about page</a>, and my apps and open source in <a href="/studio/"
             >my studio</a
           >.</span
         >

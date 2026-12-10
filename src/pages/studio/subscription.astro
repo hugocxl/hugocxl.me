@@ -5,6 +5,7 @@ import { PAID_APPS, productUrl } from '../../data/products'
 import { CONTACT } from '../../data/profile'
 import { PLANS, QUESTIONS, SUBSCRIPTION_API, YEARLY_SAVING } from '../../data/subscription'
 import Base from '../../layouts/Base.astro'
+import { breadcrumbLd, faqLd } from '../../lib/seo'
 
 const apps = PAID_APPS
 const email = CONTACT.find(item => item.label === 'Email')
@@ -21,8 +22,15 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
 ---
 
 <Base
-  title="Subscription · Hugo Corta"
+  title={`Subscription · Every app by Hugo Corta for ${PLANS.monthly.price} ${PLANS.monthly.per}`}
   description={`My personal software stack: every app I build for my own work, ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
+  structured={[
+    faqLd(QUESTIONS.map(item => ({ question: item.q, answer: item.a }))),
+    breadcrumbLd([
+      ['Studio', '/studio/'],
+      ['Subscription', '/studio/subscription/']
+    ])
+  ]}
   tiles
 >
   <div class="ds-bento">
@@ -150,8 +158,8 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
           <p>
             <span data-lapsed hidden>Your subscription has ended. </span>Pick a plan to unlock every
             app. <span class="ds-muted"
-              >By subscribing you agree to the <a href="/studio/terms">terms</a> and the <a
-                href="/studio/privacy">privacy policy</a
+              >By subscribing you agree to the <a href="/studio/terms/">terms</a> and the <a
+                href="/studio/privacy/">privacy policy</a
               >.</span
             >
           </p>
@@ -309,12 +317,12 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
       </p>
       <ul class="ds-options">
         <li>
-          <a href="/studio/privacy"
+          <a href="/studio/privacy/"
             ><span>Privacy</span><span>Your data and your rights</span></a
           >
         </li>
         <li>
-          <a href="/studio/terms"
+          <a href="/studio/terms/"
             ><span>Terms</span><span>Refunds, license and law</span></a
           >
         </li>

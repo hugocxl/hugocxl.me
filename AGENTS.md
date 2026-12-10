@@ -17,14 +17,24 @@ page but the legal ones is a `ds-bento` grid of cards with text sections between
   `Moved` pages that keep the query and hash, because the API and released apps still open them,
   and `/studio` forwards `?code=`, `?error=`, `?checkout=` and `#access`: keep both.
 - `src/pages/[product].astro`: one page per paid app (`hugocxl.com/<app>/`).
-- `src/data/`: all content (`products.ts`, `subscription.ts`, `profile.ts`, `projects.ts`).
+- `src/data/`: all content (`products.ts`, `subscription.ts`, `profile.ts`, `projects.ts`,
+  `site.ts`).
+- `src/lib/seo.ts`: what search engines and AI assistants read, all built from `src/data`:
+  JSON-LD (pass `structured` to `Base`), `robots.txt`, `sitemap.xml` and `llms.txt`. The main
+  site's are `src/pages/*.txt.ts` and `sitemap.xml.ts`; each app's are in `src/pages/[product]/`,
+  built at `hugocxl.com/<app>/` and served at the root of its subdomain by the worker. A new page
+  joins the sitemap on its own; add it to `siteLlmsTxt` by hand. State no fact there that the
+  pages do not state.
 - `subdomains/`: the Cloudflare Worker `hugocxl-subdomains`. It serves `<app>.hugocxl.com` from
-  `hugocxl.com/<app>/` and redirects old names (screen-director → screencap). No workflow deploys
-  it: after a change, run `npx wrangler deploy` from that folder by hand.
+  `hugocxl.com/<app>/` and redirects old names (screen-director → screencap). Each subdomain is
+  its own site to search engines: the app page's canonical is the subdomain, and the main sitemap
+  leaves `hugocxl.com/<app>/` out. No workflow deploys it: after a change, run
+  `npx wrangler deploy` from that folder by hand.
 - `scripts/shots/`: the product pictures. `node scripts/shots/compose.mjs [app]` renders them into
   `src/assets/apps/` from raw captures in `scripts/shots/raw/<app>/` (gitignored, large, made
   again when needed) on the wallpapers and device frames in the same folder. Shot layouts are in
-  `shots.mjs`.
+  `shots.mjs`. The `social` canvas is the link preview (og:image, 1200×630): one per app and
+  `site/social` for every other page.
 
 ## Commands
 
@@ -49,6 +59,7 @@ A push to `main` runs `pnpm check` and `pnpm build` and deploys to GitHub Pages
 1. Build every block from the `ds-*` classes in `src/layouts/Base.astro` and the existing pages.
    The site has no CSS of its own; add none.
 2. Content lives in `src/data/`. Private projects have no link until they are public.
+   Internal links end in a slash (`/studio/`), the address GitHub Pages serves.
 3. Sentence case, plain words, one accent phrase, no emoji or symbol characters as icons.
 4. Before you finish, run `pnpm check` and `pnpm build`.
 

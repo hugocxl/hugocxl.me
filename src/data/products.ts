@@ -51,6 +51,10 @@ export interface Product {
   domain: string
   /** One line for tiles. */
   summary: string
+  /** The page title after the name: what it is in about 40 characters, for search results. */
+  title: string
+  /** schema.org applicationCategory, one of the values Google lists for software apps. */
+  category: string
   /** The benefit, as the section heading on the home page. */
   headline: string
   /** The product page hero: plain words, then the accent phrase. */
@@ -71,6 +75,8 @@ export interface Product {
   appStore?: boolean
   /** The opening picture beside the headline (hero canvas). */
   image?: { src: ImageMetadata; alt: string }
+  /** The link preview (og:image), 1200×630. */
+  social: Shot
   /** The 5:4 tile on the home page; falls back to `image`. */
   card?: { src: ImageMetadata; alt: string }
   /** Two shots for the overview row after the opening: top, then square. */
@@ -90,6 +96,8 @@ export const PAID_APPS: Product[] = [
     icon: superroutineIcon,
     name: 'SuperRoutine',
     domain: 'superroutine.hugocxl.com',
+    title: 'Calendar, tasks, habits and mood in one list',
+    category: 'LifestyleApplication',
     summary:
       'Your calendar, reminders, tasks, habits and moods in one daily list.',
     headline: 'SuperRoutine puts your whole day in one list.',
@@ -271,6 +279,10 @@ export const PAID_APPS: Product[] = [
     ],
     status: 'Coming to the App Store.',
     appStore: true,
+    social: {
+      src: shot('superroutine/social'),
+      alt: 'SuperRoutine on three iPhones: the week’s completion, today’s completion ring and a month of events.'
+    },
     card: {
       src: shot('superroutine/card'),
       alt: 'SuperRoutine on two iPhones: today’s habits and the daily completion ring.'
@@ -285,6 +297,8 @@ export const PAID_APPS: Product[] = [
     icon: filmatteIcon,
     name: 'Filmatte',
     domain: 'filmatte.hugocxl.com',
+    title: 'Video editor for the Mac with an AI agent',
+    category: 'MultimediaApplication',
     summary: 'A video editor for the Mac with an AI agent built in.',
     headline:
       'Filmatte edits video with an AI agent that uses the same tools you do.',
@@ -427,6 +441,10 @@ export const PAID_APPS: Product[] = [
         alt: 'A vertical 9:16 cut of the same project with a two-line caption.'
       }
     ],
+    social: {
+      src: shot('filmatte/social'),
+      alt: 'The Filmatte window, editing an island travel film.'
+    },
     card: {
       src: shot('filmatte/card'),
       alt: 'Filmatte on a MacBook Pro, editing an island travel film.'
@@ -441,6 +459,8 @@ export const PAID_APPS: Product[] = [
     icon: screencapIcon,
     name: 'ScreenCap',
     domain: 'screencap.hugocxl.com',
+    title: 'Screen recorder for the Mac with Metal effects',
+    category: 'MultimediaApplication',
     summary:
       'Screen recording with webcam, cursor tracking and Metal effects, kept on your Mac.',
     headline:
@@ -569,6 +589,10 @@ export const PAID_APPS: Product[] = [
         alt: 'ScreenCap camera tracking, cursor smoothing and cinematic motion blur, with the blur visible in the preview.'
       }
     ],
+    social: {
+      src: shot('screencap/social'),
+      alt: 'The ScreenCap editor window, with a website recording on a gradient.'
+    },
     card: {
       src: shot('screencap/card'),
       alt: 'The ScreenCap editor on a MacBook Pro.'
@@ -583,6 +607,8 @@ export const PAID_APPS: Product[] = [
     icon: macboxIcon,
     name: 'MacBox',
     domain: 'macbox.hugocxl.com',
+    title: 'Play Windows Steam games on Apple silicon',
+    category: 'UtilitiesApplication',
     summary:
       'Play Windows Steam games on Apple silicon, or stream them from another Mac.',
     headline:
@@ -715,6 +741,10 @@ export const PAID_APPS: Product[] = [
         alt: 'The top of the MacBox library: filters, 220 games and the first cards.'
       }
     ],
+    social: {
+      src: shot('macbox/social'),
+      alt: 'The MacBox window, with Red Dead Redemption 2 ready to play.'
+    },
     card: {
       src: shot('macbox/card'),
       alt: 'MacBox on a MacBook Pro, with Red Dead Redemption 2 ready to play.'

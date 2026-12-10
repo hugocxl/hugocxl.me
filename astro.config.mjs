@@ -6,8 +6,8 @@ export default defineConfig({
   vite: { server: { allowedHosts: ['localhost.tab-remote'] } },
   // Products that changed their name keep their old page path.
   redirects: {
-    '/screen-director': '/screencap',
+    '/screen-director': '/screencap/',
     // The account page became the subscription page, now under the studio.
-    '/account': '/studio/subscription'
+    '/account': '/studio/subscription/'
   }
 })

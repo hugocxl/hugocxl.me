@@ -3,12 +3,14 @@
 // A ds-bento page: the opening card beside the hero picture, a statement on the canvas, the
 // gallery, an overview card with points, one row of cards per section (words with pictures),
 // the features, support and the closing row. Links back to the site are absolute.
-import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import { getImage, Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
 import { PAID_APPS, type Product, type ProductSection, productUrl } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
+import { faqLd, softwareLd } from '../lib/seo'
 
 export function getStaticPaths() {
   return PAID_APPS.map(product => ({ params: { product: product.id }, props: { product } }))
@@ -16,9 +18,21 @@ export function getStaticPaths() {
 
 const { product } = Astro.props as { product: Product }
 const site = String(Astro.site).replace(/\/$/, '')
-const subscribe = `${site}/studio/subscription`
+const subscribe = `${site}/studio/subscription/`
 const email = CONTACT.find(item => item.label === 'Email')
 const price = `${PLANS.monthly.price} ${PLANS.monthly.per}`
+
+// Structured data names pictures by absolute address, on the app's own host.
+const url = productUrl(product)
+const absolute = async (src: ImageMetadata, width: number, height?: number) =>
+  new URL((await getImage({ src, width, height, format: 'jpg' })).src, url).href
+const structured = [
+  softwareLd(product, {
+    image: await absolute(product.social.src, 1200, 630),
+    screenshot: product.image && (await absolute(product.image.src, 1920))
+  }),
+  ...(product.faq ? [faqLd(product.faq)] : [])
+]
 
 /** The other apps in the subscription, as a sentence: "A, B and C". */
 const others = (() => {
@@ -54,9 +68,11 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
 ---
 
 <Base
-  title={`${product.name} · ${product.summary}`}
-  description={`${product.lead} Included in the hugocxl.com subscription, ${price}.`}
-  product={{ name: product.name, url: productUrl(product) }}
+  title={`${product.name} · ${product.title}`}
+  description={`${product.summary} For ${product.platform.replaceAll(' · ', ', ')}. In the hugocxl.com subscription, ${price}.`}
+  product={{ name: product.name, url }}
+  social={product.social}
+  structured={structured}
   tiles
 >
   <div class="ds-bento">
@@ -247,7 +263,7 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
         >
       </h2>
       <p class="ds-actions">
-        <a class="ds-more" href={`${site}/studio`}>Other apps</a>
+        <a class="ds-more" href={`${site}/studio/`}>Other apps</a>
         <a class="ds-button" href={subscribe}><Icon name="credit-card" />Subscribe</a>
       </p>
     </section>
