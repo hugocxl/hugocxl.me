@@ -164,3 +164,34 @@ export const SHOTS = [
   closeUp('screencap/editor', 'macos/editor-main.png', [0.42, 0.84]),
   ...themed('screencap/export', theme => win('', 'macos/sheet-export.png', 'wide', theme))
 ]
+
+// Tab's pictures go to its own website, not this one (see compose.mjs): the workspace on the
+// desktop with the iPhone app beside it, a close-up of the sidebar's tabs, two phones, and the
+// link preview.
+const TAB = { light: 'macos/workspace-storefront.png', dark: 'macos/workspace-storefront-dark.png' }
+SHOTS.push(
+  ...[
+    // The hero's tile is a third of the page: the window starts further in than the others'.
+    ...screen('tab/hero', TAB, { canvas: 'square', left: 320, region: [0, 0.75] }),
+    ...themed('tab/phone', theme => ({
+      canvas: 'square', wall: { theme, region: [0.7, 1] },
+      layers: [{ type: 'iphone', src: 'ios/tabs-list.png', x: 369, y: 236, width: 262, color: theme === 'light' ? 'silver' : 'deep-blue' }]
+    })),
+    closeUp('tab/tabs-light', TAB.light, [0.1, 0.2]),
+    closeUp('tab/tabs-dark', TAB.dark, [0.1, 0.2]),
+    ...themed('tab/mobile', theme => ({
+      canvas: 'wide', wall: { theme },
+      layers: [
+        { type: 'iphone', src: 'ios/tabs-list.png', x: 104, y: 84, width: 304, color: 'silver' },
+        { type: 'iphone', src: 'ios/terminal-claude.png', x: 432, y: 132, width: 304 }
+      ]
+    })),
+    {
+      name: 'tab/social', app: 'tab', canvas: 'social', wall: { theme: 'light' },
+      layers: [
+        { type: 'window', src: TAB.light, size: WINDOW, x: 70, y: 76, width: 830, radius: RADIUS },
+        { type: 'iphone', src: 'ios/tabs-list.png', x: 880, y: 150, width: 250, color: 'silver' }
+      ]
+    }
+  ].map(shot => ({ ...shot, elsewhere: true }))
+)

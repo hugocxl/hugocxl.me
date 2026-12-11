@@ -9,6 +9,10 @@
 //
 //   node scripts/shots/compose.mjs              # every shot
 //   node scripts/shots/compose.mjs filmatte     # one app (or a shot name prefix: filmatte/hero)
+//
+// Tab's pictures are for Tab's own website (hugocxl/tab, website/): they render only when named,
+// into the folder SHOTS_OUT names, and that site encodes them (website/scripts/pictures.sh there).
+//   SHOTS_OUT=<folder> node scripts/shots/compose.mjs tab
 
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -20,6 +24,7 @@ import { CANVAS, SHOTS, WALLPAPER } from './shots.mjs'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../..')
 const LIBRARY = process.env.SHOTS_LIBRARY ? resolve(process.env.SHOTS_LIBRARY) : join(here, 'library')
+const OUT = process.env.SHOTS_OUT ? resolve(process.env.SHOTS_OUT) : join(root, 'src/assets/apps')
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 /** iPhone frame geometry in frame-image pixels, from Screencap's MockupCatalog.swift. */
@@ -218,7 +223,7 @@ function render(shot, work) {
     if (!existsSync(png) || statSync(png).size === 0) throw error
   }
   const cut = shot.ground === 'none'
-  const out = join(root, 'src/assets/apps', `${shot.name}.${cut ? 'png' : 'jpg'}`)
+  const out = join(OUT, `${shot.name}.${cut ? 'png' : 'jpg'}`)
   mkdirSync(dirname(out), { recursive: true })
   if (cut) copyFileSync(png, out)
   else execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '88', png, '--out', out], { stdio: 'ignore' })
@@ -228,7 +233,10 @@ function render(shot, work) {
 const filter = process.argv[2]
 const work = mkdtempSync(join(tmpdir(), 'shots-'))
 try {
-  for (const shot of SHOTS.filter(s => !filter || s.name.startsWith(filter))) {
+  // A shot for another site renders only when named, and never into this site's assets.
+  const wanted = SHOTS.filter(s => (filter ? s.name.startsWith(filter) : !s.elsewhere))
+  if (wanted.some(s => s.elsewhere) && !process.env.SHOTS_OUT) throw new Error('These pictures belong to another site: name its folder in SHOTS_OUT')
+  for (const shot of wanted) {
     try {
       console.log(render(shot, work).replace(`${root}/`, ''))
     } catch (error) {
