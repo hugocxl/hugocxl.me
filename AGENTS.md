@@ -60,7 +60,7 @@ A push to `main` runs `pnpm check` and `pnpm build` and deploys to GitHub Pages
 | Icons before nav items and buttons | `@hugocxl/icons`, Stroke, through `src/components/Icon.astro` |
 
 1. Build every block from the `ds-*` classes in `src/layouts/Base.astro` and the existing pages.
-   The site has no CSS of its own but the one rule in `Picture.astro`; add none.
+   The site has no CSS of its own; add none.
 2. Content lives in `src/data/`. Private projects have no link until they are public.
    Internal links end in a slash (`/studio/`), the address GitHub Pages serves.
 3. Sentence case, plain words, one accent phrase, no emoji or symbol characters as icons.

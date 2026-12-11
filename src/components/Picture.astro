@@ -26,11 +26,3 @@ const { shot, widths, sizes, eager } = Astro.props
   />
   {shot.dark && <Image src={shot.dark} alt={shot.alt} widths={widths} sizes={sizes} data-theme-only="dark" />}
 </figure>
-
-<style is:global>
-  /* The one rule the site adds: @hugocxl/design has no way to show an element in one theme only. */
-  :root:not([data-theme='dark']) [data-theme-only='dark'],
-  :root[data-theme='dark'] [data-theme-only='light'] {
-    display: none;
-  }
-</style>

@@ -18,7 +18,7 @@
     "update:release": "pnpm version --allow-same-version=false --git-tag-version=true --new-version $v"
   },
   "dependencies": {
-    "@hugocxl/design": "^0.8.1",
+    "@hugocxl/design": "^0.9.0",
     "@hugocxl/icons": "^0.2.47",
     "@hugocxl/vectors": "^0.1.36",
     "astro": "^7.4.13"
