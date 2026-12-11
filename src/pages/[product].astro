@@ -1,13 +1,15 @@
 ---
 // One product page per paid app, served at <app>.hugocxl.com by the subdomains worker.
 // A ds-bento page that reads as words first, with three pictures: the opening card beside the
-// whole device, what it is on the canvas, the first section beside its picture, a row of sections
+// screen (the app's window on a wallpaper with a Dock, and the iPhone app on the next tile when
+// there is one), what it is on the canvas, the first section beside a close-up, a row of sections
 // in words alone, the benefit and its three claims on the canvas, the last section beside its
 // picture, the features on the ink card, support and the closing row. Links back to the site are
 // absolute.
 import type { ImageMetadata } from 'astro'
 import { getImage, Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
+import Picture from '../components/Picture.astro'
 import ProductRows, { type Row } from '../components/ProductRows.astro'
 import { PAID_APPS, type Product, productUrl } from '../data/products'
 import { CONTACT } from '../data/profile'
@@ -58,7 +60,9 @@ for (const section of product.sections) {
 }
 const firstWords = rows.findIndex(row => row.kind === 'words')
 const split = firstWords === -1 ? 1 : firstWords + 1
-const wide = '(min-width: 56rem) 60vw, 100vw'
+// The hero pictures fill the tile's height and are cut at the sides: wider than the tile itself.
+const screen = '(min-width: 56rem) 78vw, 130vw'
+const screenHalf = '(min-width: 56rem) 60vw, 100vw'
 ---
 
 <Base
@@ -70,7 +74,7 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
   tiles
 >
   <div class="ds-bento">
-    <section class="ds-tile" data-kind="hero" data-span={product.image ? '5' : '12'}>
+    <section class="ds-tile" data-kind="hero" data-span={product.phone ? '4' : product.image ? '5' : '12'}>
       {product.icon && <Image src={product.icon} alt="" width={144} height={144} loading="eager" />}
       <h1>
         {product.name}. <span class="ds-muted">{product.hero.text} {product.hero.accent}</span>
@@ -88,16 +92,15 @@ const wide = '(min-width: 56rem) 60vw, 100vw'
     </section>
     {
       product.image && (
-        <div class="ds-tile" data-span="7">
-          <figure>
-            <Image
-              src={product.image.src}
-              alt={product.image.alt}
-              widths={[800, 1400, 1920]}
-              sizes={wide}
-              loading="eager"
-            />
-          </figure>
+        <div class="ds-tile" data-span={product.phone ? '5' : '7'}>
+          <Picture shot={product.image} widths={[1000, 1600, 2200, 2600]} sizes={product.phone ? screenHalf : screen} eager />
+        </div>
+      )
+    }
+    {
+      product.phone && (
+        <div class="ds-tile" data-span="3">
+          <Picture shot={product.phone} widths={[800, 1400, 2000]} sizes={screenHalf} eager />
         </div>
       )
     }

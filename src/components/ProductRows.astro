@@ -1,7 +1,7 @@
 ---
 // Rows of a product page's sections, inside its ds-bento: a section beside its picture, or a run
 // of sections in words alone.
-import { Image } from 'astro:assets'
+import Picture from './Picture.astro'
 import type { ProductSection } from '../data/products'
 
 export type Row =
@@ -40,9 +40,7 @@ const span = (count: number) => (count === 1 ? '12' : count === 3 ? '4' : undefi
     )
     const picture = section.shot && (
       <div class="ds-tile" data-span="7">
-        <figure>
-          <Image src={section.shot.src} alt={section.shot.alt} widths={[800, 1400, 1680]} sizes={wide} />
-        </figure>
+        <Picture shot={section.shot} widths={[800, 1400, 1680]} sizes={wide} />
       </div>
     )
     return flip ? [picture, words] : [words, picture]

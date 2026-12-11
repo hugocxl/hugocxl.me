@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 // Composes the product images in src/assets/apps/<app>/ from the screenshot library in
 // scripts/shots/library/<app>/<macos|ios>/ (the PNGs are gitignored; SHOTS_LIBRARY names another
-// folder that holds them), on Screencap's own gradient wallpapers in scripts/shots/backgrounds/,
-// with the iPhone and MacBook frames in scripts/shots/devices/. A shot marked `raw` still reads
-// an older capture from scripts/shots/raw/<app>/ (gitignored).
-// Each shot is an HTML page rendered by headless Chrome at 2x, then saved as JPEG.
+// folder that holds them). A picture sits on one of two wallpapers, soft mesh gradients drawn
+// here from the colours in shots.mjs with a fine grain, or on no ground at all (a PNG the tile's
+// own surface shows through). The iPhone frames are in scripts/shots/devices/. A shot marked
+// `raw` still reads an older capture from scripts/shots/raw/<app>/ (gitignored).
+// Each shot is an HTML page rendered by headless Chrome at 2x, then saved as JPEG or PNG.
 //
 //   node scripts/shots/compose.mjs              # every shot
 //   node scripts/shots/compose.mjs filmatte     # one app (or a shot name prefix: filmatte/hero)
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { CANVAS, SHOTS } from './shots.mjs'
+import { CANVAS, SHOTS, WALLPAPER } from './shots.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../..')
@@ -28,15 +29,6 @@ const IPHONE = {
   content: [95, 280, 1319, 2718],
   screen: [152, 329, 1204, 2621],
   radius: 183
-}
-
-/** MacBook Pro frame geometry in frame-image pixels, from Screencap's MockupCatalog.swift. */
-const MACBOOK = {
-  file: 'macbook-pro-16-silver.png',
-  size: [4893, 3164],
-  content: [455, 475, 3984, 2433],
-  screen: [817, 530, 3260, 2105],
-  radius: 29
 }
 
 const url = path => pathToFileURL(path).href
@@ -68,11 +60,6 @@ function window({ src, size, x, y, width, radius = 16, notch }) {
     </div>`
 }
 
-/** A close-up: part of a window, cut to a rounded card. */
-function detail({ src, box: [x, y, w, h], radius = 22, position = 'center' }) {
-  return `<div class="detail" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${radius}px;background:#000 url('${src}') ${position} / cover"></div>`
-}
-
 /**
  * An iPhone with its body `width` CSS px wide and its top-left at x, y. The capture fills the
  * screen from the top at full width; phones run off the bottom of the canvas.
@@ -90,18 +77,70 @@ function iphone({ src, x, y, width, color = 'deep-blue' }) {
 }
 
 /**
- * A whole MacBook with its body `width` CSS px wide and its top-left at x, y. The capture is a
- * whole desktop with the app's window on it: it fills the screen from the top.
+ * A Dock, centred on x with its bottom edge at y: a glass bar of plain tiles with the app's own
+ * icon among them. The tiles are neutral shapes, nobody's icons.
  */
-function macbook({ src, x, y, width }) {
-  const d = MACBOOK
-  const s = width / d.content[2]
-  const [sx, sy, sw, sh] = d.screen
+function dock({ icon, x, y, size = 52, theme }) {
+  const pad = size * 0.16
+  const glyphs = [
+    '<circle cx="12" cy="12" r="6.5"/>',
+    '<path d="M6 8h12M6 12h12M6 16h8"/>',
+    null,
+    '<path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7zM13 13h4v4h-4z"/>',
+    '|',
+    '<path d="M8 8h8l-.8 10H8.8zM7 8h10M10.5 6h3"/>'
+  ]
+  const tiles = glyphs.map(glyph => {
+    if (glyph === '|') return `<i class="rule" style="height:${size * 0.9}px;margin:0 ${pad * 0.4}px"></i>`
+    if (glyph === null)
+      return `<span class="app" style="width:${size}px;height:${size}px"><img src="${url(join(root, 'src/assets/icons', icon))}"></span>`
+    return `<span class="tile" style="width:${size}px;height:${size}px;border-radius:${size * 0.23}px"><svg viewBox="0 0 24 24">${glyph}</svg></span>`
+  })
+  return `<div class="dock ${theme}" style="left:${x}px;top:${y}px;gap:${pad}px;padding:${pad}px;border-radius:${size * 0.42}px">${tiles.join('')}</div>`
+}
+
+/**
+ * A close-up: the capture laid on a plane `scale` CSS px to the capture px, with the point
+ * `focus` (fractions of the capture) at `at` (fractions of the canvas), tilted in perspective
+ * around that point. What lies away from it goes soft, in two steps, like a shallow depth of field.
+ */
+function tilt({ src, size, scale, focus, at, rotate, radius = 36, sharp = 260, canvas: [w, h] }) {
+  const [pw, ph] = [size[0] * scale, size[1] * scale]
+  const [fx, fy] = [focus[0] * pw, focus[1] * ph]
+  const soft = (blur, from, to) =>
+    `<img src="${src}" style="filter:blur(${blur}px);-webkit-mask-image:radial-gradient(circle at ${fx}px ${fy}px, transparent ${from}px, #000 ${to}px)">`
   return `
-    <div class="device" style="left:${x - d.content[0] * s}px;top:${y - d.content[1] * s}px;width:${d.size[0] * s}px;height:${d.size[1] * s}px">
-      <div class="display" style="left:${sx * s}px;top:${sy * s}px;width:${sw * s}px;height:${sh * s}px;border-radius:${d.radius * s}px;background-image:url('${src}')"></div>
-      <img class="frame" src="${file('devices', d.file)}">
+    <div class="tilt" style="perspective:1500px;perspective-origin:${at[0] * w}px ${at[1] * h}px">
+      <div class="plane" style="left:${at[0] * w - fx}px;top:${at[1] * h - fy}px;width:${pw}px;height:${ph}px;border-radius:${radius * scale}px;transform-origin:${fx}px ${fy}px;transform:rotateX(${rotate[0]}deg) rotateY(${rotate[1]}deg) rotateZ(${rotate[2]}deg)">
+        <img src="${src}">${soft(2.5, sharp, sharp * 2)}${soft(9, sharp * 2, sharp * 4)}
+      </div>
     </div>`
+}
+
+/**
+ * A wallpaper: the grid of colours stretched smooth over the canvas, then blurred, with grain.
+ * `region` [from, to] is the part of its width the canvas shows, so two pictures can share one
+ * desktop.
+ */
+function wallpaper({ theme, region = [0, 1] }) {
+  const grid = WALLPAPER[theme]
+  return `
+    <canvas class="wall" data-grid='${JSON.stringify(grid)}' data-region='${JSON.stringify(region)}'></canvas>
+    <svg class="grain"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <script>
+      const wall = document.querySelector('.wall')
+      const grid = JSON.parse(wall.dataset.grid), [from, to] = JSON.parse(wall.dataset.region)
+      const small = document.createElement('canvas')
+      small.width = grid[0].length; small.height = grid.length
+      const ink = small.getContext('2d')
+      grid.forEach((row, y) => row.forEach((color, x) => { ink.fillStyle = color; ink.fillRect(x, y, 1, 1) }))
+      wall.width = wall.clientWidth; wall.height = wall.clientHeight
+      const paint = wall.getContext('2d')
+      paint.imageSmoothingQuality = 'high'
+      // Colours sit at the middle of their cells: half a cell is cut off each side of the grid.
+      const cells = small.width - 1
+      paint.drawImage(small, 0.5 + from * cells, 0.5, (to - from) * cells, small.height - 1, 0, 0, wall.width, wall.height)
+    </script>`
 }
 
 /** The site's link preview: two lines set like the home page's opening, and the address. */
@@ -113,33 +152,51 @@ function page(shot) {
   const [w, h] = CANVAS[shot.canvas]
   const body = shot.layers.map(layer => {
     if (layer.type === 'words') return words(layer)
+    if (layer.type === 'dock') return dock({ ...layer, theme: shot.wall?.theme })
     const src = capture(shot, layer.src)
     if (layer.type === 'window') return window({ ...layer, src })
-    if (layer.type === 'detail') return detail({ ...layer, src })
     if (layer.type === 'iphone') return iphone({ ...layer, src })
-    if (layer.type === 'macbook') return macbook({ ...layer, src })
+    if (layer.type === 'tilt') return tilt({ ...layer, src, canvas: [w, h] })
     throw new Error(`Unknown layer ${layer.type}`)
   })
-  const [bx, by] = shot.focus ?? [50, 50]
+  // A shot with no ground is cut out: the page it lands on shows through.
+  const ground = shot.wall ? '#000' : shot.ground === 'none' ? 'transparent' : '#0e0e0e'
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     * { margin: 0; box-sizing: border-box }
-    html, body { overflow: hidden; background: #000 }
-    .stage { position: relative; overflow: hidden; width: ${w}px; height: ${h}px;
-      background: ${shot.bg ? `url('${file('backgrounds', `gradient-${shot.bg}.jpg`)}') ${bx}% ${by}% / cover` : '#0e0e0e'} }
+    html, body { overflow: hidden; background: ${shot.ground === 'none' ? 'transparent' : '#000'} }
+    .stage { position: relative; overflow: hidden; width: ${w}px; height: ${h}px; background: ${ground} }
+    .wall { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); filter: blur(40px) }
+    .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; mix-blend-mode: overlay }
     .words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
       padding: 72px 80px; color: #f0f0f0; font-family: system-ui, -apple-system, sans-serif }
     .words p { max-width: 900px; font-size: 84px; font-weight: 500; line-height: 1.04; letter-spacing: -.04em }
     .words span { color: #8a8a8a }
     .words small { font-size: 28px; font-weight: 500; letter-spacing: -.02em }
-    .window, .detail { position: absolute; overflow: hidden;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 1px 3px rgb(0 0 0 / .25), 0 24px 60px -12px rgb(0 0 0 / .45), 0 60px 120px -30px rgb(0 0 0 / .35) }
+    .window { position: absolute; overflow: hidden;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 1px 3px rgb(0 0 0 / .2), 0 24px 60px -12px rgb(0 0 0 / .32), 0 60px 120px -30px rgb(0 0 0 / .28) }
     .window img { display: block; width: 100%; height: 100% }
     .window .patch { position: absolute }
-    .device { position: absolute; filter: drop-shadow(0 30px 50px rgb(0 0 0 / .35)) }
+    .device { position: absolute; filter: drop-shadow(0 30px 50px rgb(0 0 0 / .3)) }
     .device .screen { position: absolute; background: #000 top / 100% auto no-repeat }
-    .device .display { position: absolute; background: #000 top / cover no-repeat }
     .device .frame { position: absolute; inset: 0; width: 100%; height: 100% }
-  </style></head><body><div class="stage">${body.join('')}</div></body></html>`
+    .dock { position: absolute; display: flex; align-items: center; transform: translate(-50%, -100%);
+      background: rgb(255 255 255 / .3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 10px 30px rgb(0 0 0 / .12) }
+    .dock.dark { background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18), 0 10px 30px rgb(0 0 0 / .25) }
+    .dock .tile { display: grid; place-items: center; background: linear-gradient(#fdfdfe, #e3e4ea); box-shadow: 0 1px 2px rgb(0 0 0 / .18) }
+    .dock.dark .tile { background: linear-gradient(#5a5d6b, #3a3c48) }
+    .dock svg { width: 62%; height: 62%; fill: none; stroke: #8b8e9b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+    .dock.dark svg { stroke: #c3c6d2 }
+    .dock .app { position: relative; display: block }
+    .dock .app img { display: block; width: 100%; height: 100% }
+    .dock .app::after { content: ''; position: absolute; left: 50%; bottom: -9%; width: 7%; height: 7%; margin-left: -3.5%; border-radius: 50%; background: rgb(0 0 0 / .55) }
+    .dock.dark .app::after { background: rgb(255 255 255 / .7) }
+    .dock .rule { width: 1px; background: rgb(0 0 0 / .18) }
+    .dock.dark .rule { background: rgb(255 255 255 / .25) }
+    .tilt { position: absolute; inset: 0 }
+    .tilt .plane { position: absolute; overflow: hidden;
+      box-shadow: 0 0 0 1px rgb(128 128 128 / .28), 0 40px 90px -20px rgb(0 0 0 / .35) }
+    .tilt img { position: absolute; inset: 0; display: block; width: 100%; height: 100% }
+  </style></head><body><div class="stage">${shot.wall ? wallpaper(shot.wall) : ''}${body.join('')}</div></body></html>`
 }
 
 function render(shot, work) {
@@ -149,14 +206,22 @@ function render(shot, work) {
   const html = join(work, `${shot.name.replaceAll('/', '-')}.html`)
   const png = html.replace(/\.html$/, '.png')
   writeFileSync(html, page(shot))
-  execFileSync(CHROME, [
-    '--headless=new', '--hide-scrollbars', '--disable-gpu', '--allow-file-access-from-files',
-    `--window-size=${w},${h}`, `--force-device-scale-factor=${scale}`, '--virtual-time-budget=4000',
-    `--screenshot=${png}`, url(html)
-  ], { stdio: 'ignore' })
-  const out = join(root, 'src/assets/apps', `${shot.name}.jpg`)
+  try {
+    execFileSync(CHROME, [
+      '--headless=new', '--hide-scrollbars', '--disable-gpu', '--allow-file-access-from-files',
+      `--window-size=${w},${h}`, `--force-device-scale-factor=${scale}`, '--virtual-time-budget=4000',
+      ...(shot.ground === 'none' ? ['--default-background-color=00000000'] : []),
+      `--screenshot=${png}`, url(html)
+    ], { stdio: 'ignore' })
+  } catch (error) {
+    // Headless Chrome sometimes fails on its way out, after the screenshot is written.
+    if (!existsSync(png) || statSync(png).size === 0) throw error
+  }
+  const cut = shot.ground === 'none'
+  const out = join(root, 'src/assets/apps', `${shot.name}.${cut ? 'png' : 'jpg'}`)
   mkdirSync(dirname(out), { recursive: true })
-  execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '88', png, '--out', out], { stdio: 'ignore' })
+  if (cut) copyFileSync(png, out)
+  else execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '88', png, '--out', out], { stdio: 'ignore' })
   return out
 }
 

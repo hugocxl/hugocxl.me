@@ -1,65 +1,99 @@
-// The product images: one entry per output file in src/assets/apps/<name>.jpg, each on one of
-// Screencap's gradient wallpapers (scripts/shots/backgrounds/gradient-<bg>.jpg).
-// Canvases match the product page tiles (rendered at 2x):
-//   hero   the opening tile beside the headline      900x1000
-//   wide   a section's picture beside its words      840x672
-//   card   the home page tile (5:4)                  1000x800
-//   social the link preview (og:image), at 1x       1200x630
-// A product page has three pictures: the whole device in the hero, and two sections' pictures.
-// Layers: 'macbook' (a whole MacBook with the app in full screen), 'window' (a Mac window, x, y,
-// width), 'detail' (a close-up cut to a rounded card) and 'iphone' (a phone, whole or running off
-// the bottom). Captures come from the screenshot library, scripts/shots/library/<app>/, named
+// The product images: one entry per output file in src/assets/apps/<name>.jpg (or .png for a
+// picture with no ground). Canvases, rendered at 2x:
+//   screen  the hero's desktop beside the headline            1300x1000
+//   square  the same, for a narrower tile, and the iPhone's   1000x1000
+//   wide    a section's picture beside its words               840x672
+//   card    the home page tile (5:4)                          1000x800
+//   social  the link preview (og:image), at 1x                1200x630
+// A product page has three pictures. The hero is the screen itself: the app's window on the
+// wallpaper, running off the right edge, with a Dock; an app with an iPhone version gets a second
+// tile that carries the same wallpaper on with the phone. One section has a close-up, tilted, on
+// no ground, and another a window or phones on the wallpaper.
+// The hero's tile is cut to fit by the page, always from the sides: a canvas is wider than its
+// tile ever is, with the Dock in the middle and the window's left edge inside the narrowest cut.
+// Pictures on a wallpaper come in pairs, `-light` and `-dark`, and the page shows the one that
+// matches its theme.
+// Layers: 'window' (a Mac window, x, y, width), 'iphone', 'dock' and 'tilt' (a close-up in
+// perspective). Captures come from the screenshot library, scripts/shots/library/<app>/, named
 // here from that folder ('macos/editor-main.png'); a shot marked `raw` reads scripts/shots/raw/<app>/.
 // A 'words' layer is the site's own link preview: a line in ink and a line in muted, no capture.
 
 export const CANVAS = {
-  hero: [900, 1000],
+  screen: [1300, 1000],
+  square: [1000, 1000],
   wide: [840, 672],
   card: [1000, 800],
   social: [1200, 630]
 }
 
+/**
+ * The two wallpapers, as grids of colours the composer stretches into a soft mesh: periwinkle to
+ * lavender, pink and coral in light; cobalt to indigo and plum in dark.
+ */
+export const WALLPAPER = {
+  light: [
+    ['#859cfb', '#92a3f9', '#9ca7f9', '#a1a7f8', '#b4b3f9', '#c4b9f8', '#d1b6f8', '#ddb4f9'],
+    ['#94a1fb', '#9ba5f9', '#9fa7f9', '#a5aafa', '#afb0f9', '#bfb4f5', '#d9b9f0', '#f2c0ef'],
+    ['#a7a8fa', '#a8a7f7', '#a5a8f8', '#a7abf9', '#aeadf5', '#bdade8', '#dcaccc', '#f8afb9'],
+    ['#bca7f7', '#bda5f0', '#b6a6ec', '#b1a8ec', '#b6a6e1', '#c79ec3', '#e19192', '#f8896b'],
+    ['#cfa0ee', '#d89fdf', '#d79ecc', '#c7a0ce', '#ca98b8', '#e38683', '#f17966', '#f97455']
+  ],
+  dark: [
+    ['#5880df', '#537bd4', '#476bc8', '#3854b5', '#334aa9', '#30459c', '#2c3d8b', '#2d397f'],
+    ['#486dca', '#4568c4', '#4263c1', '#3b58b8', '#374fae', '#374aa1', '#444991', '#534a86'],
+    ['#3550b1', '#3652ae', '#3d5ab7', '#3c58b6', '#3952af', '#3d4ca2', '#4f4889', '#634878'],
+    ['#253a91', '#2c4092', '#394da1', '#3c51aa', '#3d4ea6', '#424794', '#4e3d77', '#583662'],
+    ['#1b2d77', '#293071', '#3b3a78', '#3f4691', '#434590', '#4d3a77', '#503369', '#523060']
+  ]
+}
+
 /** Library windows are 1440x900 points at 2x, corners cut out. */
 const WINDOW = [2880, 1800]
 const RADIUS = 36
+const THEMES = ['light', 'dark']
 
 const size = canvas => CANVAS[canvas]
+const app = name => name.split('/')[0]
+/** A picture on the wallpaper, once per theme. `make` gets the theme and returns the rest. */
+const themed = (name, make) => THEMES.map(theme => ({ ...make(theme), name: `${name}-${theme}`, app: app(name) }))
 
-/** A whole Mac window, centred. */
-function win(name, src, bg, canvas = 'wide') {
+/**
+ * The hero: the screen. The window is two thirds of the height, starts `left` px in and runs off
+ * the right edge; the Dock sits in the middle of the bottom edge. `src` is one capture, or one
+ * per theme for an app with a light and a dark look. `region` is the part of the wallpaper shown.
+ */
+function screen(name, src, { canvas = 'screen', left = 285, region = [0, 1] } = {}) {
+  const [w, h] = size(canvas)
+  const height = Math.round(h * 0.66)
+  return themed(name, theme => ({
+    canvas, wall: { theme, region },
+    layers: [
+      { type: 'window', src: src[theme] ?? src, size: WINDOW, x: left, y: Math.round(h * 0.145), width: Math.round((height * WINDOW[0]) / WINDOW[1]), radius: RADIUS },
+      { type: 'dock', icon: `${app(name)}.png`, x: w / 2, y: h - 16 }
+    ]
+  }))
+}
+
+/** A whole Mac window, centred on the wallpaper. */
+function win(name, src, canvas = 'wide', theme = 'light') {
   const [w, h] = size(canvas)
   // The link preview is wider than a window: fit the height there, the width everywhere else.
   const width = Math.round(canvas === 'social' ? (h * 0.82 * WINDOW[0]) / WINDOW[1] : w * 0.86)
   const height = (width * WINDOW[1]) / WINDOW[0]
-  const x = Math.round((w - width) / 2)
-  const y = Math.round((h - height) / 2 + h * 0.02)
-  return { name, app: name.split('/')[0], canvas, bg, layers: [{ type: 'window', src, size: WINDOW, x, y, width, radius: RADIUS }] }
-}
-
-/**
- * The hero: a whole MacBook, centred, showing a `-desktop` capture (the window on a plain
- * desktop). The tile is taller than wide on a large screen and square on a phone, and cuts the
- * picture to fit: the canvas is the tall shape and the MacBook is narrow enough to stay whole in
- * both.
- */
-function device(app, src, bg) {
-  const [w, h] = size('hero')
-  const width = Math.round(w * 0.82)
-  const height = (width * 2433) / 3984
-  return { name: `${app}/hero`, app, canvas: 'hero', bg, layers: [{ type: 'macbook', src, x: Math.round((w - width) / 2), y: Math.round((h - height) / 2), width }] }
-}
-
-/**
- * Two iPhones side by side, the second a step lower, running off the bottom, and close enough
- * that the square cut phones make of the tile keeps both.
- */
-function pair(name, [left, right], bg) {
   return {
-    name, app: name.split('/')[0], canvas: 'wide', bg,
-    layers: [
-      { type: 'iphone', src: left, x: 104, y: 84, width: 304, color: 'silver' },
-      { type: 'iphone', src: right, x: 432, y: 132, width: 304 }
-    ]
+    name, app: app(name), canvas, wall: { theme },
+    layers: [{ type: 'window', src, size: WINDOW, x: Math.round((w - width) / 2), y: Math.round((h - height) / 2 + h * 0.02), width, radius: RADIUS }]
+  }
+}
+
+/**
+ * A close-up on no ground: `focus` is the point of the capture to look at (fractions), sharp,
+ * a little left of the middle of the picture; the rest of the window tilts away and goes soft.
+ */
+function closeUp(name, src, focus, more = {}) {
+  return {
+    name, app: app(name), canvas: 'wide', ground: 'none',
+    layers: [{ type: 'tilt', src, size: WINDOW, scale: 0.62, focus, at: [0.44, 0.5], rotate: [30, -10, -16], ...more }]
   }
 }
 
@@ -70,61 +104,63 @@ export const SHOTS = [
     layers: [{ type: 'words', ink: 'Hugo Corta.', muted: 'Product engineer and CTO at Vitruve.', mark: 'hugocxl.com' }]
   },
 
-  // Superroutine: the Mac app with the iPhone app in front of it.
-  {
-    name: 'superroutine/hero', app: 'superroutine', canvas: 'hero', bg: '24',
+  // Superroutine: the Mac app on the desktop, and the iPhone app on the tile beside it.
+  ...screen('superroutine/hero', { light: 'macos/plan-week.png', dark: 'macos/plan-week-dark.png' }, { canvas: 'square', left: 245, region: [0, 0.75] }),
+  ...themed('superroutine/phone', theme => ({
+    canvas: 'square', wall: { theme, region: [0.7, 1] },
+    layers: [{ type: 'iphone', src: 'ios/do-panel.png', x: 369, y: 236, width: 262, color: theme === 'light' ? 'silver' : 'deep-blue' }]
+  })),
+  { ...closeUp('superroutine/day-light', 'macos/plan-day.png', [0.1, 0.24]) },
+  { ...closeUp('superroutine/day-dark', 'macos/plan-day-dark.png', [0.1, 0.24]) },
+  ...themed('superroutine/home', theme => ({
+    canvas: 'wide', wall: { theme },
     layers: [
-      { type: 'macbook', src: 'macos/plan-week-dark-desktop.png', x: 62, y: 292, width: 660 },
-      { type: 'iphone', src: 'ios/do-panel.png', x: 650, y: 366, width: 180 }
+      { type: 'iphone', src: 'ios/do-panel.png', x: 104, y: 84, width: 304, color: 'silver' },
+      { type: 'iphone', src: 'ios/widgets.png', x: 432, y: 132, width: 304 }
     ]
-  },
+  })),
   {
-    name: 'superroutine/card', app: 'superroutine', canvas: 'card', bg: '24',
+    name: 'superroutine/card', app: 'superroutine', canvas: 'card', wall: { theme: 'light' },
     layers: [
       { type: 'iphone', src: 'ios/review-panel.png', x: 180, y: 130, width: 300, color: 'silver' },
       { type: 'iphone', src: 'ios/do-panel.png', x: 520, y: 80, width: 300 }
     ]
   },
   {
-    name: 'superroutine/social', app: 'superroutine', canvas: 'social', bg: '24',
+    name: 'superroutine/social', app: 'superroutine', canvas: 'social', wall: { theme: 'light' },
     layers: [
       { type: 'iphone', src: 'ios/review-panel.png', x: 110, y: 110, width: 300, color: 'silver' },
       { type: 'iphone', src: 'ios/do-panel.png', x: 450, y: 60, width: 300 },
       { type: 'iphone', src: 'ios/plan-panel.png', x: 790, y: 110, width: 300, color: 'silver' }
     ]
   },
-  win('superroutine/day', 'macos/plan-day.png', '13'),
-  pair('superroutine/home', ['ios/do-panel.png', 'ios/widgets.png'], '12'),
 
   // Filmatte
-  device('filmatte', 'macos/editor-main-desktop.png', '17'),
-  win('filmatte/card', 'macos/editor-main.png', '17', 'card'),
-  win('filmatte/social', 'macos/editor-main.png', '17', 'social'),
+  ...screen('filmatte/hero', 'macos/editor-main.png'),
+  win('filmatte/card', 'macos/editor-main.png', 'card'),
+  win('filmatte/social', 'macos/editor-main.png', 'social'),
   // The library has the agent panel only before a provider is added: this one keeps the older
   // capture of the agent at work, until the library has one.
-  {
-    name: 'filmatte/workspace', app: 'filmatte', canvas: 'wide', bg: '16', raw: true,
-    layers: [{ type: 'window', src: 'agent.png', size: [1763, 1137], x: 59, y: 117, width: 722, notch: [782, 0, 200, 32] }]
-  },
-  win('filmatte/export', 'macos/sheet-export.png', '24'),
+  { ...closeUp('filmatte/workspace', 'agent.png', [0.86, 0.3], { size: [3456, 2234], scale: 0.52, radius: 44 }), raw: true },
+  ...themed('filmatte/export', theme => win('', 'macos/sheet-export.png', 'wide', theme)),
 
   // MacBox
-  device('macbox', 'macos/home-desktop.png', '15'),
-  win('macbox/card', 'macos/home.png', '15', 'card'),
-  win('macbox/social', 'macos/home.png', '15', 'social'),
-  win('macbox/game', 'macos/game-rdr2.png', '03'),
-  {
-    name: 'macbox/stream', app: 'macbox', canvas: 'wide', bg: '09',
+  ...screen('macbox/hero', 'macos/home.png'),
+  win('macbox/card', 'macos/home.png', 'card'),
+  win('macbox/social', 'macos/home.png', 'social'),
+  closeUp('macbox/game', 'macos/game-rdr2.png', [0.11, 0.8]),
+  ...themed('macbox/stream', theme => ({
+    canvas: 'wide', wall: { theme },
     layers: [
       { type: 'window', src: 'macos/game-eldenring.png', size: WINDOW, x: 42, y: 110, width: 600, radius: RADIUS },
       { type: 'window', src: 'macos/settings-streaming.png', size: [1280, 1216], x: 440, y: 230, width: 360, radius: RADIUS }
     ]
-  },
+  })),
 
   // Screencap
-  device('screencap', 'macos/editor-main-desktop.png', '07'),
-  win('screencap/card', 'macos/editor-main.png', '07', 'card'),
-  win('screencap/social', 'macos/editor-main.png', '07', 'social'),
-  win('screencap/editor', 'macos/editor-mockup-macbook.png', '21'),
-  win('screencap/export', 'macos/sheet-export.png', '25')
+  ...screen('screencap/hero', 'macos/editor-main.png'),
+  win('screencap/card', 'macos/editor-main.png', 'card'),
+  win('screencap/social', 'macos/editor-main.png', 'social'),
+  closeUp('screencap/editor', 'macos/editor-main.png', [0.42, 0.84]),
+  ...themed('screencap/export', theme => win('', 'macos/sheet-export.png', 'wide', theme))
 ]

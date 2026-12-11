@@ -1,0 +1,36 @@
+---
+// A product picture filling its tile. One on a wallpaper has a file per theme: both are in the
+// page and the one that matches the theme shows, so the picture follows the theme button too.
+import { Image } from 'astro:assets'
+import type { Shot } from '../data/products'
+
+interface Props {
+  shot: Shot
+  widths: number[]
+  sizes: string
+  /** Above the fold: load it with the page. */
+  eager?: boolean
+}
+
+const { shot, widths, sizes, eager } = Astro.props
+---
+
+<figure>
+  <Image
+    src={shot.src}
+    alt={shot.alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    data-theme-only={shot.dark && 'light'}
+  />
+  {shot.dark && <Image src={shot.dark} alt={shot.alt} widths={widths} sizes={sizes} data-theme-only="dark" />}
+</figure>
+
+<style is:global>
+  /* The one rule the site adds: @hugocxl/design has no way to show an element in one theme only. */
+  :root:not([data-theme='dark']) [data-theme-only='dark'],
+  :root[data-theme='dark'] [data-theme-only='light'] {
+    display: none;
+  }
+</style>

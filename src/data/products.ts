@@ -9,12 +9,13 @@ import tabIcon from '../assets/icons/tab.png'
 
 /** Composed product images, rendered by scripts/shots/compose.mjs into src/assets/apps/<app>/. */
 const SHOTS = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/apps/*/*.jpg',
+  '../assets/apps/*/*.{jpg,png}',
   { eager: true }
 )
 
 function shot(name: string): ImageMetadata {
-  const image = SHOTS[`../assets/apps/${name}.jpg`]
+  const image =
+    SHOTS[`../assets/apps/${name}.jpg`] ?? SHOTS[`../assets/apps/${name}.png`]
   if (!image)
     throw new Error(
       `No product image ${name}; run node scripts/shots/compose.mjs`
@@ -22,10 +23,19 @@ function shot(name: string): ImageMetadata {
   return image.default
 }
 
-/** A composed product image from scripts/shots, sized for the product page tile it sits in. */
+/**
+ * A composed product image from scripts/shots, sized for the product page tile it sits in.
+ * A picture on a wallpaper has a second file for the dark theme.
+ */
 export interface Shot {
   src: ImageMetadata
+  dark?: ImageMetadata
   alt: string
+}
+
+/** A picture composed once per theme: `<name>-light` and `<name>-dark`. */
+function themed(name: string, alt: string): Shot {
+  return { src: shot(`${name}-light`), dark: shot(`${name}-dark`), alt }
 }
 
 export interface ProductSection {
@@ -35,7 +45,7 @@ export interface ProductSection {
   detail?: string
   /**
    * A picture beside the words (wide canvas). Two sections per app have one, never two in a row:
-   * the others are words alone.
+   * a close-up on no ground, then a window or phones on the wallpaper. The others are words alone.
    */
   shot?: Shot
 }
@@ -76,8 +86,10 @@ export interface Product {
   status?: string
   /** iOS apps come from the App Store, not a download. */
   appStore?: boolean
-  /** The opening picture beside the headline: the whole device on a gradient (hero canvas). */
-  image?: { src: ImageMetadata; alt: string }
+  /** The opening picture beside the headline: the app's window on the desktop, with a Dock. */
+  image?: Shot
+  /** The iPhone app, on the tile after `image`, on the same wallpaper. */
+  phone?: Shot
   /** The link preview (og:image), 1200×630. */
   social: Shot
   /** The 5:4 tile on the home page; falls back to `image`. */
@@ -125,10 +137,10 @@ export const PAID_APPS: Product[] = [
         title: 'One list for today',
         lead: 'Events, reminders and tasks sit in one checklist, grouped into morning, afternoon and evening.',
         detail: 'Unfinished tasks roll over to tomorrow, so nothing slips.',
-        shot: {
-          src: shot('superroutine/day'),
-          alt: 'The SuperRoutine window on a Mac: today’s list, mood and health on the left, the day timeline in the middle, and daily completion, time left and the coach on the right.'
-        }
+        shot: themed(
+          'superroutine/day',
+          'A close-up of the SuperRoutine window on a Mac: today’s list, from Meditate at 7:30 to Call the bank, beside the day’s timeline.'
+        )
       },
       {
         title: 'Habits and mood next to your plans',
@@ -143,10 +155,10 @@ export const PAID_APPS: Product[] = [
         title: 'Your data, your iCloud',
         lead: 'SuperRoutine reads the Calendar and Reminders you already use and syncs through your own iCloud.',
         detail: 'Arrange the Home dashboard the way you like it.',
-        shot: {
-          src: shot('superroutine/home'),
-          alt: 'Two iPhones showing SuperRoutine: today’s day score with the week’s habits and health tiles, and the sheet that picks the widgets for the panel.'
-        }
+        shot: themed(
+          'superroutine/home',
+          'Two iPhones showing SuperRoutine: today’s day score with the week’s habits and health tiles, and the sheet that picks the widgets for the panel.'
+        )
       }
     ],
     faq: [
@@ -250,10 +262,14 @@ export const PAID_APPS: Product[] = [
       src: shot('superroutine/card'),
       alt: 'SuperRoutine on two iPhones: the week’s completion and today’s day score.'
     },
-    image: {
-      src: shot('superroutine/hero'),
-      alt: 'SuperRoutine on a MacBook and an iPhone: the week plan with weekly completion, insights and goals on the Mac, and today’s day score with the week’s habits on the iPhone.'
-    }
+    image: themed(
+      'superroutine/hero',
+      'The SuperRoutine window on a Mac desktop: today’s list on the left and the week plan beside it.'
+    ),
+    phone: themed(
+      'superroutine/phone',
+      'SuperRoutine on an iPhone: today’s day score, the week’s habits and health tiles.'
+    )
   },
   {
     id: 'filmatte',
@@ -291,7 +307,7 @@ export const PAID_APPS: Product[] = [
           'It runs on the Claude Code or Codex CLI you already have installed. Every change it makes lands as one undo step, and rendered reviews are staged for you to check first.',
         shot: {
           src: shot('filmatte/workspace'),
-          alt: 'The Filmatte window: media on the left, the viewer and timeline in the middle, and on the right the agent, asked for a golden hour look and a slow push-in.'
+          alt: 'A close-up of the Filmatte agent panel: a request for a golden hour look and a slow push-in, and the tools the agent used.'
         }
       },
       {
@@ -315,10 +331,10 @@ export const PAID_APPS: Product[] = [
         title: 'Export everything in one go',
         lead: 'Queue several delivery presets, such as 4K, Shorts, Reels and ProRes, and they render one after another.',
         detail: 'Original media is never modified.',
-        shot: {
-          src: shot('filmatte/export'),
-          alt: 'The Filmatte export sheet: delivery settings on the left and the render queue on the right.'
-        }
+        shot: themed(
+          'filmatte/export',
+          'The Filmatte export sheet: delivery settings on the left and the render queue on the right.'
+        )
       }
     ],
     features: [
@@ -372,10 +388,10 @@ export const PAID_APPS: Product[] = [
       src: shot('filmatte/card'),
       alt: 'The Filmatte window, editing a coast road film.'
     },
-    image: {
-      src: shot('filmatte/hero'),
-      alt: 'Filmatte on a MacBook Pro: a coastal shot with a lower third and a highlighted caption, the media list, a timeline with graphics, captions and effects tracks, and the project inspector.'
-    }
+    image: themed(
+      'filmatte/hero',
+      'The Filmatte window on a Mac desktop: a coastal shot with a lower third and a highlighted caption, the media list and a timeline with graphics, captions and effects tracks.'
+    )
   },
   {
     id: 'screencap',
@@ -414,7 +430,7 @@ export const PAID_APPS: Product[] = [
           'Cursor and keyboard input are tracked too, so the edit can follow what you did.',
         shot: {
           src: shot('screencap/editor'),
-          alt: 'The ScreenCap editor with the recording inside a MacBook Air frame, and the layout, device frame and shadow settings beside it.'
+          alt: 'A close-up of the ScreenCap timeline: zoom segments above the recording and its camera layout, under a captioned preview.'
         }
       },
       {
@@ -433,10 +449,10 @@ export const PAID_APPS: Product[] = [
         title: 'Private by design',
         lead: 'Recording, editing and export all happen on your Mac.',
         detail: 'Nothing is uploaded anywhere.',
-        shot: {
-          src: shot('screencap/export'),
-          alt: 'The ScreenCap export sheet: format, frame rate, output size and quality.'
-        }
+        shot: themed(
+          'screencap/export',
+          'The ScreenCap export sheet: format, frame rate, output size and quality.'
+        )
       }
     ],
     features: [
@@ -490,10 +506,10 @@ export const PAID_APPS: Product[] = [
       src: shot('screencap/card'),
       alt: 'The ScreenCap editor window, with a website recording on a gradient.'
     },
-    image: {
-      src: shot('screencap/hero'),
-      alt: 'The ScreenCap editor on a MacBook Pro: a website walkthrough on a gradient with a caption, the background palette on the left and four zooms on the timeline.'
-    }
+    image: themed(
+      'screencap/hero',
+      'The ScreenCap editor on a Mac desktop: a website walkthrough on a gradient with a caption, the background palette on the left and zooms on the timeline.'
+    )
   },
   {
     id: 'macbox',
@@ -535,7 +551,7 @@ export const PAID_APPS: Product[] = [
           'Each game gets its own isolated setup, and graphics settings are tuned for the Mac it runs on.',
         shot: {
           src: shot('macbox/game'),
-          alt: 'Red Dead Redemption 2 in MacBox: full-window art, the game’s details and one Play button, ready on this Mac.'
+          alt: 'A close-up of Red Dead Redemption 2 in MacBox: where to play it, this Mac or a Mac Studio, above the Play button.'
         }
       },
       {
@@ -555,10 +571,10 @@ export const PAID_APPS: Product[] = [
         lead: 'Run the game on your most powerful Mac and play it on another one on the same network.',
         detail:
           'A private virtual display, hardware HEVC encoding and Wi-Fi that avoids AirDrop interference keep it smooth. Macs on the same Apple ID pair on their own.',
-        shot: {
-          src: shot('macbox/stream'),
-          alt: 'Elden Ring in MacBox, with this Mac and a Mac Studio to play on, next to the streaming settings with a paired Mac Studio.'
-        }
+        shot: themed(
+          'macbox/stream',
+          'Elden Ring in MacBox, with this Mac and a Mac Studio to play on, next to the streaming settings with a paired Mac Studio.'
+        )
       }
     ],
     features: [
@@ -612,10 +628,10 @@ export const PAID_APPS: Product[] = [
       src: shot('macbox/card'),
       alt: 'The MacBox window, with Red Dead Redemption 2 ready to play.'
     },
-    image: {
-      src: shot('macbox/hero'),
-      alt: 'MacBox on a MacBook Pro: a large Play banner for Red Dead Redemption 2 and a row of games on your Macs.'
-    }
+    image: themed(
+      'macbox/hero',
+      'The MacBox window on a Mac desktop: a large Play banner for Red Dead Redemption 2 and a row of games on your Macs.'
+    )
   }
 ]
 

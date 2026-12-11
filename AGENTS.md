@@ -32,9 +32,11 @@ page but the legal ones is a `ds-bento` grid of cards with text sections between
   `npx wrangler deploy` from that folder by hand.
 - `scripts/shots/`: the product pictures. `node scripts/shots/compose.mjs [app]` renders them into
   `src/assets/apps/` from the screenshot library in `scripts/shots/library/<app>/` (the PNGs are
-  gitignored and large; `SHOTS_LIBRARY=<folder>` reads them from elsewhere) on the wallpapers and
-  device frames in the same folder. Shot layouts are in `shots.mjs`. A product page has three
-  pictures: the whole device in the hero and two sections' pictures. The `social` canvas is the
+  gitignored and large; `SHOTS_LIBRARY=<folder>` reads them from elsewhere) on two wallpapers it
+  draws itself (mesh gradients from the colours in `shots.mjs`), with the iPhone frames in `devices/`. Shot layouts are
+  in `shots.mjs`. A product page has three pictures: the screen in the hero, a close-up and a
+  picture on the wallpaper. Pictures on a wallpaper come as `-light` and `-dark` files, shown by
+  theme through `src/components/Picture.astro`. The `social` canvas is the
   link preview (og:image, 1200×630): one per app and `site/social` for every other page.
 
 ## Commands
@@ -58,7 +60,7 @@ A push to `main` runs `pnpm check` and `pnpm build` and deploys to GitHub Pages
 | Icons before nav items and buttons | `@hugocxl/icons`, Stroke, through `src/components/Icon.astro` |
 
 1. Build every block from the `ds-*` classes in `src/layouts/Base.astro` and the existing pages.
-   The site has no CSS of its own; add none.
+   The site has no CSS of its own but the one rule in `Picture.astro`; add none.
 2. Content lives in `src/data/`. Private projects have no link until they are public.
    Internal links end in a slash (`/studio/`), the address GitHub Pages serves.
 3. Sentence case, plain words, one accent phrase, no emoji or symbol characters as icons.
