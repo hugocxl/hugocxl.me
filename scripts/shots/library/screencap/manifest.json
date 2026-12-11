@@ -1,0 +1,282 @@
+{
+  "app": "screencap",
+  "captured": "2026-12-10",
+  "source": "Screencap 1.26.0, dev build of origin/main (3d08848), sample recordings rendered from the public hugocxl.com pages",
+  "files": [
+    {
+      "file": "macos/editor-main.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The editor on a website walkthrough: frame sidebar with gradient backgrounds, preview with a caption, timeline with four zooms, the timeline list in the inspector.",
+      "bytes": 1904169
+    },
+    {
+      "file": "macos/editor-main-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "The editor on a website walkthrough: frame sidebar with gradient backgrounds, preview with a caption, timeline with four zooms, the timeline list in the inspector. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 1963166
+    },
+    {
+      "file": "macos/editor-zoomed.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The editor with the playhead inside a zoom: the preview zoomed on the page headline, with a caption.",
+      "bytes": 1176319
+    },
+    {
+      "file": "macos/editor-zoomed-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "The editor with the playhead inside a zoom: the preview zoomed on the page headline, with a caption. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 1256857
+    },
+    {
+      "file": "macos/editor-mockup-macbook.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The recording inside a MacBook Air device frame, with the layout inspector.",
+      "bytes": 2322502
+    },
+    {
+      "file": "macos/editor-mockup-macbook-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "editor",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "The recording inside a MacBook Air device frame, with the layout inspector. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 2364814
+    },
+    {
+      "file": "macos/sidebar-cursor.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "sidebar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Cursor tab: custom cursors, size and click effects.",
+      "bytes": 1738441
+    },
+    {
+      "file": "macos/sidebar-zoom.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "sidebar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Zoom tab: default scale, easing and follow cursor.",
+      "bytes": 1715989
+    },
+    {
+      "file": "macos/sidebar-audio.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "sidebar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Audio tab: cleanup and auto trim, on a recording without audio.",
+      "bytes": 1736646
+    },
+    {
+      "file": "macos/sidebar-captions.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "sidebar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Captions tab: caption looks, typography, placement and background.",
+      "bytes": 1766684
+    },
+    {
+      "file": "macos/sidebar-animations.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "sidebar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Animations tab: camera tracking, cursor smoothing and motion blur.",
+      "bytes": 1776154
+    },
+    {
+      "file": "macos/inspector-zoom.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "inspector",
+      "theme": "dark",
+      "kind": "window",
+      "description": "A zoom selected: scale, follow cursor, easing curve and transitions.",
+      "bytes": 1945471
+    },
+    {
+      "file": "macos/inspector-video.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "inspector",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The video clip selected: speed.",
+      "bytes": 1870303
+    },
+    {
+      "file": "macos/inspector-layout.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "inspector",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The layout selected: layout preset, device frame, border, corners and shadow.",
+      "bytes": 1942547
+    },
+    {
+      "file": "macos/picker-device-frames.png",
+      "width": 2880,
+      "height": 1900,
+      "platform": "macos",
+      "section": "inspector",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The device frame picker open over the editor (the popover rises above the window, so this capture is 2880x1900).",
+      "bytes": 1791656
+    },
+    {
+      "file": "macos/sheet-export.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "export",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The export sheet: format, frame rate, output size and quality.",
+      "bytes": 1430494
+    },
+    {
+      "file": "macos/sheet-presets.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "presets",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The presets popover, empty.",
+      "bytes": 2331398
+    },
+    {
+      "file": "macos/window-crop.png",
+      "width": 2080,
+      "height": 1440,
+      "platform": "macos",
+      "section": "crop",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The crop window with its handles on the recording.",
+      "bytes": 732443
+    },
+    {
+      "file": "macos/home-projects.png",
+      "width": 1600,
+      "height": 1054,
+      "platform": "macos",
+      "section": "home",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The home window with recent recordings.",
+      "bytes": 144809
+    },
+    {
+      "file": "macos/home-projects-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "home",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "The home window with recent recordings. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 284769
+    },
+    {
+      "file": "macos/onboarding-welcome.png",
+      "width": 1280,
+      "height": 1184,
+      "platform": "macos",
+      "section": "onboarding",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Onboarding, first step.",
+      "bytes": 88178
+    },
+    {
+      "file": "macos/onboarding-permissions.png",
+      "width": 1280,
+      "height": 1184,
+      "platform": "macos",
+      "section": "onboarding",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Onboarding, permissions step, nothing granted.",
+      "bytes": 70197
+    },
+    {
+      "file": "macos/subscription-gate.png",
+      "width": 1040,
+      "height": 1464,
+      "platform": "macos",
+      "section": "subscription",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The subscription window shown without an active subscription.",
+      "bytes": 151292
+    },
+    {
+      "file": "macos/settings-general.png",
+      "width": 1000,
+      "height": 762,
+      "platform": "macos",
+      "section": "settings",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Settings, General.",
+      "bytes": 110745
+    },
+    {
+      "file": "macos/settings-shortcuts.png",
+      "width": 1000,
+      "height": 896,
+      "platform": "macos",
+      "section": "settings",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Settings, Shortcuts. Input Monitoring reads Not Allowed because this is a fresh dev build.",
+      "bytes": 121073
+    }
+  ]
+}

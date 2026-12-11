@@ -158,3 +158,6 @@ public/sounds/
 
 # Raw app captures for scripts/shots (large, regenerated)
 scripts/shots/raw/
+
+# App screenshot library: the images stay out of Git for now, the manifests are tracked
+scripts/shots/library/**/*.png

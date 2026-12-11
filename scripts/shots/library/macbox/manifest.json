@@ -1,0 +1,260 @@
+{
+  "app": "macbox",
+  "captured": "2026-12-10",
+  "source": "MacBox 0.25.0, release build of origin/main (0b11f40) in a bundle of its own without the engine, a fake Steam library (account Alex), artwork from Steam's public CDN",
+  "files": [
+    {
+      "file": "macos/home.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "home",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Home with a fake Steam library: Red Dead Redemption 2 to jump back in, then games on your Macs (a Mac-native game, a download in progress, a ready Windows game).",
+      "bytes": 4925748
+    },
+    {
+      "file": "macos/home-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "home",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "Home with a fake Steam library: Red Dead Redemption 2 to jump back in, then games on your Macs (a Mac-native game, a download in progress, a ready Windows game). On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 5024049
+    },
+    {
+      "file": "macos/home-rows.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "home",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Home scrolled to the rows of games on your Macs.",
+      "bytes": 4863401
+    },
+    {
+      "file": "macos/library-all.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "library",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Library, all 220 games, with the filter pills and sort menu.",
+      "bytes": 4279495
+    },
+    {
+      "file": "macos/library-all-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "library",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "Library, all 220 games, with the filter pills and sort menu. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 4341426
+    },
+    {
+      "file": "macos/library-installed.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "library",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Library filtered to installed games.",
+      "bytes": 4143478
+    },
+    {
+      "file": "macos/library-steam.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "library",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Library filtered to the Steam library.",
+      "bytes": 4088305
+    },
+    {
+      "file": "macos/library-mac-native.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "library",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Library filtered to Mac-native games.",
+      "bytes": 4515935
+    },
+    {
+      "file": "macos/search.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "search",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Search tab before typing.",
+      "bytes": 4467119
+    },
+    {
+      "file": "macos/game-eldenring.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Elden Ring's page: artwork, where to play (this Mac, or a Mac Studio that is asleep) and Play.",
+      "bytes": 3907307
+    },
+    {
+      "file": "macos/game-eldenring-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "Elden Ring's page: artwork, where to play (this Mac, or a Mac Studio that is asleep) and Play. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 4055792
+    },
+    {
+      "file": "macos/game-eldenring-info.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Elden Ring's page scrolled to its stats row.",
+      "bytes": 2085362
+    },
+    {
+      "file": "macos/game-eldenring-media.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Elden Ring's page scrolled to trailers and screenshots.",
+      "bytes": 2454646
+    },
+    {
+      "file": "macos/game-eldenring-details.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Elden Ring's page scrolled to about, achievements, features and news.",
+      "bytes": 1355519
+    },
+    {
+      "file": "macos/game-cyberpunk.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Cyberpunk 2077's page, a Mac-native game.",
+      "bytes": 4854914
+    },
+    {
+      "file": "macos/game-cyberpunk-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "desktop",
+      "description": "Cyberpunk 2077's page, a Mac-native game. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 5201003
+    },
+    {
+      "file": "macos/game-wukong-downloading.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Black Myth: Wukong's page while it downloads, with progress.",
+      "bytes": 3203581
+    },
+    {
+      "file": "macos/game-rdr2.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "game",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Red Dead Redemption 2's page.",
+      "bytes": 4484644
+    },
+    {
+      "file": "macos/sheet-graphics.png",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macos",
+      "section": "graphics",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The graphics settings sheet for a game: quality and how to show the game.",
+      "bytes": 1329536
+    },
+    {
+      "file": "macos/settings-streaming.png",
+      "width": 1280,
+      "height": 1216,
+      "platform": "macos",
+      "section": "settings",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Settings, Streaming: hosting off, quality and a paired Mac Studio.",
+      "bytes": 132354
+    },
+    {
+      "file": "macos/settings-help.png",
+      "width": 1280,
+      "height": 1216,
+      "platform": "macos",
+      "section": "settings",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Settings, Help. It names this computer's model (Mac mini M2 Pro) and the fake Steam account.",
+      "bytes": 146263
+    },
+    {
+      "file": "macos/settings-whats-new.png",
+      "width": 1280,
+      "height": 1216,
+      "platform": "macos",
+      "section": "settings",
+      "theme": "dark",
+      "kind": "window",
+      "description": "Settings, What's New.",
+      "bytes": 167221
+    },
+    {
+      "file": "macos/subscription-gate.png",
+      "width": 1040,
+      "height": 1464,
+      "platform": "macos",
+      "section": "subscription",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The subscription window shown without an active subscription.",
+      "bytes": 129064
+    }
+  ]
+}

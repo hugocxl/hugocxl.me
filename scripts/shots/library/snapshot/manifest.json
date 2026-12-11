@@ -1,0 +1,62 @@
+{
+  "app": "snapshot",
+  "captured": "2026-12-10",
+  "source": "Snapshot, dev build of origin/main (a861846) launched with --setup-preview, so no shortcut tap and no permission request",
+  "files": [
+    {
+      "file": "macos/setup-permissions.png",
+      "width": 1040,
+      "height": 1224,
+      "platform": "macos",
+      "section": "setup",
+      "theme": "light",
+      "kind": "window",
+      "description": "The setup window: the two permissions and the shortcut, nothing granted.",
+      "bytes": 121573
+    },
+    {
+      "file": "macos/setup-permissions-desktop.png",
+      "width": 2940,
+      "height": 1912,
+      "platform": "macos",
+      "section": "setup",
+      "theme": "light",
+      "kind": "desktop",
+      "description": "The setup window: the two permissions and the shortcut, nothing granted. On a plain desktop at the 13-inch MacBook Air screen size, with the window shadow.",
+      "bytes": 268049
+    },
+    {
+      "file": "macos/menubar-menu.png",
+      "width": 836,
+      "height": 544,
+      "platform": "macos",
+      "section": "menubar",
+      "theme": "light",
+      "kind": "window",
+      "description": "The menu bar menu on a dev build without permissions. Translucent, captured without a backdrop.",
+      "bytes": 36598
+    },
+    {
+      "file": "macos/setup-permissions-dark.png",
+      "width": 1040,
+      "height": 1224,
+      "platform": "macos",
+      "section": "setup",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The setup window in dark mode.",
+      "bytes": 121979
+    },
+    {
+      "file": "macos/menubar-menu-dark.png",
+      "width": 836,
+      "height": 544,
+      "platform": "macos",
+      "section": "menubar",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The menu bar menu in dark mode.",
+      "bytes": 40396
+    }
+  ]
+}
