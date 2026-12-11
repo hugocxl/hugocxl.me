@@ -4,6 +4,7 @@
 //   square  the same, for a narrower tile, and the iPhone's   1000x1000
 //   wide    a section's picture beside its words               840x672
 //   card    the home page tile (5:4)                          1000x800
+//   strip   a picture under the words of a half tile (3:2)     900x600
 //   social  the link preview (og:image), at 1x                1200x630
 // A product page has three pictures. The hero is the screen itself: the app's window on the
 // wallpaper, running off the right edge, with a Dock; an app with an iPhone version gets a second
@@ -16,6 +17,7 @@
 // Layers: 'window' (a Mac window, x, y, width), 'iphone', 'dock' and 'tilt' (a close-up in
 // perspective). Captures come from the screenshot library, scripts/shots/library/<app>/, named
 // here from that folder ('macos/editor-main.png'); a shot marked `raw` reads scripts/shots/raw/<app>/.
+// A layer of a picture with more than one app names its own (`app: 'filmatte'`).
 // A 'words' layer is the site's own link preview: a line in ink and a line in muted, no capture.
 
 export const CANVAS = {
@@ -23,6 +25,7 @@ export const CANVAS = {
   square: [1000, 1000],
   wide: [840, 672],
   card: [1000, 800],
+  strip: [900, 600],
   social: [1200, 630]
 }
 
@@ -97,12 +100,61 @@ function closeUp(name, src, focus, more = {}) {
   }
 }
 
+/** The studio's apps, as the Dock shows them: icon files in src/assets/icons/. */
+const STUDIO = ['superroutine.png', 'filmatte.png', 'screencap.png', 'macbox.png', 'tab.png', 'snapshot.png']
+
 export const SHOTS = [
   // The site's own link preview, in the home page's words.
   {
     name: 'site/social', app: 'site', canvas: 'social',
     layers: [{ type: 'words', ink: 'Hugo Corta.', muted: 'Product engineer and CTO at Vitruve.', mark: 'hugocxl.com' }]
   },
+
+  // The home page and the studio show the studio's apps together: two windows on one desktop,
+  // with every app in the Dock. Their left edges sit inside the narrowest cut of the hero's tile.
+  ...themed('site/desk', theme => ({
+    canvas: 'screen', wall: { theme },
+    layers: [
+      { type: 'window', app: 'filmatte', src: 'macos/editor-main.png', size: WINDOW, x: 372, y: 118, width: 1040, radius: RADIUS },
+      { type: 'window', app: 'superroutine', src: `macos/plan-week${theme === 'dark' ? '-dark' : ''}.png`, size: WINDOW, x: 262, y: 420, width: 720, radius: RADIUS },
+      { type: 'dock', icons: STUDIO, x: 650, y: 984 }
+    ]
+  })),
+  ...themed('studio/hero', theme => ({
+    canvas: 'square', wall: { theme, region: [0, 0.75] },
+    layers: [
+      { type: 'window', app: 'screencap', src: 'macos/editor-mockup-macbook.png', size: WINDOW, x: 318, y: 124, width: 1040, radius: RADIUS },
+      { type: 'window', app: 'tab', src: `macos/workspace-storefront${theme === 'dark' ? '-dark' : ''}.png`, size: WINDOW, x: 226, y: 448, width: 620, radius: RADIUS },
+      { type: 'dock', icons: STUDIO, x: 500, y: 984, size: 46 }
+    ]
+  })),
+  ...themed('studio/phone', theme => ({
+    canvas: 'square', wall: { theme, region: [0.7, 1] },
+    layers: [{ type: 'iphone', app: 'superroutine', src: 'ios/review-panel.png', x: 369, y: 236, width: 262, color: theme === 'light' ? 'silver' : 'deep-blue' }]
+  })),
+  // One picture per app beside its words on the studio page: wallpaper and close-up in turn.
+  ...themed('studio/superroutine', theme => ({
+    canvas: 'wide', wall: { theme },
+    layers: [
+      { type: 'iphone', app: 'superroutine', src: 'ios/plan-panel.png', x: 104, y: 84, width: 304, color: 'silver' },
+      { type: 'iphone', app: 'superroutine', src: 'ios/review-panel.png', x: 432, y: 132, width: 304 }
+    ]
+  })),
+  { ...closeUp('studio/filmatte', 'macos/editor-main.png', [0.3, 0.74]), app: 'filmatte' },
+  ...['screencap', 'macbox'].flatMap(name =>
+    themed(`studio/${name}`, theme => ({
+      canvas: 'strip', wall: { theme },
+      // The window runs off the right and bottom edges of its tile.
+      layers: [{ type: 'window', app: name, src: name === 'macbox' ? 'macos/library-all.png' : 'macos/editor-zoomed.png', size: WINDOW, x: 84, y: 76, width: 1000, radius: RADIUS }]
+    }))
+  ),
+  ...themed('studio/tab', theme => ({
+    canvas: 'wide', wall: { theme },
+    layers: [
+      { type: 'window', app: 'tab', src: `macos/workspace-storefront${theme === 'dark' ? '-dark' : ''}.png`, size: WINDOW, x: 44, y: 92, width: 700, radius: RADIUS },
+      { type: 'iphone', app: 'tab', src: 'ios/tabs-list.png', x: 556, y: 250, width: 236, color: theme === 'light' ? 'silver' : 'deep-blue' }
+    ]
+  })),
 
   // Superroutine: the Mac app on the desktop, and the iPhone app on the tile beside it.
   ...screen('superroutine/hero', { light: 'macos/plan-week.png', dark: 'macos/plan-week-dark.png' }, { canvas: 'square', left: 245, region: [0, 0.75] }),

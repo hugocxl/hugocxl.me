@@ -1,10 +1,14 @@
 ---
-// The studio: all my engineering work outside Vitruve. The paid apps (in the subscription, whose
-// details live on /studio/subscription), then open source: the free apps and the libraries and
+// The studio: all my engineering work outside Vitruve. The opening card sits beside the screen:
+// two of the apps on one desktop, every app in the Dock, and the iPhone on the next tile. Then the
+// paid apps (in the subscription, whose details live on /studio/subscription), each with one
+// picture: the first two beside their words, sides and treatment in turn, the rest over a picture
+// that bleeds to the foot of their tile. Then open source: the free apps and the libraries and
 // misc behind them, in the same order as the GitHub profile README (hugocxl/hugocxl).
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
-import { PAID_APPS, productUrl } from '../data/products'
+import Picture from '../components/Picture.astro'
+import { PAID_APPS, productUrl, themed } from '../data/products'
 import { LIBRARIES, OPEN_APPS } from '../data/projects'
 import { INCLUDED_APPS_TEXT, PLANS } from '../data/subscription'
 import Base from '../layouts/Base.astro'
@@ -12,6 +16,18 @@ import { breadcrumbLd, ORIGIN, personRef } from '../lib/seo'
 
 /** The platform label up to its first detail, e.g. "macOS 15 or later". */
 const device = (platform: string) => platform.split(' · ')[0]
+
+const desk = themed(
+  'studio/hero',
+  'A Mac desktop with two of my apps open, ScreenCap behind and Tab in front, and all six apps in the Dock.'
+)
+const phone = themed('studio/phone', 'SuperRoutine on an iPhone: the week’s completion and insights.')
+// The hero pictures fill the tile's height and are cut at the sides: wider than the tile itself.
+const screen = '(min-width: 56rem) 60vw, 100vw'
+const beside = '(min-width: 56rem) 60vw, 100vw'
+const under = '(min-width: 56rem) 50vw, 100vw'
+/** Apps that get a row of their own, the words beside the picture; the others share a row. */
+const ROWS = 2
 ---
 
 <Base
@@ -46,7 +62,7 @@ const device = (platform: string) => platform.split(' · ')[0]
       location.replace(`/studio/subscription/${location.search}${location.hash}`)
   </script>
   <div class="ds-bento">
-    <section class="ds-tile" data-kind="hero" data-span="12">
+    <section class="ds-tile" data-kind="hero" data-span="4">
       <span class="ds-label">Studio</span>
       <h1>My studio. <span class="ds-muted">Everything I build outside Vitruve.</span></h1>
       <p>
@@ -59,6 +75,12 @@ const device = (platform: string) => platform.split(' · ')[0]
         >
       </p>
     </section>
+    <div class="ds-tile" data-span="5">
+      <Picture shot={desk} widths={[1000, 1600, 2000]} sizes={screen} eager />
+    </div>
+    <div class="ds-tile" data-span="3">
+      <Picture shot={phone} widths={[800, 1400, 2000]} sizes={screen} eager />
+    </div>
 
     <section class="ds-section" id="apps">
       <h2>Apps</h2>
@@ -70,26 +92,46 @@ const device = (platform: string) => platform.split(' · ')[0]
     </section>
 
     {
-      PAID_APPS.map(app => (
-        <a class="ds-tile" data-span="3" href={productUrl(app)}>
-          {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
-          <h2>{app.name}</h2>
-          <p>{app.summary}</p>
-          <p class="ds-footnote">
-            {device(app.platform)}
-            {app.status && ` · ${app.status.replace(/\.$/, '')}`}
-          </p>
-        </a>
-      ))
+      PAID_APPS.map((app, index) => {
+        const words = (
+          <>
+            {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
+            <h2>{app.name}</h2>
+            <p>{app.summary}</p>
+            <p class="ds-footnote">
+              {device(app.platform)}
+              {app.status && ` · ${app.status.replace(/\.$/, '')}`}
+            </p>
+          </>
+        )
+        if (index >= ROWS)
+          return (
+            <a class="ds-tile" href={productUrl(app)}>
+              {words}
+              <Picture shot={app.studio} widths={[800, 1400, 1800]} sizes={under} />
+            </a>
+          )
+        const text = (
+          <a class="ds-tile" data-span="5" href={productUrl(app)}>
+            {words}
+          </a>
+        )
+        const picture = (
+          <div class="ds-tile" data-span="7">
+            <Picture shot={app.studio} widths={[800, 1400, 1680]} sizes={beside} />
+          </div>
+        )
+        return index % 2 ? [picture, text] : [text, picture]
+      })
     }
 
     <a class="ds-tile" data-span="12" data-tone="meadow" data-layout="split" href="/studio/subscription/">
       <div>
         <span class="ds-label">Subscription</span>
-        <h2>Every app, one subscription.</h2>
+        <h2>Apps made with care, for {PLANS.monthly.price} {PLANS.monthly.per}.</h2>
         <p>
-          {PLANS.monthly.price} {PLANS.monthly.per} or {PLANS.yearly.price} {PLANS.yearly.per}, and every app I
-          ship next. Sign in with Apple, and manage billing and downloads in one place.
+          Nearly ten years of making products, put into the few apps I use every day. One subscription
+          covers all of them, and every one I ship next.
         </p>
         <p class="ds-actions"><span class="ds-more">See the subscription<Icon name="arrow-right" /></span></p>
       </div>
@@ -122,18 +164,44 @@ const device = (platform: string) => platform.split(' · ')[0]
     {
       OPEN_APPS.map(app => {
         const Tag = app.href ? 'a' : 'section'
+        const more = app.href && (
+          <p class="ds-actions">
+            <span class="ds-more">
+              See {app.name}
+              <Icon name="arrow-up-right" />
+            </span>
+          </p>
+        )
+        if (app.shot)
+          return (
+            <>
+              <Tag class="ds-tile" data-span="5" href={app.href}>
+                {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
+                <h2>{app.name}</h2>
+                <p>{app.goal}</p>
+                {more}
+              </Tag>
+              <div class="ds-tile" data-span="7">
+                <Picture shot={app.shot} widths={[800, 1400, 1680]} sizes={beside} />
+              </div>
+            </>
+          )
         return (
-          <Tag class="ds-tile" data-span="6" href={app.href}>
-            {app.icon && <Image src={app.icon} alt="" width={200} height={200} />}
-            <h2>{app.name}</h2>
-            <p>{app.goal}</p>
-            {app.href && (
-              <p class="ds-actions">
-                <span class="ds-more">
-                  See {app.name}
-                  <Icon name="arrow-up-right" />
-                </span>
-              </p>
+          <Tag class="ds-tile" data-span="12" data-layout={app.points && 'split'} href={app.href}>
+            <div>
+              <h2>{app.name}</h2>
+              <p>{app.points ? app.description : app.goal}</p>
+              {more}
+            </div>
+            {app.points && (
+              <ul class="ds-points">
+                {app.points.map(point => (
+                  <li>
+                    <h3>{point.title}</h3>
+                    <p>{point.text}</p>
+                  </li>
+                ))}
+              </ul>
             )}
           </Tag>
         )

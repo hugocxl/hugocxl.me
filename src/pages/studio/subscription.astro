@@ -22,8 +22,8 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
 ---
 
 <Base
-  title={`Subscription · Every app by Hugo Corta for ${PLANS.monthly.price} ${PLANS.monthly.per}`}
-  description={`My personal software stack: every app I build for my own work, ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
+  title={`Subscription · Apps made with care, for ${PLANS.monthly.price} ${PLANS.monthly.per}`}
+  description={`Nearly ten years of making products, put into the few apps I use every day. One subscription covers all of them: ${PLANS.monthly.price} ${PLANS.monthly.per} or ${PLANS.yearly.price} ${PLANS.yearly.per}.`}
   structured={[
     faqLd(QUESTIONS.map(item => ({ question: item.q, answer: item.a }))),
     breadcrumbLd([
@@ -35,10 +35,10 @@ const yearlyPerMonth = euros(amount(PLANS.yearly.price) / 12)
 >
   <div class="ds-bento">
     <section class="ds-tile" data-kind="hero" data-span="12" data-tone="aurora">
-      <h1>Every app I make. <span class="ds-muted">For {PLANS.monthly.price} {PLANS.monthly.per}.</span></h1>
+      <h1>Apps made with care. <span class="ds-muted">For {PLANS.monthly.price} {PLANS.monthly.per}.</span></h1>
       <p>
-        The software I use for my own work every day, built with almost a decade of making products
-        behind it. One subscription gets you all of it, and every app I ship next.
+        Nearly ten years of making products, put into the few apps I use every day. One subscription
+        covers all of them, and every one I ship next.
       </p>
       <p class="ds-actions">
         <a class="ds-button" href="#access"><Icon name="key" />Get every app</a><a

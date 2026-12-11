@@ -9,6 +9,7 @@ import { VersionHistoryVector } from '@hugocxl/vectors/js/version-history'
 import type { ImageMetadata } from 'astro'
 import snapshotIcon from '../assets/icons/snapshot.png'
 import tabIcon from '../assets/icons/tab.png'
+import { type Shot, themed } from './products'
 
 export interface Project {
   name: string
@@ -22,6 +23,10 @@ export interface Project {
   icon?: ImageMetadata
   /** Libraries: an isometric line illustration from @hugocxl/vectors, as SVG markup. */
   vector?: string
+  /** Apps: a picture beside the words on the studio page. */
+  shot?: Shot
+  /** Apps with no picture: the goal in three short claims, beside the description. */
+  points?: { title: string; text: string }[]
 }
 
 /** Things I run beyond software. Kept to one line: no details here. */
@@ -46,7 +51,11 @@ export const OPEN_APPS: Project[] = [
     icon: tabIcon,
     description:
       'A native terminal multiplexer and agent development environment for the Mac.',
-    goal: 'Terminals, coding agents, simulators and browsers side by side in one native Mac window. A background server keeps them running when the app closes, and the same tabs follow you to the iPhone and iPad.'
+    goal: 'Terminals, coding agents, simulators and browsers side by side in one native Mac window. A background server keeps them running when the app closes, and the same tabs follow you to the iPhone and iPad.',
+    shot: themed(
+      'studio/tab',
+      'The Tab window on a Mac desktop, with a coding agent and two terminals side by side, and the same tabs on an iPhone in front of it.'
+    )
   },
   {
     name: 'Snapshot',
@@ -54,7 +63,18 @@ export const OPEN_APPS: Project[] = [
     icon: snapshotIcon,
     description:
       'Capture your Mac’s screen with both Command keys and paste the file path into your tools.',
-    goal: 'Press both Command keys to capture the screen under the pointer and put its file path on the clipboard. Made to hand a screenshot to a terminal or a coding agent in one gesture, with no account and no uploads.'
+    goal: 'Press both Command keys to capture the screen under the pointer and put its file path on the clipboard. Made to hand a screenshot to a terminal or a coding agent in one gesture, with no account and no uploads.',
+    points: [
+      {
+        title: 'Both Command keys',
+        text: 'Press them together to capture the screen under the pointer.'
+      },
+      {
+        title: 'The path on the clipboard',
+        text: 'Paste it into a terminal or a coding agent, in one gesture.'
+      },
+      { title: 'Nothing to sign up for', text: 'No account and no uploads.' }
+    ]
   }
 ]
 

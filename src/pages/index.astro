@@ -1,14 +1,20 @@
 ---
-// The landing page, words only: the one line about me, then its three parts (Vitruve, the studio,
-// Madrid Tech Valley) and how to reach me. Pictures live on the other pages; everything else
-// about me lives on /about, and the apps and open source on /studio.
+// The landing page: the one line about me beside one picture, the studio's apps on a desktop, then
+// its three parts in words (Vitruve, the studio, Madrid Tech Valley) and how to reach me.
+// Everything else about me lives on /about, and the apps and open source on /studio.
 import Icon from '../components/Icon.astro'
+import Picture from '../components/Picture.astro'
+import { themed } from '../data/products'
 import { CONTACT } from '../data/profile'
 import { MADRID_TECH_VALLEY } from '../data/projects'
 import Base from '../layouts/Base.astro'
 import { personLd, websiteLd } from '../lib/seo'
 
 const email = CONTACT.find(item => item.label === 'Email')
+const desk = themed(
+  'site/desk',
+  'A Mac desktop with two of my apps open, Filmatte behind and SuperRoutine in front, and all six apps in the Dock.'
+)
 ---
 
 <Base
@@ -18,7 +24,7 @@ const email = CONTACT.find(item => item.label === 'Email')
   tiles
 >
   <div class="ds-bento">
-    <section class="ds-tile" data-kind="hero" data-span="12">
+    <section class="ds-tile" data-kind="hero" data-span="5">
       <h1>Hugo Corta. <span class="ds-muted">Product engineer and CTO at Vitruve.</span></h1>
       <p>
         I also run a personal software studio and lead Madrid Tech Valley, the community in Madrid for
@@ -28,6 +34,9 @@ const email = CONTACT.find(item => item.label === 'Email')
         <a class="ds-button" href="/studio/">See my studio</a><a class="ds-more" href="/about/">About me</a>
       </p>
     </section>
+    <div class="ds-tile" data-span="7">
+      <Picture shot={desk} widths={[1000, 1600, 2200, 2600]} sizes="(min-width: 56rem) 78vw, 130vw" eager />
+    </div>
 
     <section class="ds-section" aria-label="What I do">
       <p>

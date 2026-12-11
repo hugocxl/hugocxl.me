@@ -5,11 +5,12 @@ page but the legal ones is a `ds-bento` grid of cards with text sections between
 
 ## Layout
 
-- `src/pages/index.astro`: the home page, words only: my one line and its three parts (Vitruve,
-  the studio, Madrid Tech Valley).
+- `src/pages/index.astro`: the home page: my one line beside one picture (the studio's apps on a
+  desktop), then its three parts in words (Vitruve, the studio, Madrid Tech Valley).
 - `src/pages/about.astro`: about me, with experience and the gear photos.
 - `src/pages/studio.astro` (`/studio`): the studio, all my engineering work outside Vitruve: the
-  paid apps, then open source (free apps, and libraries in the same order as the GitHub profile
+  screen in the hero, the paid apps with one picture each (`studio` in `products.ts`), then open
+  source (free apps, and libraries in the same order as the GitHub profile
   README, hugocxl/hugocxl). `/open-source` is a `Moved` page to `/studio#open-source`.
 - `src/pages/studio/subscription.astro` (`/studio/subscription`): sign-in, billing and downloads
   for the hugocxl.com subscription. It talks to api.hugocxl.com (hugocxl/api.hugocxl.com).
@@ -36,7 +37,8 @@ page but the legal ones is a `ds-bento` grid of cards with text sections between
   draws itself (mesh gradients from the colours in `shots.mjs`), with the iPhone frames in `devices/`. Shot layouts are
   in `shots.mjs`. A product page has three pictures: the screen in the hero, a close-up and a
   picture on the wallpaper. Pictures on a wallpaper come as `-light` and `-dark` files, shown by
-  theme through `src/components/Picture.astro`. The `social` canvas is the
+  theme through `src/components/Picture.astro`. The home page's picture is `site/desk` and the
+  studio's are `studio/*`: they show several apps, so their layers name their own `app`. The `social` canvas is the
   link preview (og:image, 1200×630): one per app and `site/social` for every other page.
 
 ## Commands

@@ -13,7 +13,7 @@ const SHOTS = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 )
 
-function shot(name: string): ImageMetadata {
+export function shot(name: string): ImageMetadata {
   const image =
     SHOTS[`../assets/apps/${name}.jpg`] ?? SHOTS[`../assets/apps/${name}.png`]
   if (!image)
@@ -34,7 +34,7 @@ export interface Shot {
 }
 
 /** A picture composed once per theme: `<name>-light` and `<name>-dark`. */
-function themed(name: string, alt: string): Shot {
+export function themed(name: string, alt: string): Shot {
   return { src: shot(`${name}-light`), dark: shot(`${name}-dark`), alt }
 }
 
@@ -90,6 +90,8 @@ export interface Product {
   image?: Shot
   /** The iPhone app, on the tile after `image`, on the same wallpaper. */
   phone?: Shot
+  /** The picture beside the app's words on the studio page. */
+  studio: Shot
   /** The link preview (og:image), 1200×630. */
   social: Shot
   /** The 5:4 tile on the home page; falls back to `image`. */
@@ -254,6 +256,10 @@ export const PAID_APPS: Product[] = [
     platform: 'iPhone · iOS 26',
     status: 'Coming to the App Store.',
     appStore: true,
+    studio: themed(
+      'studio/superroutine',
+      'SuperRoutine on two iPhones: the plan with goals and the week’s load, and the week’s completion.'
+    ),
     social: {
       src: shot('superroutine/social'),
       alt: 'SuperRoutine on three iPhones: the week’s completion, today’s day score with the week’s habits, and goals with the week’s load.'
@@ -380,6 +386,10 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'Mac · macOS 27 · Apple silicon',
+    studio: {
+      src: shot('studio/filmatte'),
+      alt: 'A close-up of the Filmatte timeline: graphics, captions, an effects track and video clips under the playhead.'
+    },
     social: {
       src: shot('filmatte/social'),
       alt: 'The Filmatte window, editing a coast road film.'
@@ -498,6 +508,10 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'Mac · macOS 26 · Apple silicon',
+    studio: themed(
+      'studio/screencap',
+      'The ScreenCap editor: the canvas and background settings beside a zoomed recording.'
+    ),
     social: {
       src: shot('screencap/social'),
       alt: 'The ScreenCap editor window, with a website recording on a gradient.'
@@ -620,6 +634,10 @@ export const PAID_APPS: Product[] = [
       }
     ],
     platform: 'Mac · Apple silicon',
+    studio: themed(
+      'studio/macbox',
+      'The MacBox library: a grid of games, each ready to play or downloading.'
+    ),
     social: {
       src: shot('macbox/social'),
       alt: 'The MacBox window, with Red Dead Redemption 2 ready to play.'

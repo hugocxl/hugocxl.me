@@ -42,10 +42,11 @@ function file(...parts) {
   if (!existsSync(path)) throw new Error(`Missing ${parts.join('/')}`)
   return url(path)
 }
-function capture(shot, src) {
-  if (shot.raw) return file('raw', shot.app, src)
-  const path = join(LIBRARY, shot.app, src)
-  if (!existsSync(path)) throw new Error(`Missing library/${shot.app}/${src}`)
+/** A layer names its own `app` when the picture shows more than one. */
+function capture(shot, { src, app = shot.app }) {
+  if (shot.raw) return file('raw', app, src)
+  const path = join(LIBRARY, app, src)
+  if (!existsSync(path)) throw new Error(`Missing library/${app}/${src}`)
   return url(path)
 }
 
@@ -83,22 +84,23 @@ function iphone({ src, x, y, width, color = 'deep-blue' }) {
 
 /**
  * A Dock, centred on x with its bottom edge at y: a glass bar of plain tiles with the app's own
- * icon among them. The tiles are neutral shapes, nobody's icons.
+ * icon among them, or the studio's apps (`icons`) in a row. The tiles are neutral shapes, nobody's
+ * icons.
  */
-function dock({ icon, x, y, size = 52, theme }) {
+function dock({ icon, icons = [icon], x, y, size = 52, theme }) {
   const pad = size * 0.16
+  const grid = '<path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7zM13 13h4v4h-4z"/>'
+  // One app sits between two plain tiles; a row of apps needs only the first and the Trash.
   const glyphs = [
     '<circle cx="12" cy="12" r="6.5"/>',
-    '<path d="M6 8h12M6 12h12M6 16h8"/>',
-    null,
-    '<path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7zM13 13h4v4h-4z"/>',
+    ...(icons.length > 1 ? icons : ['<path d="M6 8h12M6 12h12M6 16h8"/>', icons[0], grid]),
     '|',
     '<path d="M8 8h8l-.8 10H8.8zM7 8h10M10.5 6h3"/>'
   ]
   const tiles = glyphs.map(glyph => {
     if (glyph === '|') return `<i class="rule" style="height:${size * 0.9}px;margin:0 ${pad * 0.4}px"></i>`
-    if (glyph === null)
-      return `<span class="app" style="width:${size}px;height:${size}px"><img src="${url(join(root, 'src/assets/icons', icon))}"></span>`
+    if (glyph.endsWith('.png'))
+      return `<span class="app" style="width:${size}px;height:${size}px"><img src="${url(join(root, 'src/assets/icons', glyph))}"></span>`
     return `<span class="tile" style="width:${size}px;height:${size}px;border-radius:${size * 0.23}px"><svg viewBox="0 0 24 24">${glyph}</svg></span>`
   })
   return `<div class="dock ${theme}" style="left:${x}px;top:${y}px;gap:${pad}px;padding:${pad}px;border-radius:${size * 0.42}px">${tiles.join('')}</div>`
@@ -158,7 +160,7 @@ function page(shot) {
   const body = shot.layers.map(layer => {
     if (layer.type === 'words') return words(layer)
     if (layer.type === 'dock') return dock({ ...layer, theme: shot.wall?.theme })
-    const src = capture(shot, layer.src)
+    const src = capture(shot, layer)
     if (layer.type === 'window') return window({ ...layer, src })
     if (layer.type === 'iphone') return iphone({ ...layer, src })
     if (layer.type === 'tilt') return tilt({ ...layer, src, canvas: [w, h] })
