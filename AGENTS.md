@@ -31,10 +31,11 @@ page but the legal ones is a `ds-bento` grid of cards with text sections between
   leaves `hugocxl.com/<app>/` out. No workflow deploys it: after a change, run
   `npx wrangler deploy` from that folder by hand.
 - `scripts/shots/`: the product pictures. `node scripts/shots/compose.mjs [app]` renders them into
-  `src/assets/apps/` from raw captures in `scripts/shots/raw/<app>/` (gitignored, large, made
-  again when needed) on the wallpapers and device frames in the same folder. Shot layouts are in
-  `shots.mjs`. The `social` canvas is the link preview (og:image, 1200×630): one per app and
-  `site/social` for every other page.
+  `src/assets/apps/` from the screenshot library in `scripts/shots/library/<app>/` (the PNGs are
+  gitignored and large; `SHOTS_LIBRARY=<folder>` reads them from elsewhere) on the wallpapers and
+  device frames in the same folder. Shot layouts are in `shots.mjs`. A product page has three
+  pictures: the whole device in the hero and two sections' pictures. The `social` canvas is the
+  link preview (og:image, 1200×630): one per app and `site/social` for every other page.
 
 ## Commands
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Composes the product images in src/assets/apps/<app>/ from raw captures in
-// scripts/shots/raw/<app>/ (gitignored), on Screencap's own gradient wallpapers in
-// scripts/shots/backgrounds/, with the iPhone frames in scripts/shots/devices/.
+// Composes the product images in src/assets/apps/<app>/ from the screenshot library in
+// scripts/shots/library/<app>/<macos|ios>/ (the PNGs are gitignored; SHOTS_LIBRARY names another
+// folder that holds them), on Screencap's own gradient wallpapers in scripts/shots/backgrounds/,
+// with the iPhone and MacBook frames in scripts/shots/devices/. A shot marked `raw` still reads
+// an older capture from scripts/shots/raw/<app>/ (gitignored).
 // Each shot is an HTML page rendered by headless Chrome at 2x, then saved as JPEG.
 //
 //   node scripts/shots/compose.mjs              # every shot
@@ -16,6 +18,7 @@ import { CANVAS, SHOTS } from './shots.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../..')
+const LIBRARY = process.env.SHOTS_LIBRARY ? resolve(process.env.SHOTS_LIBRARY) : join(here, 'library')
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 /** iPhone frame geometry in frame-image pixels, from Screencap's MockupCatalog.swift. */
@@ -27,10 +30,25 @@ const IPHONE = {
   radius: 183
 }
 
+/** MacBook Pro frame geometry in frame-image pixels, from Screencap's MockupCatalog.swift. */
+const MACBOOK = {
+  file: 'macbook-pro-16-silver.png',
+  size: [4893, 3164],
+  content: [455, 475, 3984, 2433],
+  screen: [817, 530, 3260, 2105],
+  radius: 29
+}
+
 const url = path => pathToFileURL(path).href
 function file(...parts) {
   const path = join(here, ...parts)
   if (!existsSync(path)) throw new Error(`Missing ${parts.join('/')}`)
+  return url(path)
+}
+function capture(shot, src) {
+  if (shot.raw) return file('raw', shot.app, src)
+  const path = join(LIBRARY, shot.app, src)
+  if (!existsSync(path)) throw new Error(`Missing library/${shot.app}/${src}`)
   return url(path)
 }
 
@@ -71,6 +89,21 @@ function iphone({ src, x, y, width, color = 'deep-blue' }) {
     </div>`
 }
 
+/**
+ * A whole MacBook with its body `width` CSS px wide and its top-left at x, y. The capture is a
+ * whole desktop with the app's window on it: it fills the screen from the top.
+ */
+function macbook({ src, x, y, width }) {
+  const d = MACBOOK
+  const s = width / d.content[2]
+  const [sx, sy, sw, sh] = d.screen
+  return `
+    <div class="device" style="left:${x - d.content[0] * s}px;top:${y - d.content[1] * s}px;width:${d.size[0] * s}px;height:${d.size[1] * s}px">
+      <div class="display" style="left:${sx * s}px;top:${sy * s}px;width:${sw * s}px;height:${sh * s}px;border-radius:${d.radius * s}px;background-image:url('${src}')"></div>
+      <img class="frame" src="${file('devices', d.file)}">
+    </div>`
+}
+
 /** The site's link preview: two lines set like the home page's opening, and the address. */
 function words({ ink, muted, mark }) {
   return `<div class="words"><p>${ink} <span>${muted}</span></p><small>${mark}</small></div>`
@@ -80,10 +113,11 @@ function page(shot) {
   const [w, h] = CANVAS[shot.canvas]
   const body = shot.layers.map(layer => {
     if (layer.type === 'words') return words(layer)
-    const src = file('raw', shot.app, layer.src)
+    const src = capture(shot, layer.src)
     if (layer.type === 'window') return window({ ...layer, src })
     if (layer.type === 'detail') return detail({ ...layer, src })
     if (layer.type === 'iphone') return iphone({ ...layer, src })
+    if (layer.type === 'macbook') return macbook({ ...layer, src })
     throw new Error(`Unknown layer ${layer.type}`)
   })
   const [bx, by] = shot.focus ?? [50, 50]
@@ -103,6 +137,7 @@ function page(shot) {
     .window .patch { position: absolute }
     .device { position: absolute; filter: drop-shadow(0 30px 50px rgb(0 0 0 / .35)) }
     .device .screen { position: absolute; background: #000 top / 100% auto no-repeat }
+    .device .display { position: absolute; background: #000 top / cover no-repeat }
     .device .frame { position: absolute; inset: 0; width: 100%; height: 100% }
   </style></head><body><div class="stage">${body.join('')}</div></body></html>`
 }

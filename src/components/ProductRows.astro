@@ -1,0 +1,50 @@
+---
+// Rows of a product page's sections, inside its ds-bento: a section beside its picture, or a run
+// of sections in words alone.
+import { Image } from 'astro:assets'
+import type { ProductSection } from '../data/products'
+
+export type Row =
+  | { kind: 'picture'; section: ProductSection; flip: boolean }
+  | { kind: 'words'; sections: ProductSection[] }
+
+interface Props {
+  rows: Row[]
+}
+
+const { rows } = Astro.props
+const wide = '(min-width: 56rem) 60vw, 100vw'
+/** Words alone: three to a row when there are three, else two, or the full width for one. */
+const span = (count: number) => (count === 1 ? '12' : count === 3 ? '4' : undefined)
+---
+
+{
+  rows.map(row => {
+    if (row.kind === 'words')
+      return row.sections.map(section => (
+        <section class="ds-tile" data-span={span(row.sections.length)}>
+          <h2>{section.title}</h2>
+          <p>
+            {section.lead} {section.detail}
+          </p>
+        </section>
+      ))
+    const { section, flip } = row
+    const words = (
+      <section class="ds-tile" data-span="5">
+        <h2>{section.title}</h2>
+        <p>
+          {section.lead} {section.detail}
+        </p>
+      </section>
+    )
+    const picture = section.shot && (
+      <div class="ds-tile" data-span="7">
+        <figure>
+          <Image src={section.shot.src} alt={section.shot.alt} widths={[800, 1400, 1680]} sizes={wide} />
+        </figure>
+      </div>
+    )
+    return flip ? [picture, words] : [words, picture]
+  })
+}
