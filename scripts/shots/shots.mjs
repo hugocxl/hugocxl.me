@@ -13,8 +13,8 @@
 // tile ever is, with the Dock in the middle and the window's left edge inside the narrowest cut.
 // Pictures on a wallpaper come in pairs, `-light` and `-dark`, and the page shows the one that
 // matches its theme.
-// Layers: 'window' (a Mac window, x, y, width), 'iphone', 'dock' and 'tilt' (a close-up in
-// perspective). Captures come from the screenshot library, scripts/shots/library/<app>/, named
+// Layers: 'window' (a Mac window, x, y, width), 'iphone', 'dock', 'tilt' (a close-up in
+// perspective) and 'screen' (a whole-screen capture). Captures come from the screenshot library, scripts/shots/library/<app>/, named
 // here from that folder ('macos/editor-main.png'); a shot marked `raw` reads scripts/shots/raw/<app>/.
 // A 'words' layer is the site's own link preview: a line in ink and a line in muted, no capture.
 
@@ -23,7 +23,9 @@ export const CANVAS = {
   square: [1000, 1000],
   wide: [840, 672],
   card: [1000, 800],
-  social: [1200, 630]
+  social: [1200, 630],
+  // A whole desktop at the Mac mini's screen size: the stage Snapshot's captures are taken on.
+  desk: [2560, 1440]
 }
 
 /**
@@ -193,5 +195,41 @@ SHOTS.push(
         { type: 'iphone', src: 'ios/tabs-list.png', x: 880, y: 150, width: 250, color: 'silver' }
       ]
     }
+  ].map(shot => ({ ...shot, elsewhere: true }))
+)
+
+// Snapshot's pictures go to its own website too. Snapshot has no window of its own to show at
+// work: it captures the screen. `stage` is a whole desktop (Tab at work, the Dock) shown full
+// screen while the app takes a real capture; the capture preview in the library shows it.
+const MENU = [1670, -169, 840, 672]
+const STAGE = { light: 'macos/workspace-storefront.png', dark: 'macos/workspace-storefront-dark.png' }
+SHOTS.push(
+  ...[
+    ...themed('snapshot/stage', theme => ({
+      canvas: 'desk', wall: { theme },
+      layers: [
+        { type: 'window', app: 'tab', src: STAGE[theme], size: WINDOW, x: 330, y: 170, width: 1440, radius: RADIUS },
+        { type: 'dock', icon: 'tab.png', x: 1280, y: 1440 - 10, size: 58 }
+      ]
+    })),
+    // The menu is captured on a stage that carries the menu picture's own wallpaper around where
+    // the menu opens (the top right of the screen): MENU is that part of the screen, in points.
+    ...themed('snapshot/menu-stage', theme => ({ canvas: 'desk', wall: { theme, rect: [...MENU, 1] }, layers: [] })),
+    ...themed('snapshot/menu', theme => ({
+      canvas: 'wide', wall: { theme },
+      layers: [{ type: 'screen', src: `macos/menubar-save-submenu-desktop${theme === 'dark' ? '-dark' : ''}.png`, size: [5120, 2880], x: -MENU[0], y: -MENU[1], width: 2560, fade: 22 }]
+    })),
+    // The hero is the screen after a capture: Tab at work, and Snapshot's preview in the corner
+    // above the Dock, inside the narrowest cut of the tile.
+    ...themed('snapshot/hero', theme => ({
+      canvas: 'screen', wall: { theme },
+      layers: [
+        { type: 'window', app: 'tab', src: STAGE[theme], size: WINDOW, x: 285, y: 145, width: 1188, radius: RADIUS },
+        { type: 'window', src: `macos/capture-preview${theme === 'dark' ? '-dark' : ''}.png`, size: [600, 338], x: 742, y: 708, width: 270, radius: 28 },
+        { type: 'dock', icon: 'tab.png', x: 650, y: 1000 - 16 }
+      ]
+    })),
+    closeUp('snapshot/setup-light', 'macos/setup-permissions.png', [0.3, 0.5], { size: [1040, 1224], scale: 0.66, radius: 52 }),
+    closeUp('snapshot/setup-dark', 'macos/setup-permissions-dark.png', [0.3, 0.5], { size: [1040, 1224], scale: 0.66, radius: 52 })
   ].map(shot => ({ ...shot, elsewhere: true }))
 )
