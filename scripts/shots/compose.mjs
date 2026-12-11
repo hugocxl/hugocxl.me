@@ -13,6 +13,8 @@
 // Tab's pictures are for Tab's own website (hugocxl/tab, website/): they render only when named,
 // into the folder SHOTS_OUT names, and that site encodes them (website/scripts/pictures.sh there).
 //   SHOTS_OUT=<folder> node scripts/shots/compose.mjs tab
+// Snapshot's (hugocxl/snapshot, website/) work the same way: snapshot/hero, snapshot/setup, and
+// snapshot/stage, the desktop its capture preview was rendered with.
 
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -129,10 +131,15 @@ function tilt({ src, size, scale, focus, at, rotate, radius = 36, sharp = 260, c
  * `region` [from, to] is the part of its width the canvas shows, so two pictures can share one
  * desktop.
  */
-function wallpaper({ theme, region = [0, 1] }) {
+function wallpaper({ theme, region = [0, 1], rect }) {
   const grid = WALLPAPER[theme]
+  // `rect` [x, y, w, h, scale] draws the wallpaper of a smaller canvas inside this one, so a
+  // capture taken on this stage can be laid back on that canvas with no seam.
+  const place = rect
+    ? ` style="inset:auto;left:${rect[0] - 80 / rect[4]}px;top:${rect[1] - 80 / rect[4]}px;width:${rect[2] + 160 / rect[4]}px;height:${rect[3] + 160 / rect[4]}px;filter:blur(${40 / rect[4]}px)"`
+    : ''
   return `
-    <canvas class="wall" data-grid='${JSON.stringify(grid)}' data-region='${JSON.stringify(region)}'></canvas>
+    <canvas class="wall"${place} data-grid='${JSON.stringify(grid)}' data-region='${JSON.stringify(region)}'></canvas>
     <svg class="grain"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
     <script>
       const wall = document.querySelector('.wall')
@@ -162,6 +169,9 @@ function page(shot) {
     if (layer.type === 'dock') return dock({ ...layer, theme: shot.wall?.theme })
     const src = capture(shot, layer)
     if (layer.type === 'window') return window({ ...layer, src })
+    // A whole-screen capture laid on the canvas, its top edge faded into the wallpaper.
+    if (layer.type === 'screen')
+      return `<img class="screenshot" src="${src}" style="left:${layer.x}px;top:${layer.y}px;width:${layer.width}px;-webkit-mask-image:linear-gradient(transparent ${-layer.y}px, #000 ${-layer.y + layer.fade}px)">`
     if (layer.type === 'iphone') return iphone({ ...layer, src })
     if (layer.type === 'tilt') return tilt({ ...layer, src, canvas: [w, h] })
     throw new Error(`Unknown layer ${layer.type}`)
@@ -183,6 +193,7 @@ function page(shot) {
       box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 1px 3px rgb(0 0 0 / .2), 0 24px 60px -12px rgb(0 0 0 / .32), 0 60px 120px -30px rgb(0 0 0 / .28) }
     .window img { display: block; width: 100%; height: 100% }
     .window .patch { position: absolute }
+    .screenshot { position: absolute }
     .device { position: absolute; filter: drop-shadow(0 30px 50px rgb(0 0 0 / .3)) }
     .device .screen { position: absolute; background: #000 top / 100% auto no-repeat }
     .device .frame { position: absolute; inset: 0; width: 100%; height: 100% }
