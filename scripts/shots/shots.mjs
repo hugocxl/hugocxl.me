@@ -3,6 +3,7 @@
 //   screen  the hero's desktop beside the headline            1300x1000
 //   square  the same, for a narrower tile, and the iPhone's   1000x1000
 //   wide    a section's picture beside its words               840x672
+//   banner  a hero across the page, under the headline        1500x1000
 //   card    the home page tile (5:4)                          1000x800
 //   strip   a picture under the words of a half tile (3:2)     900x600
 //   social  the link preview (og:image), at 1x                1200x630
@@ -24,6 +25,7 @@ export const CANVAS = {
   screen: [1300, 1000],
   square: [1000, 1000],
   wide: [840, 672],
+  banner: [1500, 1000],
   card: [1000, 800],
   strip: [900, 600],
   social: [1200, 630],
@@ -283,5 +285,26 @@ SHOTS.push(
     })),
     closeUp('snapshot/setup-light', 'macos/setup-permissions.png', [0.3, 0.5], { size: [1040, 1224], scale: 0.66, radius: 52 }),
     closeUp('snapshot/setup-dark', 'macos/setup-permissions-dark.png', [0.3, 0.5], { size: [1040, 1224], scale: 0.66, radius: 52 })
+  ].map(shot => ({ ...shot, elsewhere: true }))
+)
+
+// AgentKit's pictures go to its own website as well. It is a package, so the pictures show its
+// example app: a document window with the conversation in its inspector, on the right. The hero
+// runs off the left edge to keep the conversation whole, and its Dock has no app icon. The page
+// cuts the hero square on a phone, from the left, so the Dock sits where both cuts keep it.
+const AGENTKIT = { size: [2240, 1520], scale: 0.66, at: [0.42, 0.5], radius: 46 }
+SHOTS.push(
+  ...[
+    ...themed('agentkit/hero', theme => ({
+      canvas: 'banner', wall: { theme },
+      layers: [
+        { type: 'window', src: `macos/wide-conversation${theme === 'dark' ? '-dark' : ''}.png`, size: [3000, 1520], x: -205, y: 92, width: 1575, radius: 46 },
+        { type: 'dock', x: 1000, y: 984 }
+      ]
+    })),
+    closeUp('agentkit/reply-light', 'macos/window-conversation.png', [0.8, 0.46], AGENTKIT),
+    closeUp('agentkit/reply-dark', 'macos/window-conversation-dark.png', [0.8, 0.46], AGENTKIT),
+    closeUp('agentkit/approval-light', 'macos/window-approval.png', [0.8, 0.72], { ...AGENTKIT, scale: 0.8, at: [0.47, 0.47] }),
+    closeUp('agentkit/approval-dark', 'macos/window-approval-dark.png', [0.8, 0.72], { ...AGENTKIT, scale: 0.8, at: [0.47, 0.47] })
   ].map(shot => ({ ...shot, elsewhere: true }))
 )

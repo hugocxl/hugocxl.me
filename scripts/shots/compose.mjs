@@ -15,6 +15,8 @@
 //   SHOTS_OUT=<folder> node scripts/shots/compose.mjs tab
 // Snapshot's (hugocxl/snapshot, website/) work the same way: snapshot/hero, snapshot/setup, and
 // snapshot/stage, the desktop its capture preview was rendered with.
+// AgentKit's are for its website too (hugocxl/agentkit, website/), the same way:
+//   SHOTS_OUT=<folder> node scripts/shots/compose.mjs agentkit
 
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -86,8 +88,8 @@ function iphone({ src, x, y, width, color = 'deep-blue' }) {
 
 /**
  * A Dock, centred on x with its bottom edge at y: a glass bar of plain tiles with the app's own
- * icon among them, or the studio's apps (`icons`) in a row. The tiles are neutral shapes, nobody's
- * icons.
+ * icon among them when it has one, or the studio's apps (`icons`) in a row. The tiles are neutral
+ * shapes, nobody's icons.
  */
 function dock({ icon, icons = [icon], x, y, size = 52, theme }) {
   const pad = size * 0.16
@@ -101,6 +103,8 @@ function dock({ icon, icons = [icon], x, y, size = 52, theme }) {
   ]
   const tiles = glyphs.map(glyph => {
     if (glyph === '|') return `<i class="rule" style="height:${size * 0.9}px;margin:0 ${pad * 0.4}px"></i>`
+    // A package has no icon of its own: its place in the Dock is one more plain tile.
+    if (!glyph) return `<span class="tile" style="width:${size}px;height:${size}px;border-radius:${size * 0.23}px"><svg viewBox="0 0 24 24"><path d="M6.5 7h11v8h-6l-3 2.5V15h-2z"/></svg></span>`
     if (glyph.endsWith('.png'))
       return `<span class="app" style="width:${size}px;height:${size}px"><img src="${url(join(root, 'src/assets/icons', glyph))}"></span>`
     return `<span class="tile" style="width:${size}px;height:${size}px;border-radius:${size * 0.23}px"><svg viewBox="0 0 24 24">${glyph}</svg></span>`
