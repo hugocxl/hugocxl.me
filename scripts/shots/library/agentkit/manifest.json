@@ -1,0 +1,73 @@
+{
+  "app": "agentkit",
+  "captured": "2026-12-11",
+  "source": "AgentKit 1.23.1, the package's example app (AgentKit Example), dev build of origin/main (69b9c05), ad-hoc signed, with an isolated home, running its offline preview connection with no CLI, account or model. A local uncommitted hook staged the document and the transcript (a made-up app's release notes), set the appearance and the window size and hid the scroll bars. Captured from the unlocked screen with screencapture -o -l on a 5K display at 2x, the window in front: transparent corners, no shadow. The hook is kept as review/agentkit-site/capture-hook.patch in the hugocxl Tab project.",
+  "files": [
+    {
+      "file": "macos/window-conversation.png",
+      "width": 2240,
+      "height": 1520,
+      "platform": "macos",
+      "section": "conversation",
+      "theme": "light",
+      "kind": "window",
+      "description": "The example app's editor window (1120x760 points) with the agent in its inspector: a request, the line summing up a read and an edit, and a reply with a heading, bold text, a Swift code block and a table, above the composer.",
+      "bytes": 328009
+    },
+    {
+      "file": "macos/window-conversation-dark.png",
+      "width": 2240,
+      "height": 1520,
+      "platform": "macos",
+      "section": "conversation",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The example app's editor window (1120x760 points) with the agent in its inspector: a request, the line summing up a read and an edit, and a reply with a heading, bold text, a Swift code block and a table, above the composer.",
+      "bytes": 330762
+    },
+    {
+      "file": "macos/window-approval.png",
+      "width": 2240,
+      "height": 1520,
+      "platform": "macos",
+      "section": "approval",
+      "theme": "light",
+      "kind": "window",
+      "description": "The same window scrolled to a second request: an approval card asking to run a command, with Allow once, Deny and Always allow.",
+      "bytes": 322047
+    },
+    {
+      "file": "macos/window-approval-dark.png",
+      "width": 2240,
+      "height": 1520,
+      "platform": "macos",
+      "section": "approval",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The same window scrolled to a second request: an approval card asking to run a command, with Allow once, Deny and Always allow.",
+      "bytes": 324625
+    },
+    {
+      "file": "macos/wide-conversation.png",
+      "width": 3000,
+      "height": 1520,
+      "platform": "macos",
+      "section": "conversation",
+      "theme": "light",
+      "kind": "window",
+      "description": "The conversation in a wider window (1500x760 points), for a hero that runs off the left edge.",
+      "bytes": 356050
+    },
+    {
+      "file": "macos/wide-conversation-dark.png",
+      "width": 3000,
+      "height": 1520,
+      "platform": "macos",
+      "section": "conversation",
+      "theme": "dark",
+      "kind": "window",
+      "description": "The conversation in a wider window (1500x760 points), for a hero that runs off the left edge.",
+      "bytes": 357561
+    }
+  ]
+}
